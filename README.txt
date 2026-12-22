@@ -95,3 +95,17 @@ UPDATE 0.2.1
   Wetter und Pause. Spiellogik und Bewegung bleiben unverändert.
 - Alle Dateien in dasselbe GitHub-Repository laden; neu: portraits-021.png.
   Die alte portraits.png bleibt für Dimitri und Alexander weiterhin nötig.
+
+UPDATE 0.2.2
+- Kompakte Begegnung: Porträt und Name nebeneinander, Antwortmöglichkeiten
+  darunter. Auf das Porträt tippen, um es jederzeit größer zu sehen.
+- Handy: Neueste Nachrichten erscheinen automatisch im sichtbaren Verlauf;
+  Kopfzeile und Antwortmöglichkeiten bleiben fest, nur der Verlauf scrollt.
+  Bei mehreren offenen Nachrichten über „Andere Nachricht“ wechseln.
+- Nummerntausch ist freiwillig: nach einer freundlichen Begegnung wird gefragt,
+  noch kein Kontakt und keine Nachricht vor Zustimmung. „Vielleicht später“
+  ermöglicht eine spätere Anfrage, „Nein, danke“ unterdrückt weitere automatische
+  Angebote; man kann selbst bei einer weiteren Begegnung danach fragen.
+  Ablehnung verändert keine Beziehungswerte. Erste Nachricht erst nach Spielzeit.
+- Vorhandene Kontakte/Nachrichten aus 0.2.1 bleiben erhalten; neue Bewohner
+  müssen separat zustimmen. Alle anderen Spielfunktionen bleiben erhalten.
