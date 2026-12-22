@@ -1,0 +1,55 @@
+MIDNIGHT HAVEN 0.1 – Welcome to Ravenwood
+Erster eigener spielbarer Prototyp · Deutsch · Version 0.1.0
+
+INSTALLATION AUF DEM IPHONE (PWA)
+1. ZIP entpacken. Alle Dateien im Ordner Midnight-Haven-0.1 zusammenlassen.
+2. Auf einem HTTPS-Host veröffentlichen (z. B. GitHub Pages, wie OurTime).
+   In einem neuen Repository die Dateien index.html, style.css, world.js,
+   game.js, manifest.webmanifest, sw.js und beide Icons direkt ins
+   Hauptverzeichnis hochladen. README.txt ist optional.
+3. Im Repository Settings > Pages, Deploy from a branch, main / (root)
+   wählen und speichern. Sobald veröffentlicht, die Pages-URL öffnen.
+   Nicht die ZIP oder die GitHub-Codeansicht öffnen.
+4. Safari: Teilen > Zum Home-Bildschirm > Hinzufügen.
+5. App einmal vollständig online öffnen. Danach sollte sie per Service
+   Worker auch ohne Netz starten. Teste dies in Flugmodus. Lokale Dateien
+   (file://) sind nicht als vollwertige PWA installierbar.
+
+SPIELEN
+- Drei unabhängige Spielplätze und Charaktererstellung.
+- Karte: Cottage, Marktplatz, Buchladen, Café. Tippe auf die Karte oder
+  die Ortsbuttons. Im Raum tippe auf Boden, Möbel oder goldene Punkte.
+  Interaktionsbuttons führen ebenfalls zur Position; nach Ankunft Aktion wählen.
+- Cottage: essen, duschen, lesen, ausruhen, schlafen.
+- Buchladen: öffnen, 10 Bücher für 30 Euro zukaufen, Kunden manuell bedienen.
+  Jede Bedienung verkauft 1–3 Bücher zu je 9 Euro. Keine laufenden Mietkosten.
+- Marktplatz: Sophie und Nikolai sprechen; Café: Sophie und Verpflegung.
+  Antworten beeinflussen Beziehungspunkte. Erste Begegnungen landen im Journal.
+- Spielzeit läuft nur im Vordergrund; Standard 20 Spielminuten pro realer Minute;
+  Tempo in Optionen, Pause oben. Dialog/Optionen pausieren, Aktionen verbrauchen
+  bewusst Spielzeit. Schlaf springt nächsten Morgen.
+- HUD: Bedürfnisse, Wetter, Kalenderzeit, Vermögen. Saisonlabel folgt Datum;
+  Nacht abdunkelt Szenen. Wetter ist zunächst nur ein einfacher Kalenderzustand.
+- Profil: Eigenschaften, EP, Beziehungen, Fundstücke. Journal: automatische
+  Erinnerungen und eigene Einträge.
+- Speicher: automatisch im selben Browserkontext und unter derselben URL.
+  Optionen > Alle Spielstände exportieren (JSON). Sichere diese Datei regelmäßig.
+  Import ersetzt nach Rückfrage alle drei Spielplätze. Safari-/iOS-Daten können
+  gelöscht werden oder in anderem Browserkontext nicht verfügbar sein.
+
+NOCH NICHT ENTHALTEN
+Ausgearbeitete cineastische realistische Porträts (aktuell eigene stilisierte
+Canvas-Porträts), hochwertige saisonale Grafiken und Animationen, Audio,
+vollständige Dark-Romance-Geschichte, autonomes NPC-Verhalten, Rivalinnen,
+Nachrichten/Handy, Geschenke, Familienleben, Alterung, Haustiere, Kleidung,
+Einrichtung, Immobilien, vollständige Fähigkeiten und zufällige Ereignisse.
+Charakter-Hintergrund und Persönlichkeit werden gespeichert; besondere
+Dialogoptionen daraus sind noch nicht umgesetzt. Keine automatische Verkäufe
+ohne Bedienung. Keine echten Käufe, keine Online-Synchronisierung.
+Es handelt sich um eine spielbare Grundlage, nicht um das fertige Spiel.
+
+ENTWICKLUNG
+Keine Abhängigkeiten, kein Backend; Canvas, HTML, CSS, JS, Service Worker.
+Spielstandschema 1, Speicher-Key midnight-haven:saves:v1.
+Für lokale Tests: im Ordner python3 -m http.server 8000, dann
+http://localhost:8000 im Browser aufrufen.
