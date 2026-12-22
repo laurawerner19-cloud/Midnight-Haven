@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Our Shared Home · Version 0.10.0
+MIDNIGHT HAVEN – Forever Yours · Version 0.11.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
@@ -622,3 +622,39 @@ Optionen > Update suchen > Version 0.10.0 installieren.
 - Automatisierte Tests: Kapitelgates und Altspielstände, gemeinsame Aufgaben,
   Immobilien, Einnahmen, Wege, Darstellung, Rückwärtskompatibilität.
   Echte iPhone-PWA und GitHub-Pages-Veröffentlichung noch nicht vor Ort getestet.
+
+
+UPDATE 0.11.0 – FOREVER YOURS
+==============================
+Voraussetzung: Version 0.10.0 wurde vollständig veröffentlicht.
+Nur das Update-ZIP entpacken und sämtliche enthaltenen Dateien im
+vorhandenen GitHub-Pages-Ordner hochladen. Andere Dateien nicht löschen.
+Zuvor eine Datensicherung exportieren. Über Optionen > Update suchen
+Version 0.11.0 installieren.
+
+- Individuelle Heiratsanträge von Mikhail, Dimitri und Alexander: eigene
+  Einleitung, Dialoge, Gestaltung und gemeinsame Animation nach Zustimmung.
+- Ehegespräch frühestens nach 16 Partnerschaftstagen, Vertrauen >=48,
+  erwidertem Liebesgeständnis und besprochener Zukunft. Antrag frühestens
+  nach 20 Partnerschaftstagen, Vertrauen >=55, positivem Ehegespräch vor
+  mindestens drei Tagen und ohne offenen Konflikt. Ablehnung beendet die
+  Beziehung nicht; erneute Gesprächsmöglichkeit nach fünf Tagen.
+- Hochzeitsplanung über Profil > Beziehungen (oder Handy > Treffen).
+  Verlobung und Ehe als eigene Statusanzeige. Ein aktiver Partner für
+  Verlobung/Ehe, andere Beziehungen werden nicht automatisch verändert.
+- Drei Orte, drei Kleider mit echter grafischer Vorschau, drei Ringarten,
+  Gäste (nur zu zweit, Nicole, kleiner Kreis), Termin mindestens fünf Tage
+  nach Verlobung und zwei Tage ab Buchung. Freie Wahl von Eheversprechen.
+  Geld erst beim endgültigen Ja-Wort. Verpassten Termin neu planen.
+- Feier am gewählten begehbaren Ort, Dialog mit individuellem Eheversprechen,
+  Ringtausch und gemeinsamer Kuss. Die Hochzeitsgäste sind erzählerisch
+  anwesend, nicht als eigene animierte Figuren. Kleider sind Kataloggrafiken,
+  keine neuen tragbaren Sprites für die Lauf- oder Kussanimation.
+- Hochzeitsalbum (Ort, gewählte Kleidung, Ringe, Gäste, Eheversprechen),
+  bleibende Erinnerungen, individuelle Ehemomente einmal täglich. Keine
+  individuell gerenderten Paarfotos. Verlobung kann ohne Trennung gelöst
+  werden; Ehe und Beziehung können gemeinsam beendet werden.
+- Zusammenziehen ist keine Voraussetzung. Familienplanung, Schwangerschaft,
+  Kinder und Alterung folgen später. Alte Spielstände weiterhin kompatibel.
+- Behoben: Name der aktuellen Immobilie im Schauplatz-Kopfbereich.
+- Automatisierte Tests, kein echter iPhone-Test.

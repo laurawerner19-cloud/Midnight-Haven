@@ -76,7 +76,7 @@ function meaningfulTopics(r){return ['intro','interests','town','personal','past
 function contactReady(w){const r=state.relationships[w];return r.contact||r.met&&r.talk.days.length>=(w==='Mikhail'?3:2)&&talkAge(r)>=(w==='Mikhail'?2:1)&&meaningfulTopics(r)>=2}
 function meetingReady(w){const r=state.relationships[w];return r.contact&&(r.dates>0||r.bond==='together'||r.talk.days.length>=(w==='Mikhail'?3:2)&&talkAge(r)>=2&&nowGame()-r.contactAt>=1440&&meaningfulTopics(r)>=2)}
 function flirtReady(w){const r=state.relationships[w];return w!=='Nicole'&&(r.bond==='together'||r.kissed||r.path==='romantic'&&r.dates>=2||r.talk.days.length>=(w==='Mikhail'?4:3)&&talkAge(r)>=(w==='Mikhail'?4:2)&&meaningfulTopics(r)>=3&&r.trust>=6)}
-function relationshipStage(w){const r=state.relationships[w];if(!r.met)return 'Fremd';if(r.bond==='together')return 'Partnerschaft';if(r.kissed&&r.path==='romantic')return 'Romantische Annäherung';if(r.path==='romantic')return 'Romantisches Interesse';if(r.path==='friend'||r.talk.days.length>=4&&r.trust>=12)return 'Freundschaft';if(r.talk.days.length>=3&&meaningfulTopics(r)>=3)return 'Vertraute Bekanntschaft';return 'Bekanntschaft'}
+function relationshipStage(w){const r=state.relationships[w];if(!r.met)return 'Fremd';if(r.bond==='together')return weddingStage(w)||'Partnerschaft';if(r.kissed&&r.path==='romantic')return 'Romantische Annäherung';if(r.path==='romantic')return 'Romantisches Interesse';if(r.path==='friend'||r.talk.days.length>=4&&r.trust>=12)return 'Freundschaft';if(r.talk.days.length>=3&&meaningfulTopics(r)>=3)return 'Vertraute Bekanntschaft';return 'Bekanntschaft'}
 let activeTalk=null;
 function talkTopics(w){
  const r=state.relationships[w];if(!r.met)return ['intro'];

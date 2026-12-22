@@ -48,6 +48,7 @@ function restoreLiving(d,old){
 function relationshipMemory(w,title,body){state.living.memories.unshift({who:w,title,body,at:nowGame()});state.living.memories=state.living.memories.slice(0,200)}
 function npcLocation(w){
  if(!state||!Object.hasOwn(LIVING_NPCS,w))return 'away';
+ const weddingLoc=weddingAt(w);if(weddingLoc)return weddingLoc;
  if(guestAt(w))return 'home';
  const date=state.social.appointments.find(a=>a.who===w&&a.status==='planned'&&nowGame()>=a.at-30&&nowGame()<=a.at+45);
  if(date)return DATE_DATA[w].loc;
@@ -154,9 +155,9 @@ function romanceReply(w,answer){
  }else if(c==='friend'){r.path='friend';r.bond='single';shadowBondEnd(w);t='„Ich respektiere deine Entscheidung.“'}
  save();if(kind==='kiss'&&c==='yes'){hearts().lastJoint[w+':kiss']=state.day;return showJointMoment(w,'kiss','Euer erster Kuss',t)}socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))
 }
-function bondEnd(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;socialModal('Beziehung mit '+w,'<p>Du kannst die romantische Beziehung beenden. Die bisherigen Erinnerungen bleiben erhalten.</p>'+btn('Beziehung beenden','bondConfirm:'+w,'danger')+btn('Abbrechen','close'))}
+function bondEnd(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;socialModal('Beziehung mit '+w,'<p>'+(weddingStage(w)==='Verheiratet'?'Du beendest die Ehe und die Beziehung.':weddingStage(w)==='Verlobt'?'Du beendest die Verlobung und die Beziehung.':'Du kannst die romantische Beziehung beenden.')+' Die bisherigen Erinnerungen bleiben erhalten.</p>'+btn(weddingStage(w)==='Verheiratet'?'Ehe und Beziehung beenden':'Beziehung beenden','bondConfirm:'+w,'danger')+btn('Abbrechen','close'))}
 function bondConfirm(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;r.bond='single';shadowBondEnd(w);r.path='friend';r.romancePromptAt=nowGame();remember('Beziehung beendet','Ich habe die Beziehung mit '+w+' beendet.');relationshipMemory(w,'Beziehung beendet','Ich möchte meinen eigenen Weg gehen.');save();modal.close();render('profile')}
-function bondLabel(r){return r.bond==='together'?' · In einer Beziehung':r.kissed&&r.path==='romantic'?' · Erster Kuss':''}
+function bondLabel(r){const w=Object.keys(state.relationships).find(k=>state.relationships[k]===r),stage=w&&weddingStage(w);return r.bond==='together'?' · '+(stage||'In einer Beziehung'):r.kissed&&r.path==='romantic'?' · Erster Kuss':''}
 const DATE_THIRD={
  Nicole:{scene:'Nicole hat dir einen Platz reserviert. „Weißt du noch, wie neu dir am Anfang alles vorkam? Du gehörst längst zu Ravenwood.“',choices:[['„Ich bin froh, dass wir uns kennen.“','„Ich auch. Auf noch viele Kaffeepausen.“',6,5,0],['„Ich entdecke die Stadt noch immer.“','„Dann zeige ich dir beim nächsten Mal etwas Neues.“',4,4,0]]},
  Mikhail:{scene:'Mikhail geht langsam neben dir her. „Ich habe in letzter Zeit darüber nachgedacht, was ich selbst will. Nicht, was andere von mir erwarten.“',choices:[['„Ich möchte herausfinden, wohin uns das führt.“','Er sieht dich an. „Das möchte ich auch.“',7,5,6],['„Wir müssen nichts überstürzen.“','„Nein. Das müssen wir nicht.“',4,6,0],['„Ich sehe uns eher als Freunde.“','„Dann soll es so sein.“',4,4,0]]},

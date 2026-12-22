@@ -30,7 +30,7 @@ function shadows(){return state.shadows||(state.shadows=blankShadows())}
 function partner(w){return LOVERS.includes(w)&&state.relationships[w]?.bond==='together'}
 function partnerDays(w){return Math.max(0,state.day-(shadows().bondSince[w]??state.day))}
 function shadowBondStart(w){const s=shadows();s.bondSince[w]=state.day;delete s.loveAsked[w];delete s.saidLove[w];delete s.future[w];delete s.conflicts[w]}
-function shadowBondEnd(w){const s=shadows();delete s.bondSince[w];delete s.loveAsked[w];delete s.saidLove[w];delete s.future[w];delete s.conflicts[w];moveOut(w);if(s.offer?.who===w)s.offer=null;if(s.afterGuest?.who===w)s.afterGuest=null}
+function shadowBondEnd(w){weddingEnd(w);const s=shadows();delete s.bondSince[w];delete s.loveAsked[w];delete s.saidLove[w];delete s.future[w];delete s.conflicts[w];moveOut(w);if(s.offer?.who===w)s.offer=null;if(s.afterGuest?.who===w)s.afterGuest=null}
 function shadowMessage(w,text,source){if(!state.relationships[w]?.contact)return false;const l=state.living;l.inbox.push({id:++l.serial,who:w,kind:'message',at:nowGame(),reply:null,read:false,text,source});l.inbox=l.inbox.slice(-80);return true}
 function shadowTick(notify=true){
  const s=shadows(),now=nowGame(),day=state.day,m=state.minutes;let changed=false,notice='';
@@ -41,7 +41,7 @@ function shadowTick(notify=true){
  const greeting=m>=480&&m<690?'morning':m>=1200&&m<1410?'night':null;
  const greetingPartners=ps.filter(w=>!(state.location==='home'&&residencePresent(w)));
  if(greeting&&greetingPartners.length&&s.lastGreeting[greeting]!==day){const w=greetingPartners[(day+(greeting==='night'?1:0))%greetingPartners.length];if(shadowMessage(w,LOVE_STYLE[w][greeting].replace('{name}',state.profile.name),'partner')){s.lastGreeting[greeting]=day;changed=true;notice='Eine liebe Nachricht von '+w+'.'}}
- if(ps.length&&state.location==='home'&&m>=1080&&m<1230&&day-s.lastVisitDay>=2&&!s.offer&&!s.afterGuest&&!state.home.guest&&state.home.lastGuestDay!==day&&!state.social.appointments.some(a=>a.status==='planned'&&a.at>=now-45&&a.at<=now+120)){
+ if(ps.length&&!weddingReserved(nowGame())&&state.location==='home'&&m>=1080&&m<1230&&day-s.lastVisitDay>=2&&!s.offer&&!s.afterGuest&&!state.home.guest&&state.home.lastGuestDay!==day&&!state.social.appointments.some(a=>a.status==='planned'&&a.at>=now-45&&a.at<=now+120)){
   const w=ps.filter(x=>household().cohabitant!==x)[day%Math.max(1,ps.filter(x=>household().cohabitant!==x).length)];if(w&&partnerDays(w)>=1){s.offer={who:w,until:now+50};s.lastVisitDay=day;changed=true;notice=w+' steht vor deiner Tür.'}
  }
  for(const w of LOVERS){const rel=state.relationships[w],x=state.living.rivals[w];if(!rel.met||!x)continue;
@@ -85,7 +85,7 @@ function futureReady(w){const last=state.living.memories.find(m=>m.who===w&&m.ti
 function shadowTalkButtons(w){
  const s=shadows(),r=state.relationships[w],u=s.rumors[w];
  const n=w==='Nicole'&&r.trust>=10&&r.talk.days.length>=3;
- const buttons=(moveReady(w)?btn('Über das Zusammenziehen sprechen','moveAsk:'+w):'')+(loveReady(w)?btn('Ein besonderer Moment','loveAsk:'+w):'')+(futureReady(w)?btn('Über eure Zukunft sprechen','futureAsk:'+w):'')+(u&&['new','asked'].includes(u.status)?btn('Das Gerücht ansprechen','rumorAsk:'+w):'')+(s.conflicts[w]?btn('Missverständnis klären','conflictAsk:'+w):'')+(n?btn('Zeit unter Freundinnen','nicoleMenu'):'');
+ const buttons=weddingButtons(w)+(moveReady(w)?btn('Über das Zusammenziehen sprechen','moveAsk:'+w):'')+(loveReady(w)?btn('Ein besonderer Moment','loveAsk:'+w):'')+(futureReady(w)?btn('Über eure Zukunft sprechen','futureAsk:'+w):'')+(u&&['new','asked'].includes(u.status)?btn('Das Gerücht ansprechen','rumorAsk:'+w):'')+(s.conflicts[w]?btn('Missverständnis klären','conflictAsk:'+w):'')+(n?btn('Zeit unter Freundinnen','nicoleMenu'):'');
  return buttons?'<details class="heart-details"><summary>Persönliche Gespräche</summary><div class="actions">'+buttons+'</div></details>':''
 }
 function loveAsk(w){if(!loveReady(w)||!jointPresent(w))return;socialModal(w,'<p class="encounter-quote">'+esc(LOVE_STYLE[w].love)+'</p>'+btn('„Ich liebe dich auch.“','loveReply:'+w+':yes','primary')+btn('„Ich brauche noch etwas Zeit.“','loveReply:'+w+':later'))}
