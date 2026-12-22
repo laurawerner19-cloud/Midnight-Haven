@@ -1,10 +1,10 @@
 /* Each version is installed completely before replacing the active worker.
    The version endpoint always goes to the network. Game saves are never touched. */
-const SW_VERSION='0.5.1';
+const SW_VERSION='0.6.0';
 const CACHE='midnight-haven-'+SW_VERSION;
 const BASE=new URL('./',self.location.href);
-const FILES=['index.html','style.css','world.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','update.js','game.js','portraits.png','portraits-021.png','manifest.webmanifest','icon-192.png','icon-512.png'];
-const VERSIONED=new Set(['style.css','world.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','update.js','game.js']);
+const FILES=['index.html','style.css','world.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js','portraits.png','portraits-021.png','manifest.webmanifest','icon-192.png','icon-512.png','elegance-room.png','elegance-furnish.png','elegance-people.png','elegance-looks.png'];
+const VERSIONED=new Set(['style.css','world.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js']);
 const assetURL=name=>new URL(name+(VERSIONED.has(name)?'?v='+SW_VERSION:''),BASE).href;
 async function digest(response){
  const hash=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());

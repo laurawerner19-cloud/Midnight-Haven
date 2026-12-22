@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Details of Ravenwood · Version 0.5.1
+MIDNIGHT HAVEN – Visual Identity · Version 0.6.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Between the Lines · Version 0.4.1
@@ -299,3 +299,37 @@ INSTALLATION / UPDATE
 4. Zum Testen: Zuhause den Katalog öffnen, Sofa auswählen, Ansehen antippen,
    Vorschau verlassen, ohne zu kaufen. Im Café und am See Alexander ansprechen.
 Automatisierte Logiktests bestanden; iPhone/Safari-Gerätetest steht aus.
+
+UPDATE 0.6.0 – VISUAL IDENTITY | Dark Elegance (Variante B)
+---------------------------------------------------------
+Das Cottage besitzt erstmals ein hochdetailliertes, semi-realistisches
+2,5D-Spielbild mit Herbstfenstern, Holz, Samt, Messing und warmen Lichtern.
+16 separate Möbel-/Dekorationsgrafiken lassen sich wie bisher austauschen.
+Katalog und Raumvorschau verwenden die gleichen Grafiken.
+Die neuen erwachsenen Figuren besitzen jeweils individuelle Erscheinungsbilder;
+die Spielfigur übernimmt die Haarfarbe und Outfitform sowie die ausgewählten
+Farben und Accessoires. Die bisherigen Porträts bleiben erhalten.
+Für den ersten visuellen Entwicklungsschritt bleiben die anderen Schauplätze,
+Stadtkarte, Tierfiguren und die einzelnen Kleidungsprodukt-Icons noch in ihrem
+bisherigen Stil. Keine neuen Story-Kapitel oder Familienfunktionen.
+Bewegung erfolgt weiterhin per Tap-to-Move mit Kollisionsprüfung. Die
+Cottage-Interaktionspunkte wurden an das neue Layout angepasst. Ein beim
+Laden nicht mehr begehbarer alter Standort wird auf den Eingang gesetzt.
+Alle Bilder sind lokale Paketbestandteile, keine Internetbilder.
+Bei fehlenden Ressourcen greifen vereinfachte Canvas-Grafiken als Fallback.
+
+INSTALLATION / UPDATE
+1. Im bisherigen Spiel unter Optionen eine Datensicherung exportieren.
+2. ZIP entpacken und ALLE enthaltenen Dateien (inkl. der vier neuen PNGs)
+   in das bestehende GitHub-Pages-Verzeichnis hochladen/ersetzen.
+3. Sobald die Website veröffentlicht ist, in der bestehenden Homescreen-App
+   Optionen > App-Update > Update suchen > Version 0.6.0 installieren.
+   Alte Verknüpfung nicht löschen, URL unverändert lassen.
+4. Test: Cottage betreten, zu Bett/Küche/Sofa laufen, Katalog öffnen,
+   eine kostenlose Vorschau ansehen; anschließend Kleiderschrank ausprobieren.
+
+TECHNISCH GEPRÜFT
+JS-Syntax, Logikregression inkl. Spielstandmigration, Routen, Kauf und Vorschau,
+Rendern der neuen PNG-Assets mit echtem Canvas. Ein Safari-/iPhone-Gerätetest
+steht noch aus. Die vier zusätzlichen PNGs werden durch den Service Worker
+vollständig offline gespeichert und beim Update auf Integrität geprüft.
