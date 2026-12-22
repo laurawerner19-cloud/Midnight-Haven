@@ -70,8 +70,8 @@ function furnish(k='sofa'){if(household().active!=='cottage')return socialModal(
 function setFurnish(k,id){if(household().active!=='cottage')return;if(state.location!=='home'||!Object.hasOwn(FURNISH,k)||!Object.hasOwn(FURNISH[k].options,id))return;const h=state.home;if(!h.owned[k].includes(id)){if(!spend(FURNISH[k].options[id].price))return;h.owned[k].push(id)}h.furnish[k]=id;save();drawScene();furnish(k)}
 function giftShop(){if(!shopAllowed('flowers'))return;socialModal('Wildflower & Co.','<p class="note">Blumen & kleine Geschenke · '+money(state.money)+'</p><div class="home-list">'+Object.entries(GIFTS).map(([k,x])=>itemRow(x.name,money(x.price)+' · '+(state.home.gifts[k]||0)+' im Besitz',x.color,'buyGift:'+k,'Kaufen',state.money<x.price)).join('')+'</div>'+btn('Zurück','close','ghost'))}
 function buyGift(k){if(!shopAllowed('flowers')||!Object.hasOwn(GIFTS,k)||(state.home.gifts[k]||0)>=999||!spend(GIFTS[k].price))return;state.home.gifts[k]=(state.home.gifts[k]||0)+1;advance(3);save();if(shoppingOpen())giftShop();else homeRefresh()}
-function birthdayNow(w){const dt=new Date(Date.UTC(2026,8,1+state.day));const [m,d]=PREFERENCES[w].birthday;return dt.getUTCMonth()===m&&dt.getUTCDate()===d}
-function birthdayLabel(w){const [m,d]=PREFERENCES[w].birthday;return d+'. '+['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m]}
+function birthdayNow(w){return lifeBirthToday(w)}
+function birthdayLabel(w){return lifeBirthdayLabel(w)}
 function giftReady(w){const r=state.relationships[w];return r?.met&&(r.bond==='together'||r.talk.days.length>=2)&&npcLocation(w)===state.location}
 function preferenceKnown(w){const r=state.relationships[w];return !!(r.talk.topics.interests||r.talk.topics.personal||r.dates||r.bond==='together')}
 function giftMenu(w){if(!giftReady(w))return;const h=state.home,p=PREFERENCES[w],items=Object.keys(GIFTS).filter(k=>h.gifts[k]>0);

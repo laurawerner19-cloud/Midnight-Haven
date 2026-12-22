@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – As Time Goes By · Version 0.13.0
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – A New Beginning · Version 0.12.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -701,3 +704,53 @@ Version 0.12.0 installieren.
   spätere Familienereignisse. Keine Echtzeit-Medizin oder Komplikationen.
 - Automatisierte Tests aller drei Familienrouten sowie älterer Spielstände
   erfolgreich; kein echter iPhone-Test.
+
+UPDATE 0.13.0 – AS TIME GOES BY
+================================
+1. In der bisherigen App unter Optionen zuerst Spielstände exportieren.
+2. ZIP entpacken; alle enthaltenen Dateien in das bestehende Repository
+   (gleicher Ordner wie index.html) hochladen und vorhandene ersetzen.
+   Unveränderte Dateien bleiben im Repository. ZIP nicht selbst hochladen.
+3. GitHub Pages fertig bereitstellen lassen. In der installierten App
+   Optionen > Update suchen > 0.13.0 installieren. Keine Löschung der
+   Homescreen-App nötig. Sollte die Prüfung scheitern, warte kurz auf
+   die vollständige Bereitstellung; die alte Version bleibt verfügbar.
+4. Bestehende Spielstände werden automatisch erweitert. Erwachsene
+   behalten ihr bisheriges Alter beim Übergang. Kinder behalten Geburtstag,
+   Namen, Bedürfnisse, Vater und Erinnerungen.
+
+Neu:
+- Lebenskalender in Profil > Charakter / Beziehungen. Ein Lebensjahr
+  umfasst 60 Spieltage; die Jahreszeiten laufen im bisherigen Kalender.
+  Alle vier Bewohner und Spielfigur altern automatisch, auch ohne Kontakt.
+  Geburtstage können nachgefeiert werden. Noch unbekannte Bewohner werden
+  erst nach dem Kennenlernen im Kalender sichtbar.
+- Kinder wachsen ab Geburt: Baby, Kleinkind ab Jahr 1, Schulkind ab 6,
+  Teenager ab 13, erwachsen ab 18. Eigene altersgerechte Portraits,
+  Bedürfnisse, Aktivitäten, Meilensteine, Geburtstage und Entwicklungsalbum.
+  Schule ist wochentags 8–14 Uhr ein Zeitplan, kein neuer begehbarer Ort.
+- Familienausflüge und gemeinsames Essen/Spielen. Elternteil begleitet
+  im Journal, wenn anwesend und informiert. Noch keine neuen laufenden
+  Kindersprites oder physische Gruppenanimationen für Ausflüge.
+- Optional 7/30 Tage zusammenfassen (zuhause, nicht während
+  Schwangerschaft oder mit Terminen im Zeitraum). Bedürfnisse werden
+  versorgt, Geschäft bleibt geschlossen, bestehende passive Einnahmen
+  laufen weiter. Kein Zurückspulen.
+- Schwangerschaftsbauch ab dem 7. Spieltag, wächst in drei Stufen,
+  auch bei Richtungswechseln und verschiedenen Outfits; vorhandene
+  gemeinsame Szenen verwenden weiterhin ihre bisherigen Animationen.
+- Praxis am Lindenweg auf der Karte, geöffnet 9–17 Uhr. Begehbar,
+  Empfang, Wartebereich, Arzttermin in drei Abschnitten, kostenlos.
+  Geschlecht optional ab zweitem Abschnitt nach Vorsorgetermin erfahren.
+  Vorsorge und Geburt bleiben rein fiktive, vereinfachte Spielereignisse.
+- Begehbares Kinderzimmer: Familie > Kinderzimmer > Kinderzimmer betreten.
+  Wiege, Wickelkommode und Sessel sind interaktiv; schlafende Babys atmen
+  dezent animiert in der Wiege, Baby-Portrait bei Versorgung. Katalog bleibt
+  erhalten. Raum-Hintergrund zeigt Grundausstattung; keine komplette
+  Möbelneudarstellung bei Auswahl und keine Trage-/Wickelanimation.
+- Erwachsene altern rechnerisch; aktuell keine sichtbaren Altersmerkmale
+  bei Spielfigur/Bewohnern. Kein Tod, Auszug, Enkel oder weitere Generation.
+- Automatisiert getestet: alle drei Beziehungswege, Altsaves, Schwangerschaft,
+  Vorsorge, Geburt, Pflege, Altersstufen, Meilensteine, Geburtstag,
+  Zeitsprung, Ausflug, Navigation und bisherige Hochzeit/Story/Animationen.
+  Tatsächlicher iPhone-PWA-Test bleibt bei dir.

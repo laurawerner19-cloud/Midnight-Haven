@@ -74,3 +74,17 @@ defineCityScene('plaza',{top:148,bottom:336,left:24,right:416,exit:[162,279]},[
 ],[[105,92,25],[154,92,25],[307,100,24],[357,100,24],[99,273,27]]);
 // The fountain's upper spout is visually tall, the lower stone basin is the obstacle.
 WORLD.plaza.objects.find(o=>o.type==='fountain').footprint=[122,185,197,75];
+defineCityScene('clinic',{top:151,bottom:310,left:42,right:395,exit:[176,265]},[
+ cityObject('counter',42,78,115,82,'Empfang','clinicCheck',[161,181]),
+ cityObject('table',188,95,84,62,'Sprechzimmer','clinicCheck',[229,179]),
+ cityObject('bed',343,80,56,81),
+ cityObject('sofa',23,163,75,120,'Wartebereich','clinicWait',[119,228]),
+ cityObject('shelf',387,173,35,111),
+ cityObject('door',176,303,89,80,'Ausgang','map',[220,334])
+],[],[220,334]);
+defineCityScene('nursery',{top:190,bottom:329,left:43,right:399},[
+ cityObject('bed',59,142,101,93,'Wiege','nurseryCare',[181,239]),
+ cityObject('counter',323,174,88,103,'Wickelkommode','nurseryCare',[301,268]),
+ cityObject('sofa',11,226,101,111,'Sessel','nurseryDecor',[133,308]),
+ cityObject('door',179,329,82,43,'Ins Cottage','nurseryExit',[220,324])
+],[],[220,318]);

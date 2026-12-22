@@ -97,6 +97,7 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
   else if(!sprite)sprite=makeTintedSprite('looks',type+':'+hair,out.color)||makeTintedSprite('people','player:'+hair,out.color);
  }else sprite=artSprite('people',who);
  if(!sprite)return false;
+ if(who==='Player'&&state?.family?.pregnancy&&pregDays()>=7){if(!directional){const out=OUTFITS[currentOutfitId()]||OUTFITS.basic,base=directionalSprite('front',out.type,0,state.profile.hair,out.color);if(base){sprite=base;directional=true;facing='down'}}if(directional)sprite=pregnantSprite(sprite,facing)}
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
  if(directional)drawDirectional(c,sprite,facing);else if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
@@ -109,3 +110,15 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  c.restore();return true
 }
 function eleganceWalkable(x,y){return y>=ELEGANCE_LAYOUT.walkTop&&(y<=ELEGANCE_LAYOUT.walkBottom&&x>=ELEGANCE_LAYOUT.walkLeft&&x<=ELEGANCE_LAYOUT.walkRight||y> ELEGANCE_LAYOUT.walkBottom&&y<=344&&x>=188&&x<=247)}
+// Preserve the feet anchor and directional walk cycle while the silhouette
+// changes progressively. Only torso rows are stretched, never head or legs.
+const pregnancySprites=new WeakMap();
+function pregnantSprite(sprite,facing){
+ if(!state?.family?.pregnancy||pregDays()<7||!sprite)return sprite;
+ const phase=pregPhase(),side=['left','right'].includes(facing),key=phase+':'+(side?'side':facing);
+ let cache=pregnancySprites.get(sprite);if(!cache){cache=new Map();pregnancySprites.set(sprite,cache)}if(cache.has(key))return cache.get(key);
+ const [x,y,w,h]=sprite.box,pad=Math.ceil(w*.42),img=document.createElement('canvas');img.width=w+2*pad;img.height=h;
+ const c=img.getContext('2d'),strength=(side?[.16,.29,.45]:facing==='up'?[.04,.08,.12]:[.10,.19,.28])[phase];
+ for(let row=0;row<h;row++){const t=row/h;let extra=Math.round(w*strength*Math.pow(Math.max(0,1-Math.abs(t-.45)/.15),1.15));c.drawImage(sprite.img,x,y+row,w,1,pad-(side?0:extra/2),row,w+extra,1)}
+ const out={img,box:[0,0,img.width,h],anchor:(pad+w*(sprite.anchor??.5))/img.width};cache.set(key,out);return out
+}

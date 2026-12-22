@@ -358,3 +358,13 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .baby-need-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .baby-need-grid>div{display:grid;gap:5px;padding:8px;border:1px solid #5b4753;border-radius:10px}
 .baby-need-grid small{font-size:.79rem;color:#e3cfc2}
+/* As Time Goes By */
+.child-portrait{width:82px;height:82px;flex:none;border:1px solid #81616b;border-radius:15px;background-image:url('./ravenwood-child-ages.png');background-size:200% 400%;background-repeat:no-repeat;box-shadow:0 6px 20px #120e1540}
+.child-girl{background-position-x:0}.child-boy{background-position-x:100%}
+.child-toddler{background-position-y:0}.child-school{background-position-y:33.333%}.child-teen{background-position-y:66.667%}.child-adult{background-position-y:100%}
+.family-portrait-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.family-activity-portrait{display:flex;justify-content:center;margin:10px 0}.family-activity-portrait .child-portrait,.family-activity-portrait .baby-portrait{width:140px;height:140px}
+.life-baby{animation:life-breathe 2.8s ease-in-out infinite;transform-origin:center 75%}
+@keyframes life-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.035)}}
+@media(prefers-reduced-motion:reduce){.life-baby{animation:none}}
+.life-calendar,.life-timeline{display:grid;gap:5px}.life-celebration{display:grid;justify-items:center;gap:6px;padding:20px;border-radius:16px;background:radial-gradient(ellipse,#654353,#2d2530);color:#e7c7a6}.life-celebration span{font-size:30px}.life-celebration strong{font:56px Georgia,serif}
