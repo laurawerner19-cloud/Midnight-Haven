@@ -133,7 +133,7 @@ function jealousyButton(w){return jealousyOther(w)?btn('Über eure Gefühle spre
 function jealousyDialog(w){const other=jealousyOther(w);if(!other||npcLocation(w)!==state.location)return;socialModal(w,'<p>„Ich habe mitbekommen, dass du auch '+other+' näher kennenlernst. Ehrlich gesagt beschäftigt mich das. Ich möchte wissen, woran ich bin, ohne dir Vorschriften zu machen.“</p>'+btn('„Ich möchte mir noch Zeit lassen.“','jealousyReply:'+w+':open','primary')+btn('„Ich mag dich, aber ich entscheide selbst.“','jealousyReply:'+w+':boundary')+btn('„Ich möchte lieber befreundet bleiben.“','jealousyReply:'+w+':friend'))}
 function jealousyReply(w,c){if(!jealousyOther(w)||npcLocation(w)!==state.location||!['open','boundary','friend'].includes(c))return;const r=state.relationships[w];r.jealousyDiscussed=true;r.trust=clamp(r.trust+2);let t='„Danke für deine Ehrlichkeit. Ich werde dir Zeit lassen.“';if(c==='boundary')t='„Das respektiere ich. Ich wollte nur ehrlich mit dir sein.“';if(c==='friend'){r.path='friend';r.bond='single';t='„Verstanden. Danke, dass du es mir sagst.“'}remember('Ein ehrliches Gespräch mit '+w,t);relationshipMemory(w,'Über Gefühle gesprochen',t);save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
 function romanceEligible(w){
- const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||r.romancePromptAt===nowGame())return null;
+ const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||(r.romancePromptAt!==null&&nowGame()-r.romancePromptAt<1440))return null;
  if(!r.kissed&&r.dates>=3&&r.talk.dateDays.length>=3&&r.talk.days.length>=4&&talkAge(r)>=(w==='Mikhail'?7:5)&&meaningfulTopics(r)>=4&&r.attraction>=10&&r.trust>=16)return 'kiss';
  if(r.kissed&&r.bond!=='together'&&r.dates>=5&&r.talk.dateDays.length>=4&&talkAge(r)>=(w==='Mikhail'?14:10)&&r.talk.days.length>=5&&r.talk.kissDay!==null&&state.day-r.talk.kissDay>=2&&r.trust>=25&&r.attraction>=12)return 'bond';
  return null;
@@ -149,7 +149,7 @@ function romanceReply(w,answer){
   if(kind==='kiss'){r.kissed=true;r.talk.kissDay=state.day;t=ROMANCE[w].yes;remember('Erster Kuss mit '+w,t);relationshipMemory(w,'Erster Kuss',t)}
   else{r.bond='together';t=ROMANCE[w].together;remember('Eine Beziehung mit '+w,t);relationshipMemory(w,'Zusammengekommen',t)}
  }else if(c==='friend'){r.path='friend';r.bond='single';t='„Ich respektiere deine Entscheidung.“'}
- save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))
+ save();if(kind==='kiss'&&c==='yes'){hearts().lastJoint[w+':kiss']=state.day;return showJointMoment(w,'kiss','Euer erster Kuss',t)}socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))
 }
 function bondEnd(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;socialModal('Beziehung mit '+w,'<p>Du kannst die romantische Beziehung beenden. Die bisherigen Erinnerungen bleiben erhalten.</p>'+btn('Beziehung beenden','bondConfirm:'+w,'danger')+btn('Abbrechen','close'))}
 function bondConfirm(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;r.bond='single';r.path='friend';r.romancePromptAt=nowGame();remember('Beziehung beendet','Ich habe die Beziehung mit '+w+' beendet.');relationshipMemory(w,'Beziehung beendet','Ich möchte meinen eigenen Weg gehen.');save();modal.close();render('profile')}

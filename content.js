@@ -39,7 +39,7 @@ function restoreExtras(d,data){
  if(d.flags.shelfFound&&!d.inventory.includes('Alter Schlüssel'))d.inventory.push('Alter Schlüssel');
  d.phone={messages:{}}; for(const m of MESSAGES){const old=data.phone?.messages?.[m.id];if(old&&d.relationships[m.who].contact)d.phone.messages[m.id]={at:num(old.at,0,nowGame(d),nowGame(d)),read:!!old.read,reply:Number.isInteger(old.reply)&&old.reply>=0&&old.reply<m.options.length?old.reply:null}}
  d.events={lastDay:num(data.events?.lastDay,0,d.day,-1),pending:CHANCE_EVENTS.some(e=>e.id===data.events?.pending)?data.events.pending:null};
- return restoreHome(restoreTalk(restoreLiving(restoreSocial(d,data),data),data),data)
+ return restoreHearts(restoreHome(restoreTalk(restoreLiving(restoreSocial(d,data),data),data),data),data)
 }
 function unreadCount(){return state?phoneBadgeTotal():0}
 function deliverMessages(notify=true){if(!state)return;let added=0;for(const m of MESSAGES){const r=state.relationships[m.who];if(r.contact&&r.contactAt!==null&&nowGame()>=r.contactAt+m.delay&&!state.phone.messages[m.id]){state.phone.messages[m.id]={at:nowGame(),read:false,reply:null};added++}}if(added&&notify){toast(added===1?'Neue Nachricht auf deinem Handy.':added+' neue Nachrichten.');if(page==='phone'&&!modal.open)render('phone')}return added}

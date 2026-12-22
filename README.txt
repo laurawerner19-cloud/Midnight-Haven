@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Compact Life · Version 0.7.3
+MIDNIGHT HAVEN – Hearts & Secrets · Version 0.8.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
@@ -473,3 +473,53 @@ INSTALLATION / UPDATE
 5. Tests: JS-Syntax, Canvas-Rendern, Routen, Spielstände, Zähler und
    getrennte Bereiche, Lesen mit genau einmaliger Zeit-/EP-Änderung,
    Abbruch ohne doppelte Aktion. Echter iPhone/Safari-Test steht aus.
+
+
+UPDATE 0.8.0 – HEARTS & SECRETS
+-----------------------------
+- Erstes Treffen der drei romantischen Figuren bleibt unverbindlich.
+  Die Verabredungen erhalten einen dritten Dialogschritt; spätere
+  Treffen wechseln zwischen neuen, individuellen Gesprächen.
+  Zuneigung, Vertrauen und Anziehung werden getrennt und langsamer
+  aufgebaut. Bestehende Beziehungen und Spielstände bleiben erhalten.
+- Wiederholte Einladungen der Bewohner nach 2–4 Spieltagen, wenn
+  Voraussetzungen erfüllt sind und das letzte Treffen lange genug
+  zurückliegt. Maximal eine neue Einladung pro Tag. Ein ausdrückliches
+  Nein wird respektiert. Eigene Einladungen bleiben möglich.
+- Vier neue persönliche Gespräche, abhängig von Zeit, Vertrauen,
+  Gesprächstagen und gemeinsamem Treffen. Mikhail und Dimitri
+  erzählen einen Teil ihrer Vergangenheit; kein vollständiges Kapitel.
+- Gemeinsame Momente: bei Bewohnern oder direkt nach einem Treffen
+  erscheint bei passenden Voraussetzungen ein Menü. Spaziergang
+  am See/Marktplatz, freundschaftliche Umarmung, Händchenhalten,
+  weiterer Kuss nach dem ersten Kuss. Nicole bleibt eine Freundin.
+  Jede Art eines gemeinsamen Moments höchstens einmal am Spieltag
+  pro Bewohner; es gibt keine zusätzlichen Beziehungspunkte dafür.
+  Der erste Kuss bleibt eine eigene, ausdrücklich bestätigte Szene.
+- Geschenke und gemeinsame Abende zeigen ebenfalls kurze Szenen.
+  Neue Original-Paarillustrationen mit Annäherung, Überblendung und
+  sanfter Bewegung. Der Spaziergang bewegt die Figuren im Ausschnitt.
+  Das ist noch keine vollständige Skelett- oder Paar-Laufanimation
+  auf der begehbaren Karte. Paarbilder verwenden feste Standard-
+  Kleidung und brünette Haare. Spaziergang nutzt das aktuelle Outfit.
+  Keine vollständigen Sitz-, Tanz- und Kochanimationen zu zweit.
+  Reduzierte Bewegung zeigt direkt die Endpose.
+- Journal/Profil: gemeinsame Momente, persönliche Erinnerungen und
+  Zahl der Gesprächs- und Treffentage. Neue Daten werden mitgesichert.
+- Noch nicht enthalten: Hochzeit, Schwangerschaft, Kinder, Alterung,
+  umfassende NPC-Beziehungen, weitere Immobilien und volles Finale.
+
+AKTUELLE INSTALLATION / UPDATE
+1. Datensicherung in Optionen > Spielstände exportieren.
+2. ZIP entpacken und alle enthaltenen Dateien im bisherigen
+   GitHub-Pages-Verzeichnis ersetzen bzw. hinzufügen.
+3. Veröffentlichung abwarten. Optionen > Update > Update suchen
+   > Version 0.8.0 installieren. Homescreen-Verknüpfung behalten.
+4. Zum Testen: Nicole oder einen der Männer treffen. Bei ausreichend
+   Vertrauen „Gemeinsame Momente“ auswählen. Beim Schenken erscheint
+   die animierte Szene unmittelbar. Die persönlichen Gespräche
+   schalten sich erst mit Spieltagen, Vertrauen und Treffen frei.
+5. Tests: JS-Syntax, Canvas-Szenen, Bewegung, Einkäufe, Altsaves,
+   Nachrichtenzähler, mehrstufiges Treffen, Zustimmungsbedingungen,
+   einmalige gemeinsame Momente, Geheimnisse, Wieder-Einladungen,
+   Ablehnung und Speicherung. Echter iPhone/Safari-Test noch offen.

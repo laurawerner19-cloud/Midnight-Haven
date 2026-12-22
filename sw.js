@@ -1,10 +1,10 @@
 /* Each version is installed completely before replacing the active worker.
    The version endpoint always goes to the network. Game saves are never touched. */
-const SW_VERSION='0.7.3';
+const SW_VERSION='0.8.0';
 const CACHE='midnight-haven-'+SW_VERSION;
 const BASE=new URL('./',self.location.href);
-const FILES=['index.html','style.css','world.js','city-layout.js','city-art.js','activity.js','compact.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js','portraits.png','portraits-021.png','manifest.webmanifest','icon-192.png','icon-512.png','elegance-room.png','elegance-furnish.png','elegance-people.png','elegance-looks.png','ravenwood-pets.png','ravenwood-shop.png','ravenwood-cafe.png','ravenwood-clothes.png','ravenwood-flowers.png','ravenwood-plaza.png','ravenwood-lake.png','ravenwood-map.png','ravenwood-products.png','ravenwood-walk-side.png','ravenwood-walk-back.png','ravenwood-walk-front.png','ravenwood-actions.png'];
-const VERSIONED=new Set(['style.css','world.js','city-layout.js','city-art.js','activity.js','compact.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js']);
+const FILES=['index.html','style.css','world.js','city-layout.js','city-art.js','activity.js','compact.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js','hearts.js','ravenwood-hearts.png','portraits.png','portraits-021.png','manifest.webmanifest','icon-192.png','icon-512.png','elegance-room.png','elegance-furnish.png','elegance-people.png','elegance-looks.png','ravenwood-pets.png','ravenwood-shop.png','ravenwood-cafe.png','ravenwood-clothes.png','ravenwood-flowers.png','ravenwood-plaza.png','ravenwood-lake.png','ravenwood-map.png','ravenwood-products.png','ravenwood-walk-side.png','ravenwood-walk-back.png','ravenwood-walk-front.png','ravenwood-actions.png'];
+const VERSIONED=new Set(['style.css','world.js','city-layout.js','city-art.js','activity.js','compact.js','content.js','social.js','living.js','talk.js','home.js','catalog.js','context.js','elegance-atlas.js','elegance.js','update.js','game.js','hearts.js']);
 const assetURL=name=>new URL(name+(VERSIONED.has(name)?'?v='+SW_VERSION:''),BASE).href;
 async function digest(response){
  const hash=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());

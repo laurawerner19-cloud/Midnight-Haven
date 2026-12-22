@@ -88,7 +88,7 @@ function talkTopics(w){
 }
 function talkHeader(w,subtitle){return '<div class="row between encounter-top"><div class="eyebrow">'+esc(subtitle)+' · '+clock()+'</div>'+btn('×','talkLeave','ghost')+'</div><div class="encounter-head"><button class="portrait-preview" data-act="talkPortrait:'+w+'" aria-label="Porträt vergrößern"><div class="portrait-art portrait-'+w+'"></div></button><div class="encounter-identity"><h2>'+PEOPLE[w].full+'</h2><p class="note">'+relationshipStage(w)+'</p></div></div>'}
 function talkMenu(w){if(!state.relationships[w]||npcLocation(w)!==state.location)return toast(w+' ist gerade nicht hier.');activeTalk=null;const r=state.relationships[w];if(!r.met)return talkStart(w,'intro');let keys=talkTopics(w);
- showModal('<div class="encounter-dialog talk-dialog">'+talkHeader(w,'Begegnung')+'<p class="encounter-quote">'+esc(contextGreeting(w))+'</p><div class="talk-topics">'+keys.map(k=>btn(TALK_LABELS[k],'talkStart:'+w+':'+k)).join('')+(r.contact?btn('Treffen vorschlagen','datePlan:'+w):contactReady(w)?btn('Nach der Nummer fragen','numberRequest:'+w):'')+giftButtons(w)+'</div>'+(!keys.length?'<p class="note">Für heute habt ihr euch schon unterhalten. Neue Themen ergeben sich mit der Zeit.</p>':'')+rivalryTalk(w)+jealousyButton(w)+btn('Verabschieden','talkLeave','ghost')+'</div>');
+ showModal('<div class="encounter-dialog talk-dialog">'+talkHeader(w,'Begegnung')+'<p class="encounter-quote">'+esc(contextGreeting(w))+'</p><div class="talk-topics">'+keys.map(k=>btn(TALK_LABELS[k],'talkStart:'+w+':'+k)).join('')+(r.contact?btn('Treffen vorschlagen','datePlan:'+w):contactReady(w)?btn('Nach der Nummer fragen','numberRequest:'+w):'')+giftButtons(w)+'</div>'+(!keys.length?'<p class="note">Für heute habt ihr euch schon unterhalten. Neue Themen ergeben sich mit der Zeit.</p>':'')+rivalryTalk(w)+jealousyButton(w)+(secretReady(w)?btn('Ein persönliches Gespräch','secretStart:'+w):'')+jointButtons(w)+btn('Verabschieden','talkLeave','ghost')+'</div>');
 }
 function memoryLine(w){const t=state.relationships[w].talk.topics;if(t.past?.disclosed)return '„Weißt du noch, als ich dir erzählt habe, warum ich hier bin?“';if(t.personal)return '„Ich erinnere mich an unser persönliches Gespräch.“';if(t.interests)return '„Wir haben uns über unsere Interessen unterhalten.“';return '„Wir haben über Ravenwood gesprochen.“'}
 function storyTalk(w){return ['„Du möchtest über den Nachlass sprechen?“','„Was weißt du über das Foto?“',state.flags.shelfFound?'„Die Namen Volkov und Blackwood verbindet mehr als eine alte Bekanntschaft.“':'„Das alte Regal im Buchladen ist ein guter Anfang.“','„Ich suche selbst weiter.“','„Das ist deine Entscheidung. Achte auf die Hinweise.“','„Wo soll ich als Nächstes suchen?“',state.flags.chapter2==='lead'?'„Am See findest du die Gedenktafel.“':state.flags.shelfFound?'„Das Journal enthält die Hinweise, die du bereits gesammelt hast.“':'„Lies zuerst den Brief und sieh dir das Regal an.“','„Ich möchte vorsichtig sein.“','„Das ist klug.“']}
@@ -152,6 +152,7 @@ function talkCommit(full=false){
 function talkPortrait(w){if(!state.relationships[w])return;showModal('<div class="stack"><div class="row between"><h2>'+PEOPLE[w].full+'</h2>'+btn('‹ Zurück','talkBack:'+w,'ghost')+'</div><div class="portrait-large portrait-art portrait-'+w+'"></div>'+btn('Zur Begegnung','talkBack:'+w,'primary')+'</div>')}
 function talkDispatch(a,b,c){switch(a){
  case 'dateFollow':dateFollow(Number(b),Number(c));break;
+ case 'dateFinal':dateFinal(Number(b),Number(c));break;
  case 'talkStart':talkStart(b,c);break;
  case 'talkReply':talkReply(Number(b));break;
  case 'talkLeave':pendingDateTalk=null;if(activeTalk)talkCommit(false);else{modal.close();render('scene')}break;
@@ -160,8 +161,10 @@ function talkDispatch(a,b,c){switch(a){
  default:return false;
  }return true}
 function dateContent(w){
- const d=previousDateContent(w);
- if(w==='Nicole'||flirtReady(w))return d;
+ const base=previousDateContent(w),d=heartDateContent(w,base);
+ if(d.late)return d;
+ if(w==='Nicole')return d;
+ if(flirtReady(w)&&state.relationships[w].dates>=1&&state.relationships[w].path!=='friend')return d;
  const early={
  Mikhail:['Am See bleibt Mikhail am Ufer stehen. „Hier kann man seine Gedanken ordnen. Gehst du oft spazieren?“','„Ja, dabei kann ich gut nachdenken.“','„Das kann ich verstehen.“','„Ich entdecke die Umgebung erst.“','„Dann nimm dir Zeit. Es gibt einiges zu sehen.“'],
  Dimitri:['Dimitri deutet auf den Brunnen. „Der beste Treffpunkt hier, sofern man keinen Regen erwischt. Was machst du gern in deiner Freizeit?“','„Ich lese oder gehe spazieren.“','„Klingt nach einem entspannten Nachmittag.“','„Ich probiere gerne neue Sachen aus.“','„Gut. Ravenwood hat bestimmt noch ein paar Überraschungen.“'],
@@ -177,4 +180,10 @@ const DATE_FOLLOW={
  Alexander:[['„Was hat dir an unserem Treffen am besten gefallen?“','„Dass wir einfach wir selbst sein konnten.“'],['„Ich genieße diese kleine Auszeit.“','„Ich auch. Danke dafür.“']]
 };
 function dateReply(id,i){const a=state.social.appointments.find(x=>x.id===id&&x.status==='planned');if(!a||state.location!==DATE_DATA[a.who].loc||nowGame()<a.at||nowGame()>a.at+45)return;const op=dateContent(a.who).choices[i];if(!op)return;pendingDateTalk={id,i,who:a.who};const choices=DATE_FOLLOW[a.who];showModal('<div class="encounter-dialog talk-dialog">'+talkHeader(a.who,'Verabredung').replace('data-act="talkPortrait:'+a.who+'"','disabled')+'<div class="talk-player"><small>Du</small><p>'+esc(op[0])+'</p></div><p class="encounter-quote">'+esc(op[1])+'</p><div class="actions encounter-choices">'+choices.map((o,j)=>btn(esc(o[0]),'dateFollow:'+id+':'+j)).join('')+btn('Treffen beenden','dateFollow:'+id+':2','ghost')+'</div></div>')}
-function dateFollow(id,j){const p=pendingDateTalk;if(!p||p.id!==id||![0,1,2].includes(j))return;pendingDateTalk=null;const o=DATE_FOLLOW[p.who][j];return finishDateReply(id,p.i,o?[j,o[1]]:null)}
+function dateFollow(id,j){
+ const p=pendingDateTalk;if(!p||p.id!==id||![0,1,2].includes(j))return;
+ if(j===2){pendingDateTalk=null;return finishDateReply(id,p.i,null)}
+ p.follow=j;const o=DATE_FOLLOW[p.who][j];
+ showModal('<div class="encounter-dialog talk-dialog">'+talkHeader(p.who,'Verabredung').replace('data-act="talkPortrait:'+p.who+'"','disabled')+'<div class="talk-player"><small>Du</small><p>'+esc(o[0])+'</p></div><p class="encounter-quote">'+esc(o[1])+'</p><p class="note">'+esc(p.who)+' wartet auf deine Antwort.</p>'+btn('„Ich fand es schön, dich besser kennenzulernen.“','dateFinal:'+id+':0','primary')+btn('„Danke für deine Zeit. Ich muss langsam los.“','dateFinal:'+id+':1')+'</div>');
+}
+function dateFinal(id,j){const p=pendingDateTalk;if(!p||p.id!==id||![0,1].includes(j)||![0,1].includes(p.follow))return;pendingDateTalk=null;const o=DATE_FOLLOW[p.who][p.follow];const end=j===0?({Nicole:'„Das sollten wir wiederholen.“',Mikhail:'„Das nächste Mal erzähle ich dir vielleicht mehr.“',Dimitri:'„Dann bis zum nächsten Abenteuer.“',Alexander:'„Ich freue mich auf ein Wiedersehen.“'})[p.who]:'„Natürlich. Bis bald.“';return finishDateReply(id,p.i,[p.follow,o[1]+' '+end])}
