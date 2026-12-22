@@ -77,7 +77,7 @@ function jointPose(c,w,k,alpha=1,dy=0){
 }
 function jointDraw(c,w,k,loc,p){
  const W=480,H=270;const moving=artMotionAllowed(),walk=k==='walk';
- const bg=loc==='home'?elegance.room:cityImage(loc);
+ const bg=loc==='home'?residenceArt():cityImage(loc);
  c.clearRect(0,0,W,H);c.fillStyle='#242029';c.fillRect(0,0,W,H);
  if(eleganceLoaded(bg)){c.save();c.globalAlpha=.72;const s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight);const dw=bg.naturalWidth*s,dh=bg.naturalHeight*s;c.drawImage(bg,(W-dw)/2+(walk&&moving?Math.sin(p*Math.PI)*-8:0),(H-dh)/2,dw,dh);c.restore()}
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c17264a');g.addColorStop(.8,'#251a2377');g.addColorStop(1,'#19151bee');c.fillStyle=g;c.fillRect(0,0,W,H);

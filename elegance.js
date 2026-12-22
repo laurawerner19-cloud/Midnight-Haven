@@ -5,7 +5,7 @@ function eleganceLoaded(img){return !!(img&&img.complete&&img.naturalWidth)}
 function eleganceReady(){return eleganceLoaded(elegance.room)&&eleganceLoaded(elegance.furnish)}
 function initElegance(){
  if(typeof Image==='undefined')return;
- for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png',side:'ravenwood-walk-side.png',back:'ravenwood-walk-back.png',front:'ravenwood-walk-front.png',action:'ravenwood-actions.png'})){
+ for(const [key,file] of Object.entries({room:'elegance-room.png',rosewood:'ravenwood-rosewood.png',willow:'ravenwood-willow.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png',side:'ravenwood-walk-side.png',back:'ravenwood-walk-back.png',front:'ravenwood-walk-front.png',action:'ravenwood-actions.png'})){
    const img=new Image();elegance[key]=img;
    img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal);if(page==='profile')paintCatalogPreviews(app)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
    img.onerror=()=>console.warn('Dark Elegance asset unavailable:',file);
@@ -18,10 +18,11 @@ function artFit(c,s,x,y,w,h,mode='contain'){
  if(mode==='contain'){const r=Math.min(w/sw,h/sh);dw=sw*r;dh=sh*r}
  c.drawImage(s.img,sx,sy,sw,sh,x+(w-dw)/2,y+h-dh,dw,dh);return true
 }
-function eleganceFloor(c){if(!eleganceReady())return false;c.drawImage(elegance.room,0,0,W,H);const r=ELEGANCE_LAYOUT.rug;artFit(c,artSprite('furnish','rug:'+currentFurnish('rug')),...r,'stretch');return true}
+function eleganceFloor(c){if(!eleganceReady())return false;c.drawImage(residenceArt(),0,0,W,H);if(residence().art!=='room'&&eleganceLoaded(elegance[residence().art]))return true;const r=ELEGANCE_LAYOUT.rug;artFit(c,artSprite('furnish','rug:'+currentFurnish('rug')),...r,'stretch');return true}
 function eleganceObject(c,o){
  if(!eleganceReady())return false;
  if(o.type==='pet'||o.type==='npc')return false;
+ if(residence().art!=='room'&&eleganceLoaded(elegance[residence().art]))return true;
  if(o.type==='sofa'||o.type==='bed'){const r=ELEGANCE_LAYOUT[o.type];return artFit(c,artSprite('furnish',o.type+':'+currentFurnish(o.type)),...r,'stretch')}
  if(o.type==='table'){const r=ELEGANCE_LAYOUT.decor;artFit(c,artSprite('furnish','decor:'+currentFurnish('decor')),...r);return true}
  return true; // Kitchen, shower, wardrobe, exit and fixed plants are on the background layer.

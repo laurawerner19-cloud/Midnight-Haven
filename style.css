@@ -295,3 +295,12 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .heart-details{border:1px solid #55434f;border-radius:12px;padding:10px 12px}
 .heart-details summary{cursor:pointer;color:#d9b8a0;font-weight:600;min-height:28px}
 .heart-details[open] summary{margin-bottom:10px}
+.property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.property-card{overflow:hidden;border:1px solid #55434f;border-radius:12px;background:#302731}
+.property-card img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block}
+.property-info{padding:9px;display:grid;gap:6px;min-width:0}
+.property-info strong{font-size:.94rem;overflow-wrap:anywhere}
+.property-info small{color:#c5b1b5}
+.property-hero{width:100%;max-height:28vh;object-fit:contain;display:block;border-radius:12px;background:#211b24}
+.invest-progress{height:6px;background:#211b24;border-radius:5px;overflow:hidden}
+.invest-progress span{display:block;height:100%;background:#c39b87}

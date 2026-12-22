@@ -52,6 +52,7 @@ function npcLocation(w){
  const date=state.social.appointments.find(a=>a.who===w&&a.status==='planned'&&nowGame()>=a.at-30&&nowGame()<=a.at+45);
  if(date)return DATE_DATA[w].loc;
  const v=state.living.visit;if(v?.who===w&&v.until>=nowGame())return 'shop';
+ if(residencePresent(w))return 'home';
  return LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away';
 }
 /* Fixed, non-overlapping positions per location, reused for drawing and hit tests. */

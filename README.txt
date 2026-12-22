@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Between Love & Shadows · Version 0.9.0
+MIDNIGHT HAVEN – Our Shared Home · Version 0.10.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
@@ -588,3 +588,37 @@ AKTUELLE INSTALLATION / UPDATE
    Liebesgeständnis, Zukunft, Kochkosten, Übernachtung, Gerücht,
    Konflikt, Nicole-Aktivitäten, Hauptgeschichte ohne Beziehung.
    Echter iPhone/Safari-Test noch offen.
+
+
+UPDATE 0.10.0 – OUR SHARED HOME
+===============================
+Voraussetzung: Die komplette Version 0.9.0 ist bereits veröffentlicht.
+Nur die Dateien aus dem Update-ZIP entpacken und im vorhandenen Repository
+hochladen. Unveränderte Dateien (insbesondere Grafiken) nicht löschen.
+Vorher im Spiel eine Datensicherung exportieren. Nach der Veröffentlichung:
+Optionen > Update suchen > Version 0.10.0 installieren.
+
+- Kapitel 1–3: je vier zusätzliche Ermittlungen mit unterschiedlichen Orten,
+  zwei Antwortmöglichkeiten, Hinweisen im Inventar und im Journal.
+  Pro Spieltag wird jeweils der nächste Schritt verfügbar; keine verpflichtende
+  Romanze. Bereits abgeschlossene Kapitel bleiben abgeschlossen; die neuen
+  Ermittlungen lassen sich im Journal optional nachholen.
+- Zusammenziehen: feste Partnerschaft seit mindestens zehn Spieltagen,
+  Vertrauen mindestens 42, erwidertes Liebesgeständnis und gemeinsame
+  Zukunftsvorstellung. Erst dann im persönlichen Gespräch verfügbar.
+  Zustimmung erforderlich; bei Ablehnung später neu ansprechen.
+- Gemeinsamer Haushalt am Hauptwohnsitz: täglich 18 Euro und 2 Vorräte
+  vom Partner; freiwillige Einzahlung, Vorratskauf, Frühstück, Abendessen,
+  aufräumen und Tagesplanung. Abends/morgens ist der Partner zu Hause,
+  sofern kein Treffen oder Besuch an einem anderen Ort stattfindet.
+  Bei Auszug verbleibt die Haushaltskasse vollständig bei dir.
+- Stadt > Immobilien: Rosewood House (1800 Euro), Willow Lake Retreat
+  (1050 Euro), optional Midnight & Co. (900 Euro; 22 Euro pro neuem Spieltag).
+  Beide Wohnungen sind begehbar, verwenden noch dieselbe grundlegende
+  Raumaufteilung und sind fest eingerichtet. Cottage-Einrichtung bleibt
+  individuell editierbar, Haustiere reisen mit. Hauptwohnsitz frei wählbar
+  zwischen Cottage und Rosewood. Zweites Geschäft zunächst nur Beteiligung.
+- Verlobung, Hochzeit, Schwangerschaft, Kinder und Alterung noch nicht enthalten.
+- Automatisierte Tests: Kapitelgates und Altspielstände, gemeinsame Aufgaben,
+  Immobilien, Einnahmen, Wege, Darstellung, Rückwärtskompatibilität.
+  Echte iPhone-PWA und GitHub-Pages-Veröffentlichung noch nicht vor Ort getestet.
