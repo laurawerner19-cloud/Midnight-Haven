@@ -1,5 +1,5 @@
 MIDNIGHT HAVEN 0.1 – Welcome to Ravenwood
-Erster eigener spielbarer Prototyp · Deutsch · Version 0.1.1
+Erster eigener spielbarer Prototyp · Deutsch · Version 0.2.0
 
 INSTALLATION AUF DEM IPHONE (PWA)
 1. ZIP entpacken. Alle Dateien im Ordner Midnight-Haven-0.1 zusammenlassen.
@@ -60,3 +60,27 @@ UPDATE 0.1.1
 - Vorgeschichten werden bei Auswahl erklärt und im Profil angezeigt.
 - Spielstandschema und Speicher-Key bleiben gleich; vor Update Sicherung
   exportieren und die Dateien im gleichen GitHub-Repository ersetzen.
+
+UPDATE 0.2 – Bound by Shadows
+- Die realistischen Porträts der vier Figuren sind im Paket enthalten.
+  Alle Spielgrafiken funktionieren offline. Die begehbaren Schauplätze bleiben
+  Canvas-Illustrationen mit zusätzlichen Details, Lichteffekten und Texturen.
+- Dimitri am Marktplatz, Alexander im Café. Gespräche und Antworten ändern
+  Zuneigung, Vertrauen und Respekt. Beide sind erwachsene Figuren.
+- Handy: Kontaktliste; nach dem ersten Treffen werden Nachrichten im Abstand
+  von 10 bis 140 Spielminuten freigeschaltet. Antworten sind freiwillig.
+- Journal > Kapitel 1: Nikolais Brief öffnen, altes Regal im Buchladen
+  untersuchen und entscheiden, wem man vertraut. Kapitel 2 folgt später.
+- Zufallsereignisse beim Ortswechsel, höchstens eines pro Spieltag; eine
+  ausstehende Begegnung kann über die Spielansicht geöffnet werden.
+- Speicher-Key und Schema 1 bleiben kompatibel. Alte Spielstände bekommen
+  die neuen Felder automatisch. Vor dem Update trotzdem exportieren.
+- Alle Dateien in dasselbe GitHub-Repository und denselben Ordner hochladen,
+  auch die neue content.js und portraits.png. Bei alter Ansicht App schließen,
+  online neu öffnen und im Startmenü die Versionsnummer 0.2 kontrollieren.
+- Die Romance-Story ist noch ein regelbasiertes erstes Kapitel; autonome NPC-
+  Tagesabläufe, echte Verabredungsplanung, Familie, Kleiderschrank, Haustiere,
+  vollständige dynamische Beziehungen und weitere Kapitel fehlen noch.
+- Bestimmte Eigenschaften (Empathisch, Willensstark, Schlagfertig,
+  Romantisch) schalten zusätzliche Dialogantworten bei einzelnen Bewohnern
+  frei. Die vollständige Hintergrundgeschichte pro Charakter folgt später.
