@@ -66,7 +66,7 @@ for(const [loc,slots] of Object.entries(NPC_SLOTS)){NPC_OBJECTS[loc]={};for(cons
 function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)),loc==='home'?homeObjects():[])}
 function peopleAt(loc){return Object.keys(LIVING_NPCS).filter(w=>npcLocation(w)===loc)}
 function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
-function livingUnread(){return state?state.living.inbox.filter(m=>!m.read).length:0}
+function livingUnread(){return state?state.living.inbox.filter(m=>!m.read&&state.relationships[m.who]?.contact).length:0}
 function livingTick(notify=true){
  if(!state)return;const l=state.living;let changed=false,notice='';
  if(l.visit&&l.visit.until<nowGame()){l.visit=null;changed=true}

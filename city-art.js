@@ -128,5 +128,5 @@ function sceneLight(c,hour,scene){
 // Animation uses a low-frequency redraw when idle; moving sprites use existing rAF loop.
 function initCityAtmosphere(){
  if(typeof setInterval!=='function')return;
- setInterval(()=>{if(typeof state!=='undefined'&&state&&page==='scene'&&cv&&!raf&&!modal.open&&!paused&&!document.hidden&&artMotionAllowed())drawScene()},240);
+ setInterval(()=>{if(typeof state!=='undefined'&&state&&page==='scene'&&cv&&!raf&&!sceneActivity&&!modal.open&&!paused&&!document.hidden&&artMotionAllowed())drawScene()},240);
 }

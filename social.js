@@ -25,7 +25,7 @@ function restoreSocial(d,old){
  return d;
 }
 function planned(w){return state.social.appointments.find(a=>a.status==='planned'&&(!w||a.who===w))}
-function socialUnread(){return state?Object.values(state.social.invites).filter(x=>x==='new').length:0}
+function socialUnread(){return state?Object.keys(DATE_DATA).filter(w=>state.relationships[w]?.contact&&state.social.invites[w]==='new'&&!planned(w)).length:0}
 function socialTick(notify=true){
  if(!state)return;let changed=false,news=false;
  for(const a of state.social.appointments)if(a.status==='planned'&&nowGame()>a.at+45){a.status='missed';remember('Verabredung verpasst','Das Treffen mit '+a.who+' hat nicht stattgefunden. Ich kann ein neues vereinbaren.');changed=true;}
@@ -44,7 +44,7 @@ function appointmentQuick(){
  return '<div class="panel row between appointment-quick"><div class="grow"><strong>'+esc(DATE_DATA[a.who].title)+'</strong><small>'+esc(appointmentTime(a))+'</small></div>'+btn(remaining>0?'Warten':'Treffen','dateAttend:'+a.id,'primary')+'</div>';
 }
 function socialPhone(){
- const list=state.social.appointments.filter(a=>a.status==='planned').sort((a,b)=>a.at-b.at), invites=Object.keys(DATE_DATA).filter(w=>['new','seen','later'].includes(state.social.invites[w])&&!planned(w));
+ const list=state.social.appointments.filter(a=>a.status==='planned').sort((a,b)=>a.at-b.at), invites=Object.keys(DATE_DATA).filter(w=>state.relationships[w]?.contact&&['new','seen','later'].includes(state.social.invites[w])&&!planned(w));
  return '<div class="panel stack social-panel"><div class="row between"><h3>Verabredungen</h3><span class="badge">'+(list.length+(state.home.guest?1:0))+' geplant</span></div>'+(state.home.guest?'<div class="row between entry"><div class="grow"><strong>Besuch von '+state.home.guest.who+'</strong><small>'+esc(appointmentTime(state.home.guest))+' · Cottage</small></div>'+btn('Nach Hause','petHome')+'</div>':'')+list.map(a=>'<div class="row between entry"><div class="grow"><strong>'+DATE_DATA[a.who].title+'</strong><small>'+esc(appointmentTime(a))+' · '+WORLD[DATE_DATA[a.who].loc].title+'</small></div>'+btn('Details','dateDetail:'+a.id)+'</div>').join('')+invites.map(w=>'<div class="row between entry"><div class="grow"><strong>'+PEOPLE[w].full+'</strong><small>'+esc(DATE_DATA[w].invite)+'</small></div>'+btn(state.social.invites[w]==='new'?'Neu ›':'Ansehen','dateInvite:'+w)+'</div>').join('')+(!list.length&&!invites.length&&!state.home.guest?'<p class="note">Noch keine offenen Treffen. Du kannst Kontakte selbst einladen.</p>':'')+'</div>';
 }
 function socialModal(title,body){showModal('<div class="stack"><div class="row between"><h2>'+esc(title)+'</h2>'+btn('×','close','ghost')+'</div>'+body+'</div>')}

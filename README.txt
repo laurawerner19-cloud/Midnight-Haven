@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Compact Life · Version 0.7.3
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -433,3 +436,40 @@ INSTALLATION / UPDATE
    und rechts tippen. Prüfe Schrittfolge, Aussehen und Kleidung. Die
    technische Prüfung nutzt Canvas und simulierte Frame-Animation;
    der Test auf dem tatsächlichen iPhone steht aus.
+
+UPDATE 0.7.3 – COMPACT LIFE
+------------------------
+- Handy: getrennte Bereiche Chats, Treffen, Anrufe & Kontakt. Jeder
+  Bereich zählt nur seine eigenen ungelesenen Einträge. Das Handy-Symbol
+  zählt alle drei Arten von Hinweisen zusammen; beim Öffnen springt das
+  Handy zum Bereich mit neuen Hinweisen, sofern der aktuelle keine hat.
+  Spontane Kontakte zeigen ungelesene Einträge zuerst, mit Seitenwechsel.
+- Profil: Charakter, Beziehungen, Besitz. Bedürfnisse können auf den
+  Nicht-Orts-Ansichten bei Bedarf aufgeklappt werden. Beziehungen
+  lassen sich aufklappen, Fähigkeiten erscheinen im Raster.
+- Journal: Geschichte, Tagebuch, Erinnerungen. Einträge kompakt und
+  aufklappbar, seitenweise; Erinnerungen nach Bewohner filterbar.
+- Optionen: Update, Spielzeit, Spielstände mit separaten Bereichen.
+  Stadtkarte und Spielszene bleiben grafisch unverändert.
+- Beim Lesen und Kaffeetrinken 16 neue Original-Posen (vier Grundoutfits,
+  je zwei Lese- und zwei Trinkposen), mit sichtbarem Buch bzw. Tasse.
+  Beim Kochen Dampf, beim Ausruhen sanfter Lichteffekt, beim Schlafen
+  Abdunkeln. Kurze visuelle Sequenzen vor der normalen Spielaktion,
+  die nach Ablauf genau einmal verarbeitet wird. Bei aktivierter
+  reduzierter Bewegung werden die Sequenzen übersprungen.
+  Noch keine vollständige Koch-, Sitz-, Dusch- oder Haustieranimation.
+- Alle Inhalte, Preise und Spielstände bleiben kompatibel. 0.8 mit
+  weiter vertieften Beziehungen folgt später.
+
+INSTALLATION / UPDATE
+1. Datensicherung in Optionen > Spielstände exportieren.
+2. ZIP entpacken und alle Dateien im gleichen GitHub-Pages-Verzeichnis ersetzen.
+3. Veröffentlichung abwarten, dann Optionen > Update > Update suchen
+   > Version 0.7.3 installieren. Homescreen-Verknüpfung nicht löschen.
+4. Zum Testen Handy öffnen und Zähler der drei Bereiche prüfen. Eine
+   Einladung, einen Chat und einen spontanen Kontakt öffnen; auf die
+   jeweiligen Zähler achten. Profil/Journal/Optionen wechseln. Am
+   Lesetisch lesen oder im Café Kaffee trinken.
+5. Tests: JS-Syntax, Canvas-Rendern, Routen, Spielstände, Zähler und
+   getrennte Bereiche, Lesen mit genau einmaliger Zeit-/EP-Änderung,
+   Abbruch ohne doppelte Aktion. Echter iPhone/Safari-Test steht aus.

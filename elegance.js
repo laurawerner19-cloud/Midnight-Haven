@@ -5,7 +5,7 @@ function eleganceLoaded(img){return !!(img&&img.complete&&img.naturalWidth)}
 function eleganceReady(){return eleganceLoaded(elegance.room)&&eleganceLoaded(elegance.furnish)}
 function initElegance(){
  if(typeof Image==='undefined')return;
- for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png',side:'ravenwood-walk-side.png',back:'ravenwood-walk-back.png',front:'ravenwood-walk-front.png'})){
+ for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png',side:'ravenwood-walk-side.png',back:'ravenwood-walk-back.png',front:'ravenwood-walk-front.png',action:'ravenwood-actions.png'})){
    const img=new Image();elegance[key]=img;
    img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal);if(page==='profile')paintCatalogPreviews(app)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
    img.onerror=()=>console.warn('Dark Elegance asset unavailable:',file);
@@ -64,7 +64,7 @@ function directionalSprite(group,type,frame,hair,col){
   }
   // Restrict warm brown hair tint to head/shoulder area. In profile,
   // the exposed face is on the right, and bright skin is left unchanged.
-  if(hairColor&&ry<.34&&r>g+4&&g>b+3&&lum>22&&lum<150&&(group==='back'||group==='side'&&(headX<.70||lum<66)||group==='front'&&(headX<.29||headX>.71||lum<52))){
+  if(hairColor&&ry<.34&&r>g+4&&g>b+3&&lum>22&&lum<150&&(group==='back'||group==='side'&&(headX<.70||lum<66)||(group==='front'||group==='action')&&(headX<.29||headX>.71||lum<52))){
    const weight=Math.min(1,(.34-ry)*22,(150-lum)/24);
    for(let j=0;j<3;j++){const v=Math.min(255,hairColor[j]*lum/74);p[i+j]=p[i+j]*(1-weight)+v*weight}
   }
@@ -86,8 +86,10 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
   const type=out.type;
   facing=scenePlayer?playerFacing:'down';
   if(scenePlayer){
+   sprite=activityPose(type,hair,out.color);
+   if(sprite){directional=true;facing='down'}
    const group=facing==='up'?'back':facing==='down'?'front':'side';
-   sprite=directionalSprite(group,type,walkFrameIndex(),hair,out.color)||directionalSprite(group,type,0,hair,out.color);
+   sprite=sprite||directionalSprite(group,type,walkFrameIndex(),hair,out.color)||directionalSprite(group,type,0,hair,out.color);
    directional=!!sprite;
   }
   if(!sprite&&type==='sweater')sprite=makeTintedSprite('people','player:'+hair,currentOutfitId()==='basic'?null:out.color);
