@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Forever Yours · Version 0.11.0
+MIDNIGHT HAVEN – A New Beginning · Version 0.12.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
@@ -658,3 +658,46 @@ Version 0.11.0 installieren.
   Kinder und Alterung folgen später. Alte Spielstände weiterhin kompatibel.
 - Behoben: Name der aktuellen Immobilie im Schauplatz-Kopfbereich.
 - Automatisierte Tests, kein echter iPhone-Test.
+
+
+UPDATE 0.12.0 – A NEW BEGINNING
+==============================
+Voraussetzung: Version 0.11.0 wurde vollständig veröffentlicht.
+Nur das Update-ZIP entpacken und sämtliche enthaltenen Dateien im
+vorhandenen GitHub-Pages-Ordner hochladen. Andere Dateien nicht löschen.
+Zuvor eine Datensicherung exportieren. Über Optionen > Update suchen
+Version 0.12.0 installieren.
+
+- Kinderwunsch freiwillig mit Mikhail, Dimitri oder Alexander besprechen.
+  Frühestens nach 12 Partnerschaftstagen, Vertrauen >=45, Liebesgeständnis
+  und Zukunftsgespräch. Hochzeit nicht erforderlich. Nach Zustimmung zwei
+  Tage warten; dann bei einer gemeinsamen Begegnung Zuhause die Planung
+  beginnen. Keine expliziten Szenen. Test nach vier Spieltagen verfügbar,
+  bis zur positiven Bestätigung kann die Planung im Spiel pausiert werden.
+- Schwangerschaft im bewusst verkürzten, fiktiven Spielkalender: 42 Spieltage
+  ab Testbereitschaft, drei Abschnitte von je 14 Tagen. Keine medizinische
+  Simulation. Individuelle Reaktionen der Partner, freiwilliges Erzählen,
+  fiktive Vorsorgetermine im Menü, Geschlecht ab zweitem Abschnitt optional
+  erfahren, Meilensteine, gemeinsame Vorbereitung und unterstützende Momente.
+- Kinderzimmer mit neuer Dark-Elegance-Grafik, antippbaren Möbelbereichen,
+  sechs wählbaren Ausstattungselementen inklusive Produktvorschauen.
+  Grundausstattung kostenlos, weitere Käufe freiwillig. Auswahl wird
+  gespeichert und im Kinderzimmer angezeigt. Raumhintergrund selbst bleibt
+  fest illustriert (kein neues Tap-to-Move-Zimmer).
+- Geburt ab Tag 42 über Familienmenü auslösen, erzählerische Szene,
+  Vorname frei wählbar, Baby-Porträt, Journal und Erinnerungen.
+  Baby füttern, wickeln, schlafen legen und kuscheln. Bedürfnisse nehmen
+  sanft ab, keine Gefährdung des Babys. Vater kann zuhause einmal pro
+  Spieltag helfen, sofern er vom Kind weiß und anwesend ist. Elternmomente
+  individuell. Auch die Beziehung kann enden, ohne Kinder zu verlieren.
+- Familie erreichbar über Profil > Beziehungen sowie Zuhause > Familie.
+  Test und Geburt zeigen automatisch einen Hinweis auf dem Schauplatz.
+  Weitere Kinder nach mindestens 21 Spieltagen seit letzter Geburt;
+  maximal drei Kinder in Version 0.12. Babys bleiben bis zur nächsten
+  Altersentwicklung Babys. Kinderzimmer gehört aktuell zum Haushalt und
+  reist mit den Immobilien, elektronische Baby-Porträts nicht genetisch.
+- Noch nicht enthalten: sichtbarer Schwangerschaftsbauch, eigene begehbare
+  Arztpraxis, animierte Babys, Kinderwachstum, Geburtstage und Alterung,
+  spätere Familienereignisse. Keine Echtzeit-Medizin oder Komplikationen.
+- Automatisierte Tests aller drei Familienrouten sowie älterer Spielstände
+  erfolgreich; kein echter iPhone-Test.

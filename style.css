@@ -331,3 +331,30 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .dress-button{padding:0!important;min-height:0!important;flex:none}
 .wedding-dress{width:62px;height:124px}
 .wedding-dress-large{width:min(100%,160px);height:auto;aspect-ratio:1/2;margin:auto;max-height:44vh}
+/* A New Beginning: intentionally compact family, nursery and baby UI */
+.family-progress{height:7px;overflow:hidden;border-radius:5px;background:#1f1b22}
+.family-progress span{display:block;height:100%;background:#a5b79b;border-radius:5px}
+.family-positive{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;background:radial-gradient(ellipse,#61444b,#302630 76%);border:1px solid #865f6b;border-radius:14px}
+.family-positive span{font-size:2.6rem;color:#d9b795;line-height:1}
+.family-positive strong{font:1.55rem Georgia,serif;color:#f0d7be;text-align:center}
+.family-room{width:100%;display:block;max-height:34vh;object-fit:contain;background:#241c23;border-radius:12px;border:1px solid #725962}
+.nursery-room-view{position:relative;background:#241c23;border-radius:12px;max-width:330px;margin:0 auto;width:100%}
+.nursery-room-view .family-room{aspect-ratio:1;max-height:none;object-fit:contain}
+.nursery-hotspot{position:absolute!important;font-size:.73rem!important;min-height:32px!important;padding:5px 8px!important;background:#241c23dd!important;border:1px solid #b89a7b!important;color:#f5e1c7!important}
+.nursery-crib{left:15%;top:40%}.nursery-dresser{right:7%;top:53%}.nursery-chair{left:3%;bottom:16%}
+.family-nursery-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.family-nursery-summary>div{padding:7px;border:1px solid #51404b;border-radius:10px;display:grid;gap:4px;min-width:0}
+.family-nursery-summary small,.nursery-product small{font-size:.77rem;color:#c5aeb4}
+.family-nursery-summary strong{font-size:.8rem;overflow-wrap:anywhere}
+.family-nursery-summary .nursery-art{width:100%;max-height:60px}
+.nursery-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nursery-product{display:grid!important;grid-auto-rows:auto;gap:5px;text-align:left!important;padding:8px!important;white-space:normal!important;min-width:0}
+.nursery-product strong{font-size:.82rem;overflow-wrap:anywhere}
+.nursery-art{width:100%;aspect-ratio:1;background:#2c242b url('./ravenwood-nursery-items.png') no-repeat;background-size:300% 200%;border-radius:8px;border:1px solid #6c535b}
+.nursery-cell-0{background-position:0 0}.nursery-cell-1{background-position:50% 0}.nursery-cell-2{background-position:100% 0}.nursery-cell-3{background-position:0 100%}.nursery-cell-4{background-position:50% 100%}.nursery-cell-5{background-position:100% 100%}
+.nursery-art-large{width:min(100%,240px);margin:auto}
+.baby-portrait{width:76px;height:76px;flex:none;aspect-ratio:1;background:#4b3540 url('./ravenwood-babies.png') no-repeat;background-size:200% 100%;border:1px solid #8a666f;border-radius:15px}
+.baby-girl{background-position:left center}.baby-boy{background-position:right center}
+.baby-need-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.baby-need-grid>div{display:grid;gap:5px;padding:8px;border:1px solid #5b4753;border-radius:10px}
+.baby-need-grid small{font-size:.79rem;color:#e3cfc2}
