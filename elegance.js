@@ -5,9 +5,9 @@ function eleganceLoaded(img){return !!(img&&img.complete&&img.naturalWidth)}
 function eleganceReady(){return eleganceLoaded(elegance.room)&&eleganceLoaded(elegance.furnish)}
 function initElegance(){
  if(typeof Image==='undefined')return;
- for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png'})){
+ for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png'})){
    const img=new Image();elegance[key]=img;
-   img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
+   img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal);if(page==='profile')paintCatalogPreviews(app)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
    img.onerror=()=>console.warn('Dark Elegance asset unavailable:',file);
    img.src='./'+file;
  }
@@ -27,8 +27,8 @@ function eleganceObject(c,o){
  return true; // Kitchen, shower, wardrobe, exit and fixed plants are on the background layer.
 }
 function eleganceProduct(c,type,key){
- const s=artSprite('furnish',type+':'+key);
- return s?artFit(c,s,10,7,180,118):false;
+ const s=artSprite('products',type+':'+key)||artSprite('furnish',type+':'+key);
+ return s?artFit(c,s,10,6,180,126):false;
 }
 function makeTintedSprite(group,key,col){
  const cacheKey=group+':'+key+':'+col,s=artSprite(group,key);
@@ -41,7 +41,7 @@ function makeTintedSprite(group,key,col){
  for(let yy=Math.round(h*.20);yy<Math.round(h*.89);yy++)for(let xx=0;xx<w;xx++){let i=(yy*w+xx)*4;let r=p[i],g=p[i+1],b=p[i+2];if(p[i+3]<25||r-g<14||b-g<2||r-b<4||r-b>75)continue;const lum=(r+g+b)/3,ref=88;for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.max(0,target[j]*(lum/ref)))}
  c.putImageData(data,0,0);const out={img,box:[0,0,w,h]};elegance.cache.set(cacheKey,out);return out
 }
-function elegancePerson(c,x,y,who,scale=1){
+function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  if(typeof state==='undefined')return false;
  let sprite;
  if(who==='Player'){
@@ -52,7 +52,7 @@ function elegancePerson(c,x,y,who,scale=1){
  }else sprite=artSprite('people',who);
  if(!sprite)return false;
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
- if(who==='Player'&&scale===1.22&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
+ if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
    const id=currentAccessoryId(),a=ACCESSORIES[id];
    if(id==='scarf'){rect(c,-7,-37,14,4,a.color,2);rect(c,3,-34,4,10,a.color,1)}

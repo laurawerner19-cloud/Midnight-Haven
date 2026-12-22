@@ -242,3 +242,11 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .screen-scene .scene-visual canvas{width:min(100%,calc(100cqh * 440 / 390));max-height:100%;height:auto}
 .screen-scene .scene-visual{background:#211c24}
 @media(max-height:700px){.screen-scene .scene-visual{max-height:46dvh}}
+
+/* High-resolution Dark Elegance product thumbnails and fitting view. */
+.product-thumb{width:84px;height:59px}
+.catalog-item{min-height:77px}
+.catalog-preview-pair .product-large{width:min(100%,220px)}
+.catalog-preview-pair:has(.look-preview) .product-large{flex:1 1 54%}
+.look-preview{flex:0 1 46%;width:46%;max-height:37dvh}
+@media(max-width:350px){.product-thumb{width:65px;height:46px}}

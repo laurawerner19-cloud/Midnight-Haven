@@ -2,7 +2,9 @@
    from the rendering. Local assets are cached by the versioned service worker. */
 const cityArt={};
 const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map'].map(k=>[k,'ravenwood-'+k+'.png']));
-let walkingPhase=0,walkingActive=false;
+let walkingPhase=0,walkingActive=false,walkingBlend=0,walkingDX=0;
+const SCENE_PLAYER_SCALE=1.53,SCENE_NPC_SCALE=1.46;
+function depthScale(y){return .91+.09*Math.max(0,Math.min(1,(y-130)/210))}
 let artReducedMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
 function artMotionAllowed(){return !artReducedMotion?.matches}
 function cityImage(key){
@@ -36,8 +38,8 @@ function drawSceneActors(c,objects){
  items.push({x:pos[0],y:pos[1],player:true});
  items.sort((a,b)=>a.y-b.y);
  for(const a of items){
-  if(a.player){person(c,a.x,a.y,'Player',1.22);continue}
-  if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,1.18)
+  if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);continue}
+  if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,SCENE_NPC_SCALE*depthScale(a.y))
  }
 }
 function drawInteractionMarker(c,o){
@@ -51,22 +53,46 @@ function drawInteractionMarker(c,o){
 }
 function drawWalkingArt(c,sprite,type){
  const [sx,sy,sw,sh]=sprite.box,r=Math.min(32/sw,58/sh),w=sw*r,h=sh*r,dx=-w/2,dy=3-h;
- const motion=walkingActive&&artMotionAllowed(),phase=walkingPhase;
- if(!motion){c.drawImage(sprite.img,sx,sy,sw,sh,dx,dy,w,h);return}
- // Split at the lower legs, not at the torso. Subtle alternating foot extension
- // and body bob preserve the actual selected hair/outfit sprite and textures.
- const cut=Math.round(sh*(type==='dress'?.87:.72)),topH=h*cut/sh,legH=h-topH;
- const bob=-Math.abs(Math.sin(phase))*1.6,sway=Math.sin(phase*.5)*.8;
+ const motion=walkingActive&&artMotionAllowed(),phase=walkingPhase,m=motion?walkingBlend:0;
+ if(m<.01){c.drawImage(sprite.img,sx,sy,sw,sh,dx,dy,w,h);return}
+ // Each lower leg pivots independently at the upper leg seam. The grounded
+ // foot remains at floor level, the swing foot lifts, and the torso bobs gently.
+ const cut=Math.round(sh*(type==='dress'?.86:type==='coat'?.74:.60)),topH=h*cut/sh,legH=h-topH;
+ const swing=Math.sin(phase),bob=-.85*m*(1-Math.cos(phase*2))/2,sway=.55*m*Math.sin(phase);
+ const lean=walkingDX*.035*m;
+ c.save();c.transform(1,0,-lean,1,0,0);
+ const half=Math.floor(sw/2),legs=[{x:0,n:half,sign:1},{x:half,n:sw-half,sign:-1}];
+ // Farther/lifted foot is painted first, the supporting foot last.
+ legs.sort((a,b)=>Math.max(0,b.sign*swing)-Math.max(0,a.sign*swing));
+ for(const leg of legs){
+  const swingStep=leg.sign*swing;
+  const lift=Math.max(0,swingStep)*m*(type==='dress'?1.5:3.1);
+  const reach=walkingDX*swingStep*m*2.7;
+  const outward=(leg.sign===1?-1:1)*Math.abs(swingStep)*m*.45;
+  c.save();c.translate(dx+leg.x*r+sway,dy+topH+bob);
+  c.transform(1,0,(reach+outward)/legH,(legH-bob-lift)/legH,0,0);
+  c.drawImage(sprite.img,sx+leg.x,sy+cut,leg.n,sh-cut,0,0,leg.n*r,legH);
+  c.restore();
+ }
  c.drawImage(sprite.img,sx,sy,sw,cut,dx+sway,dy+bob,w,topH+.4);
- const half=Math.floor(sw/2),step=Math.sin(phase)*1.8;
- c.drawImage(sprite.img,sx,sy+cut,half,sh-cut,dx+sway,dy+topH+bob,w*half/sw,Math.max(1,legH-bob+step));
- c.drawImage(sprite.img,sx+half,sy+cut,sw-half,sh-cut,dx+sway+w*half/sw,dy+topH+bob,w*(sw-half)/sw,Math.max(1,legH-bob-step));
+ c.restore();
 }
 function paintedPet(c,o,p){
  const s=artSprite('pets',p.kind+':'+p.coat);if(!s)return false;
- const x=o.x+o.w/2,y=o.y+o.h-2,w=p.kind==='cat'?23:31,h=p.kind==='cat'?18:25;
- ellipse(c,x,y+1,w*.35,2.4,'#19151755');
+ const x=o.x+o.w/2,y=o.y+o.h-2,w=p.kind==='cat'?34:45,h=p.kind==='cat'?29:38;
+ ellipse(c,x,y+1,w*.35,3.2,'#19151755');
  return artFit(c,s,x-w/2,y-h,w,h)
+}
+function sceneActorHit(o,x,y){
+ if(o.type==='npc'){
+  const foot=o.y+o.h,scale=SCENE_NPC_SCALE*depthScale(foot);
+  return Math.abs(x-o.x-o.w/2)<20*scale&&y>=foot-57*scale&&y<=foot+4;
+ }
+ if(o.type==='pet'){
+  const foot=o.y+o.h-2,cat=o.kind==='cat';
+  return Math.abs(x-o.x-o.w/2)<(cat?19:25)&&y>=foot-(cat?29:38)&&y<=foot+4;
+ }
+ return false
 }
 function sceneLight(c,hour,scene){
  const time=typeof state!=='undefined'&&state?state.minutes/60:hour;

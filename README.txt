@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Dark Elegance Details · Version 0.7.1
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Ravenwood in Dark Elegance · Version 0.7.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -372,3 +375,29 @@ JS-Syntax, Canvas-Rendern und Laufwege aller sieben Orte zu verschiedenen
 Tageszeiten, Kauf, Adoption, Speicherwiederherstellung, kostenlose
 Möbelvorschau, Laufanimation und Beleuchtung. Safari-/iPhone-Gerätetest
 steht noch aus. Der Service Worker prüft alle Dateien anhand von SHA-256.
+
+UPDATE 0.7.1 – DARK ELEGANCE DETAILS
+----------------------------------
+- Spielfigur und Bewohner je etwa 25 % größer als in 0.7.0 (mit kleiner
+  perspektivischer Abstufung); Katzen etwa 61 %, Hunde etwa 52 % höher.
+- Haustier-Interaktionspunkte neben dem Tier; Charaktere und Tiere lassen
+  sich auch direkt auf ihrem sichtbaren Körper antippen.
+- Weichere, langsamere Bewegung: direkte diagonale Wege, sofern frei,
+  Beschleunigung und Abbremsen, abwechselnde Beinbewegung mit Fußhub.
+  Die vorhandenen frontalen Figuren werden animiert; echte Seiten- und
+  Rückansichten sind noch nicht enthalten.
+- 22 neue detailreiche Artikelbilder für zehn Outfits, vier Accessoires
+  und acht Geschenke. Hochauflösende Produkt-Anzeige und Anprobe.
+  Die Produktabbildungen zeigen individuelle Artikel; die Anprobe nutzt
+  weiterhin vier gemeinsame Grundschnitte mit individuellen Farben.
+- Schauplätze, Preise, Handlungsabläufe und Speicherformat unverändert.
+
+INSTALLATION / UPDATE
+1. Datensicherung in Optionen exportieren.
+2. ZIP entpacken und ALLE Dateien im gleichen GitHub-Pages-Verzeichnis ersetzen.
+3. Veröffentlichung abwarten, dann Optionen > App-Update > Update suchen
+   > Version 0.7.1 installieren. Homescreen-Verknüpfung nicht löschen.
+4. Zum Testen im Cottage und Café diagonal laufen, Haustier antippen,
+   in Boutique und Blumenladen Produkte ansehen. Anprobe ohne Kauf verlassen.
+   Technische Tests mit Canvas und simulierten Animationsframes bestanden;
+   Test auf dem tatsächlichen iPhone steht aus.
