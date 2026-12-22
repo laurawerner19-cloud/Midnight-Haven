@@ -165,3 +165,14 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .update-controls .note{font-size:12px;line-height:1.45}
 .screen-title .update-controls button{padding:9px 12px;min-height:44px}
 .screen-title .update-controls .note{font-size:11px}
+
+/* 0.3: compact appointment cards and date controls */
+.appointment-quick{padding:9px 12px;margin-top:8px;gap:8px}
+.appointment-quick strong,.appointment-quick small,.social-panel .entry small{display:block}
+.appointment-quick small,.social-panel .entry small{font-size:12px;color:var(--muted,#bda7ac);line-height:1.35}
+#dateQuick:empty{display:none}
+.social-panel .entry{padding:8px 0}
+.social-panel .entry .grow{min-width:0}
+.social-panel .entry button{flex-shrink:0}
+.chat-header button.secondary{padding:8px;font-size:12px;min-height:40px}
+.chat-header h2{font-size:clamp(15px,4vw,21px)}

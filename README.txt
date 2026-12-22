@@ -126,3 +126,27 @@ UPDATE 0.2.3 – App-Update
   sw.js, index.html und version.json ersetzen, Version erhöhen und version.json
   mit SHA-256-Prüfsummen für alle dort gelisteten Dateien neu erzeugen.
   Der Service Worker aktiviert nur einen vollständig geprüften Dateisatz.
+
+UPDATE 0.3.0 – Schatten der Vergangenheit
+- Alle vier Kontakte können nach freiwilligem Nummerntausch und etwas
+  Bekanntschaft eine Einladung senden. Einladungen im Handy ansehen,
+  annehmen, verschieben oder ablehnen. Über den Chat-Button "Treffen"
+  kannst du selbst einen Termin auswählen. Nicole ist eine Freundschaft.
+- Termine haben einen Ort und eine konkrete Spielzeit. Am Ort erscheint
+  ein Treffen-Button. Bei früher Ankunft kannst du bis zum Termin warten;
+  bis 45 Spielminuten nach Terminbeginn bleibt das Treffen möglich.
+  Termine sind verschiebbar/absagbar. Kein Beziehungsverlust bei Absage.
+- Gespräche bei Treffen ändern Freundschaft, Vertrauen und ggf. Anziehung;
+  keine automatische feste Partnerschaft. Erinnerungen landen im Journal.
+- Der Ravenwood-See ist auf der Karte erreichbar, mit Uferbank und Gedenktafel.
+- Nach Kapitel 1 im Journal Kapitel 2 starten. Folge den Hinweisen. Die
+  Entscheidung am Ende wird gespeichert; Kapitel 3 folgt später.
+- Noch nicht enthalten: komplexe NPC-Tagesabläufe, Rivalinnen, Familienleben,
+  Alterung, Haustiere, Kleidung, Geschenke/Fotos, weitere Immobilien,
+  vollständige freie Romanzen, Hauptgeschichte und Endgame. Treffen haben
+  zunächst pro Figur eine ausgearbeitete Gesprächsszene.
+- Alte Spielstände bleiben kompatibel; Sicherung vor dem Update empfohlen.
+- UPDATE: ZIP entpacken und ALLE enthaltenen Dateien (inkl. social.js,
+  sw.js, version.json) in denselben GitHub-Pages-Ordner hochladen. Veröffentlichung
+  abwarten. In der installierten 0.2.3 App: Optionen > App-Update >
+  Update suchen > Update 0.3.0 installieren. Nicht vom Home-Bildschirm löschen.
