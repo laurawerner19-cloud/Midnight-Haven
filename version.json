@@ -1,11 +1,11 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "files": {
-    "index.html": "95992e2339b73b6da5c8e8c5fda9b3754bfd5637f498fa47b3d3d939e787c7c4",
+    "index.html": "be5f3b2b6eeb3421c95e6e405842f8629c8ac40b97da167a4a65151f98c43255",
     "style.css": "beadbf5cca0eff386737a248db551747785e190f35753e16627912755fb57696",
-    "world.js": "9c910a9ede2fa9ca5df40b5f31d7266754e3e59ea620ca5dfeb5eb066296f1cb",
+    "world.js": "c9549a876aec90703e58c75392bbb6b822219e18302061fef7bc4c817883a7e9",
     "city-layout.js": "4007c3fa73f6e4e1958e08a55086ce00bae11c35d825fbeffd34c6d083809d26",
-    "city-art.js": "ae560d7b76ba47bcf7603e354d6450b3e064b02282d2fb51c1d89f1a8d7aa288",
+    "city-art.js": "7e44c9366b1ab9e8a68598e602bf2f8a913c934369cae4488f3593a6ae5546c8",
     "content.js": "a653241fdfa0787611cb0513c57797c8b54d1ef5ce01ec6098855ed7fc5c96ee",
     "social.js": "55c2be8b43d7f5577528df51f057d53d33c310305d5b2aa86a14b8a07644d47d",
     "living.js": "d1a1cdaf194ac0bc24abad2efdaa6681d60a9032eef811095e4a57b9ecc3d0bf",
@@ -13,9 +13,9 @@
     "home.js": "1886e20662c9c4e1bc62b8f107bff435266875eb9c8536c2355563e838127b28",
     "catalog.js": "baeef735a07f530cc26110e758529f7063a6f78c24a6fcc7174fdf580c9868f3",
     "context.js": "eceaebc33d1838591c9acddc0c867805950ae5306a600eef342f202cd6074da1",
-    "elegance-atlas.js": "4d640edadd3e18f601133a4b64697d71c8bfe48b9080b4549e5aaeea6b8a644c",
-    "elegance.js": "b984a72423e64be86918fc33c564e97003ff34eb8be37626b1e527de8dd00605",
-    "update.js": "673a0af47cbc5c86264c5cac2c17a10f803d6557f1dbf80f98aded8812fae54a",
+    "elegance-atlas.js": "0b48b4c4f74ec722612c856833458d8904e9ff6605c34aeea2f7d08b2ec3a7b4",
+    "elegance.js": "f0bf6fe486ca3535fe5dac1e2a98916a1d45c189627634ed670b2021d1694497",
+    "update.js": "9cae6527fdeb24aac92953de2ae9cdc7c87744ef51c7647c643057afad2b46d9",
     "game.js": "446cbf011998ce1560f066db50f5e32e060525eded19fb11f14b2b085037d439",
     "portraits.png": "404cf46921d5693bff8fc40cc40f2ad96fb12eb1aeb14ea48017fc3837b172d6",
     "portraits-021.png": "c13b257f9f8ba3044b61745553f1bfd5a434a1a34cfd3c7855841834973a625e",
@@ -34,6 +34,9 @@
     "ravenwood-plaza.png": "571608f7bf5595e0288e92b5636dd548e074ce73fa59656c367fa862ae7f9342",
     "ravenwood-lake.png": "8a6c2c64f69aaef77a75dc687ccd921cea514d169a99b58059e18542c5e2b255",
     "ravenwood-map.png": "539cc6d2f964e2ec2377938d8fa4a145f4bc885dc535933c73f8f858c16b4782",
-    "ravenwood-products.png": "93a99c71b29a1061473fe9670aba775bcf220254447363e677fa63d93a321b0d"
+    "ravenwood-products.png": "93a99c71b29a1061473fe9670aba775bcf220254447363e677fa63d93a321b0d",
+    "ravenwood-walk-side.png": "c84f238c033b02a7c374d3f52f3f7422496e21bf96f9be974f63c4917f7e3108",
+    "ravenwood-walk-back.png": "6052fdeebe1d577078dcc8f64bb9611e5f2f0563f8500146fb4c9cf97ffba115",
+    "ravenwood-walk-front.png": "b7a58fd565b2263132ff30b9c8821dcba08f3be9112cf3d83bea51ddb980f892"
   }
 }

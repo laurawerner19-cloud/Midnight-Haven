@@ -101,17 +101,17 @@ function smoothWalkRoute(raw){
  }
  return out.length?out:[raw.at(-1)]
 }
-function attachScene(canvas,name,onSelect){clearPath();cv=canvas;ctx=cv.getContext('2d');cv.width=W*2;cv.height=H*2;ctx.scale(2,2);sceneName=name;pos=(state.position||WORLD[name].spawn).slice();if(!pass(...pos))pos=WORLD[name].spawn.slice();drawScene();cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let actions=sceneObjects(name).filter(o=>o.action);let nearest=actions.map(o=>[o,Math.hypot(x-o.at[0],y-o.at[1])]).sort((a,b)=>a[1]-b[1])[0];let o=nearest&&nearest[1]<18?nearest[0]:actions.filter(o=>sceneActorHit(o,x,y)).sort((a,b)=>b.y+b.h-a.y-a.h)[0]||actions.find(o=>x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h);walkTo(o?o.at:[x,y],o||null,onSelect)});}
+function attachScene(canvas,name,onSelect){if(sceneName!==name)playerFacing='down';clearPath();cv=canvas;ctx=cv.getContext('2d');cv.width=W*2;cv.height=H*2;ctx.scale(2,2);sceneName=name;pos=(state.position||WORLD[name].spawn).slice();if(!pass(...pos))pos=WORLD[name].spawn.slice();drawScene();cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let actions=sceneObjects(name).filter(o=>o.action);let nearest=actions.map(o=>[o,Math.hypot(x-o.at[0],y-o.at[1])]).sort((a,b)=>a[1]-b[1])[0];let o=nearest&&nearest[1]<18?nearest[0]:actions.filter(o=>sceneActorHit(o,x,y)).sort((a,b)=>b.y+b.h-a.y-a.h)[0]||actions.find(o=>x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h);walkTo(o?o.at:[x,y],o||null,onSelect)});}
 function walkTo(point,o,onSelect){
  cancelAnimationFrame(raf);raf=0;selected=o;route=pathTo(...point);
  if(!route.length){walkingActive=false;walkingBlend=0;onSelect(null,false);drawScene();return}
- walkingActive=true;walkingPhase=0;walkingBlend=0;onSelect(o,false);
+ walkingActive=true;walkingPhase=0;walkingBlend=0;faceRoute();onSelect(o,false);drawScene();
  let last=null,speed=0;
  function frame(ts){
   const dt=Math.max(0,Math.min((ts-(last??ts))/1000,.05));last=ts;
   let remain=0,from=pos;for(const p of route){remain+=Math.hypot(p[0]-from[0],p[1]-from[1]);from=p}
   if(remain<.01){
-   if(route.length)pos=route.at(-1);route=[];walkingActive=false;walkingBlend=0;walkingDX=0;raf=0;state.position=pos.slice();save();drawScene();onSelect(o,true);return
+   if(route.length)pos=route.at(-1);route=[];if(o?.type==='npc')updateFacing(o.x+o.w/2-pos[0],o.y+o.h-pos[1]);walkingActive=false;walkingBlend=0;walkingDX=0;raf=0;state.position=pos.slice();save();drawScene();onSelect(o,true);return
   }
   // Controlled acceleration/braking; use leftover travel in the same frame
   // so the figure never stutters at a navigation grid corner.
@@ -121,7 +121,7 @@ function walkTo(point,o,onSelect){
   while(route.length){
    const p=route[0],dx=p[0]-pos[0],dy=p[1]-pos[1],d=Math.hypot(dx,dy);
    if(d<.01){pos=p;route.shift();continue}
-   walkingDX+=(dx/d-walkingDX)*Math.min(1,dt*12);
+   updateFacing(dx,dy);walkingDX+=(dx/d-walkingDX)*Math.min(1,dt*12);
    const v=Math.min(d,budget);pos=v>=d?p:[pos[0]+dx/d*v,pos[1]+dy/d*v];
    moved+=v;budget-=v;
    if(v>=d)route.shift();else break;

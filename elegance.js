@@ -5,7 +5,7 @@ function eleganceLoaded(img){return !!(img&&img.complete&&img.naturalWidth)}
 function eleganceReady(){return eleganceLoaded(elegance.room)&&eleganceLoaded(elegance.furnish)}
 function initElegance(){
  if(typeof Image==='undefined')return;
- for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png'})){
+ for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png',products:'ravenwood-products.png',side:'ravenwood-walk-side.png',back:'ravenwood-walk-back.png',front:'ravenwood-walk-front.png'})){
    const img=new Image();elegance[key]=img;
    img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal);if(page==='profile')paintCatalogPreviews(app)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
    img.onerror=()=>console.warn('Dark Elegance asset unavailable:',file);
@@ -41,23 +41,66 @@ function makeTintedSprite(group,key,col){
  for(let yy=Math.round(h*.20);yy<Math.round(h*.89);yy++)for(let xx=0;xx<w;xx++){let i=(yy*w+xx)*4;let r=p[i],g=p[i+1],b=p[i+2];if(p[i+3]<25||r-g<14||b-g<2||r-b<4||r-b>75)continue;const lum=(r+g+b)/3,ref=88;for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.max(0,target[j]*(lum/ref)))}
  c.putImageData(data,0,0);const out={img,box:[0,0,w,h]};elegance.cache.set(cacheKey,out);return out
 }
+// Directional originals use the same four outfit families, with cached hair and
+// garment recolouring. All crops are original generated source pixels.
+function directionalSprite(group,type,frame,hair,col){
+ const key=type+':'+frame,s=artSprite(group,key);
+ if(!s)return null;
+ const cacheKey=[group,key,hair,col].join(':');
+ if(elegance.cache.has(cacheKey))return elegance.cache.get(cacheKey);
+ const [x,y,w,h]=s.box,img=document.createElement('canvas');img.width=w;img.height=h;
+ const c=img.getContext('2d',{willReadFrequently:true});c.drawImage(s.img,x,y,w,h,0,0,w,h);
+ const data=c.getImageData(0,0,w,h),p=data.data;
+ let headL=w,headR=0;
+ for(let yy=Math.round(h*.03);yy<Math.round(h*.18);yy++)for(let xx=0;xx<w;xx++)if(p[(yy*w+xx)*4+3]>100){headL=Math.min(headL,xx);headR=Math.max(headR,xx)}
+ const target=[parseInt(col.slice(1,3),16),parseInt(col.slice(3,5),16),parseInt(col.slice(5,7),16)];
+ const hairColor={Blond:[167,131,82],Rot:[148,70,37],Schwarz:[40,34,32]}[hair];
+ for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+  const i=(yy*w+xx)*4;if(p[i+3]<25)continue;
+  const r=p[i],g=p[i+1],b=p[i+2],lum=(r+g+b)/3,ry=yy/h,headX=(xx-headL)/Math.max(1,headR-headL);
+  // Wine coloured cloth: preserve skin, buttons, hair and shadow.
+  if(ry>.19&&ry<.90&&r-g>13&&b-g>=1&&r-b>=4&&r-b<79){
+   for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.max(0,target[j]*lum/88));continue;
+  }
+  // Restrict warm brown hair tint to head/shoulder area. In profile,
+  // the exposed face is on the right, and bright skin is left unchanged.
+  if(hairColor&&ry<.34&&r>g+4&&g>b+3&&lum>22&&lum<150&&(group==='back'||group==='side'&&(headX<.70||lum<66)||group==='front'&&(headX<.29||headX>.71||lum<52))){
+   const weight=Math.min(1,(.34-ry)*22,(150-lum)/24);
+   for(let j=0;j<3;j++){const v=Math.min(255,hairColor[j]*lum/74);p[i+j]=p[i+j]*(1-weight)+v*weight}
+  }
+ }
+ c.putImageData(data,0,0);
+ const out={img,box:[0,0,w,h],anchor:WALK_ANCHORS[group]?.[key]??.5};elegance.cache.set(cacheKey,out);if(elegance.cache.size>96)elegance.cache.delete(elegance.cache.keys().next().value);return out
+}
+function drawDirectional(c,sprite,facing){
+ const [sx,sy,sw,sh]=sprite.box,r=58/sh,w=sw*r;
+ c.save();if(facing==='left'||(facing==='up'&&walkFrameIndex()>0||facing==='down'&&walkFrameIndex()===2)&&Math.floor(walkingPhase/Math.PI)%2===1)c.scale(-1,1);
+ c.drawImage(sprite.img,sx,sy,sw,sh,-w*(sprite.anchor??.5),-55,w,58);
+ c.restore();
+}
 function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  if(typeof state==='undefined')return false;
- let sprite;
+ let sprite,directional=false,facing='down';
  if(who==='Player'){
   const hair=state?.profile?.hair||'Brünett',out=OUTFITS[currentOutfitId()]||OUTFITS.basic;
   const type=out.type;
-  if(type==='sweater')sprite=makeTintedSprite('people','player:'+hair,currentOutfitId()==='basic'?null:out.color);
-  else sprite=makeTintedSprite('looks',type+':'+hair,out.color)||makeTintedSprite('people','player:'+hair,out.color);
+  facing=scenePlayer?playerFacing:'down';
+  if(scenePlayer){
+   const group=facing==='up'?'back':facing==='down'?'front':'side';
+   sprite=directionalSprite(group,type,walkFrameIndex(),hair,out.color)||directionalSprite(group,type,0,hair,out.color);
+   directional=!!sprite;
+  }
+  if(!sprite&&type==='sweater')sprite=makeTintedSprite('people','player:'+hair,currentOutfitId()==='basic'?null:out.color);
+  else if(!sprite)sprite=makeTintedSprite('looks',type+':'+hair,out.color)||makeTintedSprite('people','player:'+hair,out.color);
  }else sprite=artSprite('people',who);
  if(!sprite)return false;
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
- if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
+ if(directional)drawDirectional(c,sprite,facing);else if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
    const id=currentAccessoryId(),a=ACCESSORIES[id];
    if(id==='scarf'){rect(c,-7,-37,14,4,a.color,2);rect(c,3,-34,4,10,a.color,1)}
-   else if(id==='gold'){line(c,-4,-36,0,-31,a.color,.9);line(c,0,-31,4,-36,a.color,.9);ellipse(c,0,-31,1.3,1.3,a.color)}
-   else if(id==='bag'){line(c,-6,-37,9,-14,'#997459',1);rect(c,5,-18,8,7,a.color,1)}
+   else if(id==='gold'&&facing==='down'){line(c,-4,-36,0,-31,a.color,.9);line(c,0,-31,4,-36,a.color,.9);ellipse(c,0,-31,1.3,1.3,a.color)}
+   else if(id==='bag'){const side=facing==='left'?-1:1;line(c,-6*side,-37,9*side,-14,'#997459',1);rect(c,side===1?5:-13,-18,8,7,a.color,1)}
    else if(id==='ribbon')line(c,-5,-49,5,-49,a.color,2)
  }
  c.restore();return true

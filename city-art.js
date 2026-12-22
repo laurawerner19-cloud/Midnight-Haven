@@ -3,7 +3,22 @@
 const cityArt={};
 const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map'].map(k=>[k,'ravenwood-'+k+'.png']));
 let walkingPhase=0,walkingActive=false,walkingBlend=0,walkingDX=0;
-const SCENE_PLAYER_SCALE=1.53,SCENE_NPC_SCALE=1.46;
+const SCENE_PLAYER_SCALE=1.95,SCENE_NPC_SCALE=1.85;
+let playerFacing='down';
+// Actual travel direction, not a mirrored front picture or rotated canvas.
+// A small preference for the current axis prevents oscillation on near-diagonal paths.
+function updateFacing(dx,dy){
+ if(Math.hypot(dx,dy)<.01)return;
+ const horizontal=playerFacing==='left'||playerFacing==='right';
+ if(Math.abs(dx)>Math.abs(dy)*(horizontal?.92:1.08))playerFacing=dx>0?'right':'left';
+ else playerFacing=dy>0?'down':'up';
+}
+function faceRoute(){const p=route.find(p=>Math.hypot(p[0]-pos[0],p[1]-pos[1])>.01);if(p)updateFacing(p[0]-pos[0],p[1]-pos[1])}
+function walkFrameIndex(){
+ if(!walkingActive||!artMotionAllowed()||walkingBlend<.10)return 0;
+ const index=Math.floor(walkingPhase/(Math.PI/2))%4;
+ return [1,2,3,2][index];
+}
 function depthScale(y){return .91+.09*Math.max(0,Math.min(1,(y-130)/210))}
 let artReducedMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
 function artMotionAllowed(){return !artReducedMotion?.matches}
@@ -59,7 +74,7 @@ function drawWalkingArt(c,sprite,type){
  // foot remains at floor level, the swing foot lifts, and the torso bobs gently.
  const cut=Math.round(sh*(type==='dress'?.86:type==='coat'?.74:.60)),topH=h*cut/sh,legH=h-topH;
  const swing=Math.sin(phase),bob=-.85*m*(1-Math.cos(phase*2))/2,sway=.55*m*Math.sin(phase);
- const lean=walkingDX*.035*m;
+ const lean=walkingDX*.012*m;
  c.save();c.transform(1,0,-lean,1,0,0);
  const half=Math.floor(sw/2),legs=[{x:0,n:half,sign:1},{x:half,n:sw-half,sign:-1}];
  // Farther/lifted foot is painted first, the supporting foot last.
@@ -67,7 +82,7 @@ function drawWalkingArt(c,sprite,type){
  for(const leg of legs){
   const swingStep=leg.sign*swing;
   const lift=Math.max(0,swingStep)*m*(type==='dress'?1.5:3.1);
-  const reach=walkingDX*swingStep*m*2.7;
+  const reach=walkingDX*swingStep*m*.7;
   const outward=(leg.sign===1?-1:1)*Math.abs(swingStep)*m*.45;
   c.save();c.translate(dx+leg.x*r+sway,dy+topH+bob);
   c.transform(1,0,(reach+outward)/legH,(legH-bob-lift)/legH,0,0);
@@ -86,7 +101,7 @@ function paintedPet(c,o,p){
 function sceneActorHit(o,x,y){
  if(o.type==='npc'){
   const foot=o.y+o.h,scale=SCENE_NPC_SCALE*depthScale(foot);
-  return Math.abs(x-o.x-o.w/2)<20*scale&&y>=foot-57*scale&&y<=foot+4;
+  return Math.abs(x-o.x-o.w/2)<13*scale&&y>=foot-57*scale&&y<=foot+4;
  }
  if(o.type==='pet'){
   const foot=o.y+o.h-2,cat=o.kind==='cat';

@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Dark Elegance Details · Version 0.7.1
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -401,3 +404,32 @@ INSTALLATION / UPDATE
    in Boutique und Blumenladen Produkte ansehen. Anprobe ohne Kauf verlassen.
    Technische Tests mit Canvas und simulierten Animationsframes bestanden;
    Test auf dem tatsächlichen iPhone steht aus.
+
+UPDATE 0.7.2 – NATURAL MOVEMENT
+-----------------------------
+- Spielfigur und Bewohner jeweils etwa 27 % größer im Vergleich zu 0.7.1.
+  Katzen und Hunde behalten exakt ihre Größe aus Version 0.7.1.
+- 48 neue Original-Spritebilder: vier Bekleidungsgrundformen, drei
+  Blickrichtungen (Vorder-, Seiten- und Rückenansicht), je vier Posen.
+  Linke Laufrichtung spiegelt die echte rechte Seitenansicht.
+- Beim Loslaufen und an Wendepunkten wählt die Spielfigur die tatsächliche
+  Blickrichtung. Beim Ankommen bleibt die letzte Blickrichtung erhalten;
+  bei Bewohnern wendet sie sich im Stand dem Gesprächspartner zu.
+- Auf diagonalen Wegen gilt die nächstliegende der vier Blickrichtungen;
+  zusätzliche schräg gezeichnete Ansichten und mehr Zwischenbilder sind
+  noch nicht enthalten. Die Animation besteht aus diskreten Schrittposen.
+- Alle vier Haarfarben und Outfitfarben werden auch auf die neuen Bilder
+  angewandt. Die Variante kann sich in Details von der alten Vorderansicht
+  unterscheiden. Die Anprobe und die verschiedenen NPC-Porträts bleiben.
+- Keine Änderung an Haustieren, Produkten, Preisen, Speicherformat und
+  interaktiven Schauplätzen. Alle Spritebilder werden offline gecacht.
+
+INSTALLATION / UPDATE
+1. Datensicherung in Optionen exportieren.
+2. ZIP entpacken und alle Dateien im gleichen GitHub-Pages-Verzeichnis ersetzen.
+3. Veröffentlichung abwarten, dann Optionen > App-Update > Update suchen
+   > Version 0.7.2 installieren. Homescreen-Verknüpfung nicht löschen.
+4. Zum Testen in der Boutique oder im Cottage auf Ziele oben, unten, links
+   und rechts tippen. Prüfe Schrittfolge, Aussehen und Kleidung. Die
+   technische Prüfung nutzt Canvas und simulierte Frame-Animation;
+   der Test auf dem tatsächlichen iPhone steht aus.
