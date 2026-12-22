@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – Hearts & Secrets · Version 0.8.0
+MIDNIGHT HAVEN – Between Love & Shadows · Version 0.9.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Natural Movement · Version 0.7.2
@@ -523,3 +523,68 @@ AKTUELLE INSTALLATION / UPDATE
    Nachrichtenzähler, mehrstufiges Treffen, Zustimmungsbedingungen,
    einmalige gemeinsame Momente, Geheimnisse, Wieder-Einladungen,
    Ablehnung und Speicherung. Echter iPhone/Safari-Test noch offen.
+
+
+UPDATE 0.9.0 – BETWEEN LOVE & SHADOWS
+-----------------------------------
+- Individuelle Partnerschafts-Dialoge und Dates für Mikhail,
+  Dimitri und Alexander; Guten-Morgen-/Gute-Nacht-Nachrichten
+  (unter Handy > Kontakte), passende Kosenamen, überraschende
+  Besuche und Aufmerksamkeiten. Bei mehreren Partnerschaften
+  wechseln die Nachrichten zwischen den Partnern.
+- Liebesgeständnis nach mindestens 3 gemeinsamen Tagen und
+  Vertrauen 30; Zukunftsgespräch nach 6 Tagen und Vertrauen 35,
+  sofern die Liebe erwidert wurde. Kein automatischer Beziehungs-
+  oder Haushaltswechsel. Bestehende Partnerschaften werden erhalten;
+  der Beginn wird aus der bisherigen Erinnerung abgeleitet, sofern
+  verfügbar, sonst startet die neue Partnerschaftsdauer beim Update.
+- Partner können abends am Cottage klingeln. Besuche lassen sich
+  annehmen oder ablehnen. Nach mindestens zwei Partnerschaftstagen
+  kann der Partner mit Zustimmung übernachten. Die Zeit springt
+  zum nächsten Morgen; keine expliziten Szenen.
+- 16 neue Original-Illustrationen für Tanz, Sofa, Kochen und Bank.
+  Beim Besuch sind Kochen, Tanzen (Partner/Nicole) und Kuscheln
+  (Partner) möglich. Die Bank am See ist für vertraute romantische
+  Kontakte verfügbar. Nicole bleibt eine Freundin. Kurze animierte
+  Übergänge, sanftes Schwingen und Dampf; noch keine durchgehend
+  animierten 2D-Paarfiguren oder voll bewegliche Gliedmaßen.
+  Paar-Illustrationen verwenden weiterhin feste Frisuren, Outfits
+  und Möbel. Bei reduzierter Bewegung wird die Endpose gezeigt.
+- Nicole: bei vertrauter Freundschaft „Persönliche Gespräche“ >
+  „Zeit unter Freundinnen“: Rat zu den Männern, Geheimnisse teilen,
+  gemeinsamer Einkaufsbummel mit optionalem Einkauf.
+- Rivalinnen entwickeln sich über mehrere Spieltage unabhängig,
+  sprechen Einladungen aus, die abgelehnt oder angenommen werden.
+  Begegnungen werden als Ereigniskarten an öffentlichen Orten
+  angezeigt (keine eigenen frei laufenden Rivalinnen-Sprites).
+  Nicole kann wahre oder falsche Gerüchte melden; direkte
+  Gespräche klären den Sachverhalt. Eifersucht, verpasste
+  Verabredungen und fehlende gemeinsame Zeit können zu Gesprächen
+  und Konflikten führen. Grenzen und Versöhnung bleiben freiwillig.
+- Hauptgeschichte: Kapitel 3 „Das Vermächtnis der Rose“ wird nach
+  Kapitel 2 im Journal verfügbar. Erkundung am See und im Buchladen,
+  optionale Hinweise von Mikhail/Dimitri, drei Entscheidungen und
+  Einträge im Journal. Romantik ist keine Voraussetzung.
+  Die längerfristigen Konsequenzen werden in späteren Kapiteln
+  fortgeführt; noch kein vollständiges Finale.
+- Neue Daten werden lokal gesichert und exportiert. 0.8-Spielstände
+  werden ohne Reset übernommen. Weitere Immobilien, Zusammenziehen,
+  Hochzeit, Schwangerschaft, Kinder und Alterung folgen später.
+
+AKTUELLE INSTALLATION / UPDATE
+1. Datensicherung in Optionen > Spielstände exportieren.
+2. ZIP entpacken und sämtliche enthaltenen Dateien im bisherigen
+   GitHub-Pages-Verzeichnis ersetzen bzw. hinzufügen.
+3. Veröffentlichung abwarten. Optionen > Update > Update suchen
+   > Version 0.9.0 installieren. Homescreen-Verknüpfung behalten.
+4. Zum Testen: einen vertrauten Bewohner treffen; bei einem Partner
+   nach Hause einladen oder auf den Überraschungsbesuch warten.
+   Gemeinsam kochen, tanzen oder kuscheln. Im Journal Kapitel 3
+   beginnen (Kapitel 2 muss abgeschlossen sein). Handy > Kontakte
+   zeigt die neuen Nachrichten. Die Freischaltung weiterer
+   Gespräche hängt von den bisherigen Beziehungen ab.
+5. Tests: JS-Syntax, Canvas-Rendern aller 16 neuen Paarposen und
+   alter Szenen, Szenenwege, Altsaves, Nachrichtenzähler, Besuch,
+   Liebesgeständnis, Zukunft, Kochkosten, Übernachtung, Gerücht,
+   Konflikt, Nicole-Aktivitäten, Hauptgeschichte ohne Beziehung.
+   Echter iPhone/Safari-Test noch offen.

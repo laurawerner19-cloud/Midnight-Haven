@@ -291,3 +291,7 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 
 /* Hearts & Secrets: compact cinematic interaction, no extra scrolling. */
 .joint-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #725462;border-radius:14px;background:#211b24}
+/* Compact relationship group */
+.heart-details{border:1px solid #55434f;border-radius:12px;padding:10px 12px}
+.heart-details summary{cursor:pointer;color:#d9b8a0;font-weight:600;min-height:28px}
+.heart-details[open] summary{margin-bottom:10px}

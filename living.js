@@ -40,7 +40,7 @@ function restoreLiving(d,old){
  const ids=new Set();
  if(Array.isArray(src.inbox))for(const m of src.inbox.slice(-80)){
   if(!m||!Object.hasOwn(LIVING_NPCS,m.who)||!d.relationships[m.who].contact||!['message','call'].includes(m.kind)||!Number.isSafeInteger(m.id)||m.id<1||ids.has(m.id)||!Number.isSafeInteger(m.at)||m.at<0||m.at>nowGame(d))continue;
-  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read,text:typeof m.text==='string'?m.text.slice(0,500):null});
+  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read,text:typeof m.text==='string'?m.text.slice(0,500):null,source:['partner','rumor'].includes(m.source)?m.source:null});
  }
  if(Array.isArray(src.memories))l.memories=src.memories.filter(m=>m&&Object.hasOwn(LIVING_NPCS,m.who)&&typeof m.title==='string'&&typeof m.body==='string'&&Number.isSafeInteger(m.at)&&m.at>=0&&m.at<=nowGame(d)).slice(0,200).map(m=>({who:m.who,title:m.title.slice(0,100),body:m.body.slice(0,500),at:m.at}));
  d.living=l;return d;
@@ -87,8 +87,9 @@ function livingTick(notify=true){
   // Independent acquaintances develop over days, not based on player jealousy.
   const metDay=Math.floor((r.metAt??nowGame())/1440);
   if(!l.rivals[w]&&state.day>=metDay+1){l.rivals[w]={since:state.day,stage:1,seen:0};changed=true}
-  const x=l.rivals[w];if(x){const stage=Math.min(3,1+Math.floor((state.day-x.since)/2));if(stage>x.stage){x.stage=stage;changed=true}}
+  const x=l.rivals[w];if(x){const stage=x.stage;if(stage>x.stage){x.stage=stage;changed=true}}
  }
+ if(shadowTick(notify))changed=true;
  if(changed&&notify&&notice)toast(notice);
  if(changed&&notify&&page==='phone'&&!modal.open)render('phone');
  if(notify&&page==='scene'&&!modal.open&&!raf)maybeVisit();
@@ -102,8 +103,8 @@ function maybeVisit(){
 }
 function livingQuick(){
  const l=state.living;const v=l.visit;if(v&&state.location==='shop'&&v.until>=nowGame())return '<div class="panel row between living-quick"><div class="grow"><strong>Überraschungsbesuch</strong><small>'+v.who+' ist im Laden.</small></div>'+btn('Begrüßen','visit:'+v.who,'secondary')+'</div>';
- const r=Object.keys(RIVALS).find(w=>l.rivals[w]?.seen<l.rivals[w]?.stage&&npcLocation(w)===state.location&&state.location!=='shop');
- return r?'<div class="panel row between living-quick"><div class="grow"><strong>Eine Begegnung</strong><small>'+RIVALS[r].name+' ist in der Nähe von '+r+'.</small></div>'+btn('Ansehen','rival:'+r,'secondary')+'</div>':'';
+ const r=Object.keys(RIVALS).find(w=>l.rivals[w]?.seen<l.rivals[w]?.stage&&npcLocation(w)===state.location&&['lake','plaza','cafe'].includes(state.location));
+ return shadowVisitCard()+(r?'<div class="panel row between living-quick"><div class="grow"><strong>Eine Begegnung</strong><small>'+RIVALS[r].name+' ist in der Nähe von '+r+'.</small></div>'+btn('Ansehen','rival:'+r,'secondary')+'</div>':'');
 }
 function livingPhone(){
  const list=state.living.inbox.slice().reverse();
@@ -117,21 +118,22 @@ function livingMessage(id){
 function livingReply(id,choice){
  const m=state.living.inbox.find(x=>x.id===id);if(!m||m.reply||!['warm','later','decline'].includes(choice)||!state.relationships[m.who].contact)return;
  if(m.kind==='call'&&nowGame()>m.at+45){m.reply='missed';save();return livingMessage(id)}
- m.reply=choice;m.read=true;if(choice==='warm'){const r=state.relationships[m.who];r.affection=clamp(r.affection+2);r.trust=clamp(r.trust+1);change('social',6);advance(5);relationshipMemory(m.who,m.kind==='call'?'Ein kurzer Anruf':'Eine liebe Nachricht','Wir haben uns kurz ausgetauscht.')}
- save();socialModal(m.who,'<p>'+ (choice==='warm'?'„Schön, dass wir kurz sprechen konnten.“':'„Alles gut. Vielleicht ein anderes Mal.“')+'</p>'+btn('Zum Handy','phoneClose','primary'));
+ m.reply=choice;m.read=true;if(choice==='warm'&&!m.source){const r=state.relationships[m.who];r.affection=clamp(r.affection+2);r.trust=clamp(r.trust+1);change('social',6);advance(5);relationshipMemory(m.who,m.kind==='call'?'Ein kurzer Anruf':'Eine liebe Nachricht','Wir haben uns kurz ausgetauscht.')}
+ save();socialModal(m.who,'<p>'+ (choice==='warm'?(m.source==='rumor'?'„Frag am besten selbst nach, bevor du dir Sorgen machst.“':m.source==='partner'?({Mikhail:'„Das freut mich, Moya.“',Dimitri:'„Jetzt ist mein Tag ein bisschen besser.“',Alexander:'„Das macht mich glücklich, Sonnenschein.“'}[m.who]||'„Schön von dir zu hören.“'):'„Schön, dass wir kurz sprechen konnten.“'):'„Alles gut. Vielleicht ein anderes Mal.“')+'</p>'+btn('Zum Handy','phoneClose','primary'));
 }
 function visitDialog(w){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop')return;socialModal('Besuch von '+w,'<p>'+esc(LIVING_NPCS[w].visit)+'</p>'+btn('Bleib doch ein bisschen','visitReply:'+w+':warm','primary')+btn('Heute ist viel zu tun','visitReply:'+w+':decline'))}
 function visitReply(w,choice){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop'||!['warm','decline'].includes(choice))return;state.living.visit=null;if(choice==='warm'){const r=state.relationships[w];r.affection=clamp(r.affection+3);r.trust=clamp(r.trust+2);advance(15);change('social',10);relationshipMemory(w,'Besuch im Buchladen','Wir haben eine kleine gemeinsame Pause gemacht.');remember('Ein spontaner Besuch',w+' hat mich im Buchladen besucht.');if(r.trust>=12&&r.talk.days.length>=3&&!state.home.received[w])receiveGift(w)}save();socialModal('Bis bald, '+w,'<p>'+(choice==='warm'?'„Danke für die kleine Pause. Bis bald!“':'„Natürlich, ich möchte dich nicht aufhalten.“')+'</p>'+btn('Weiter','finish','primary'))}
-function rivalDialog(w){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||npcLocation(w)!==state.location||x.seen>=x.stage)return;
- socialModal(v.name,'<div class="eyebrow">Begegnung in Ravenwood</div><p>'+esc(x.stage===1?contextRivalIntro(w):x.stage===2?v.update:v.name+' würde '+w+' inzwischen gern auch zu zweit treffen. Wie er damit umgeht, bleibt seine Entscheidung.')+'</p><p class="note">'+esc(v.talk)+'</p>'+btn('Freundlich vorstellen','rivalReply:'+w+':friendly')+btn('Später mit '+w+' darüber reden','rivalReply:'+w+':talk')+btn('Mich nicht einmischen','rivalReply:'+w+':leave'));
+function rivalDialog(w){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||npcLocation(w)!==state.location||!['lake','plaza','cafe'].includes(state.location)||x.seen>=x.stage)return;
+ socialModal(v.name,'<div class="eyebrow">Begegnung in Ravenwood</div><p>'+esc(contextRivalIntro(w)+' '+({familiar:'Sie kennen sich flüchtig.',interested:v.name+' scheint romantisches Interesse zu entwickeln.',invited:v.name+' hat eine Einladung ausgesprochen.',accepted:w+' hat einem Treffen zugestimmt.',friends:w+' möchte es freundschaftlich halten.',declined:w+' hat die Einladung freundlich abgelehnt.'}[shadows().rival[w]?.status]||''))+'</p><p class="note">'+esc(shadows().rival[w]?.rapport==='friendly'?'„Schön, dich wiederzusehen.“ '+v.talk:shadows().rival[w]?.rapport==='distant'?'Sie grüßt dich höflich und lässt euch Raum.':v.talk)+'</p>'+btn('Freundlich vorstellen','rivalReply:'+w+':friendly')+btn('Später mit '+w+' darüber reden','rivalReply:'+w+':talk')+btn('Mich nicht einmischen','rivalReply:'+w+':leave'));
 }
-function rivalReply(w,choice){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||x.seen>=x.stage||npcLocation(w)!==state.location||!['friendly','talk','leave'].includes(choice))return;x.seen=x.stage;const t=choice==='friendly'?'Ich habe '+v.name+' freundlich begrüßt.':choice==='talk'?'Ich möchte bei Gelegenheit offen über meine Gefühle mit '+w+' sprechen.':'Ich lasse den beiden ihren eigenen Raum.';if(choice==='talk')x.talkPending=true;remember('Begegnung mit '+v.name,t);save();socialModal('Deine Entscheidung','<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
+function rivalReply(w,choice){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||x.seen>=x.stage||npcLocation(w)!==state.location||!['friendly','talk','leave'].includes(choice))return;x.seen=x.stage;if(shadows().rival[w])shadows().rival[w].rapport=choice==='friendly'?'friendly':choice==='leave'?'distant':'neutral';const t=choice==='friendly'?'Ich habe '+v.name+' freundlich begrüßt.':choice==='talk'?'Ich möchte bei Gelegenheit offen über meine Gefühle mit '+w+' sprechen.':'Ich lasse den beiden ihren eigenen Raum.';if(choice==='talk')x.talkPending=true;remember('Begegnung mit '+v.name,t);save();socialModal('Deine Entscheidung','<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
 function rivalryTalk(w){const x=state.living.rivals[w];if(!x?.talkPending)return '';return '<p class="note">Du wolltest über '+RIVALS[w].name+' sprechen.</p>'+btn('Offen darüber sprechen','rivalTalk:'+w)}
-function rivalTalk(w){const x=state.living.rivals[w];if(!x?.talkPending||npcLocation(w)!==state.location)return;x.talkPending=false;const r=state.relationships[w];r.trust=clamp(r.trust+3);remember('Ein ehrliches Gespräch mit '+w,'Wir haben darüber gesprochen, wie wichtig mir Ehrlichkeit und freie Entscheidungen sind.');save();socialModal(w,'<p>„Danke, dass du mit mir darüber sprichst. Ich kann dir Ehrlichkeit versprechen, und du darfst selbst entscheiden, was du möchtest.“</p>'+btn('Weiter','finish','primary'))}
-function jealousyOther(w){const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||r.jealousyDiscussed)return null;return Object.keys(ROMANCE).find(other=>other!==w&&state.relationships[other].path==='romantic'&&state.relationships[other].dates>=1)||null}
+function rivalTalk(w){const x=state.living.rivals[w];if(!x?.talkPending||npcLocation(w)!==state.location)return;const status=shadows().rival[w]?.status;const fact={familiar:'„Wir kennen uns flüchtig.“',interested:'„Ich habe bemerkt, dass sie mich öfter anspricht.“',invited:'„Sie hat mich tatsächlich eingeladen. Ich habe noch nicht entschieden.“',accepted:'„Ich habe zugesagt. Ich möchte ehrlich mit dir sein.“',friends:'„Wir verstehen uns freundschaftlich.“',declined:'„Ich habe die Einladung abgelehnt.“'}[status]||'„Wir haben uns unterhalten.“';socialModal(w,'<p class="encounter-quote">'+esc(fact)+'</p>'+btn('„Danke, dass du es mir sagst.“','rivalTalkReply:'+w+':trust','primary')+btn('„Ich möchte, dass wir offen über Grenzen sprechen.“','rivalTalkReply:'+w+':boundary')+btn('„Ich brauche erst einmal Zeit.“','rivalTalkReply:'+w+':space'))}
+function rivalTalkReply(w,c){const x=state.living.rivals[w];if(!x?.talkPending||npcLocation(w)!==state.location||!['trust','boundary','space'].includes(c))return;x.talkPending=false;const r=state.relationships[w];const t=c==='trust'?'„Ich möchte ehrlich mit dir bleiben.“':c==='boundary'?'„Wir können über unsere Erwartungen sprechen, ohne einander Vorschriften zu machen.“':'„Natürlich. Lass uns später weiterreden.“';if(c==='trust')r.trust=clamp(r.trust+2);if(c==='boundary')r.respect=clamp(r.respect+2);if(c==='space'&&partner(w)){shadows().conflicts[w]={day:state.day,kind:'rumor',status:'space'}}remember('Ein ehrliches Gespräch mit '+w,t);relationshipMemory(w,'Über '+RIVALS[w].name+' gesprochen',t);save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
+function jealousyOther(w){const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||state.day-(shadows().lastJealousy[w]??-99)<5)return null;return Object.keys(ROMANCE).find(other=>other!==w&&state.relationships[other].path==='romantic'&&state.relationships[other].dates>=1&&state.day-state.relationships[other].talk.lastDateDay<=5)||null}
 function jealousyButton(w){return jealousyOther(w)?btn('Über eure Gefühle sprechen','jealousy:'+w):''}
 function jealousyDialog(w){const other=jealousyOther(w);if(!other||npcLocation(w)!==state.location)return;socialModal(w,'<p>„Ich habe mitbekommen, dass du auch '+other+' näher kennenlernst. Ehrlich gesagt beschäftigt mich das. Ich möchte wissen, woran ich bin, ohne dir Vorschriften zu machen.“</p>'+btn('„Ich möchte mir noch Zeit lassen.“','jealousyReply:'+w+':open','primary')+btn('„Ich mag dich, aber ich entscheide selbst.“','jealousyReply:'+w+':boundary')+btn('„Ich möchte lieber befreundet bleiben.“','jealousyReply:'+w+':friend'))}
-function jealousyReply(w,c){if(!jealousyOther(w)||npcLocation(w)!==state.location||!['open','boundary','friend'].includes(c))return;const r=state.relationships[w];r.jealousyDiscussed=true;r.trust=clamp(r.trust+2);let t='„Danke für deine Ehrlichkeit. Ich werde dir Zeit lassen.“';if(c==='boundary')t='„Das respektiere ich. Ich wollte nur ehrlich mit dir sein.“';if(c==='friend'){r.path='friend';r.bond='single';t='„Verstanden. Danke, dass du es mir sagst.“'}remember('Ein ehrliches Gespräch mit '+w,t);relationshipMemory(w,'Über Gefühle gesprochen',t);save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
+function jealousyReply(w,c){if(!jealousyOther(w)||npcLocation(w)!==state.location||!['open','boundary','friend'].includes(c))return;const r=state.relationships[w];r.jealousyDiscussed=true;shadows().lastJealousy[w]=state.day;r.trust=clamp(r.trust+2);let t='„Danke für deine Ehrlichkeit. Ich werde dir Zeit lassen.“';if(c==='boundary')t='„Das respektiere ich. Ich wollte nur ehrlich mit dir sein.“';if(c==='friend'){r.path='friend';r.bond='single';shadowBondEnd(w);t='„Verstanden. Danke, dass du es mir sagst.“'}remember('Ein ehrliches Gespräch mit '+w,t);relationshipMemory(w,'Über Gefühle gesprochen',t);save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
 function romanceEligible(w){
  const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||(r.romancePromptAt!==null&&nowGame()-r.romancePromptAt<1440))return null;
  if(!r.kissed&&r.dates>=3&&r.talk.dateDays.length>=3&&r.talk.days.length>=4&&talkAge(r)>=(w==='Mikhail'?7:5)&&meaningfulTopics(r)>=4&&r.attraction>=10&&r.trust>=16)return 'kiss';
@@ -147,12 +149,12 @@ function romanceReply(w,answer){
  r.romancePromptAt=nowGame();let t='„Natürlich. Wir lassen uns Zeit.“';
  if(c==='yes'){
   if(kind==='kiss'){r.kissed=true;r.talk.kissDay=state.day;t=ROMANCE[w].yes;remember('Erster Kuss mit '+w,t);relationshipMemory(w,'Erster Kuss',t)}
-  else{r.bond='together';t=ROMANCE[w].together;remember('Eine Beziehung mit '+w,t);relationshipMemory(w,'Zusammengekommen',t)}
- }else if(c==='friend'){r.path='friend';r.bond='single';t='„Ich respektiere deine Entscheidung.“'}
+  else{r.bond='together';shadowBondStart(w);t=ROMANCE[w].together;remember('Eine Beziehung mit '+w,t);relationshipMemory(w,'Zusammengekommen',t)}
+ }else if(c==='friend'){r.path='friend';r.bond='single';shadowBondEnd(w);t='„Ich respektiere deine Entscheidung.“'}
  save();if(kind==='kiss'&&c==='yes'){hearts().lastJoint[w+':kiss']=state.day;return showJointMoment(w,'kiss','Euer erster Kuss',t)}socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))
 }
 function bondEnd(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;socialModal('Beziehung mit '+w,'<p>Du kannst die romantische Beziehung beenden. Die bisherigen Erinnerungen bleiben erhalten.</p>'+btn('Beziehung beenden','bondConfirm:'+w,'danger')+btn('Abbrechen','close'))}
-function bondConfirm(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;r.bond='single';r.path='friend';r.romancePromptAt=nowGame();remember('Beziehung beendet','Ich habe die Beziehung mit '+w+' beendet.');relationshipMemory(w,'Beziehung beendet','Ich möchte meinen eigenen Weg gehen.');save();modal.close();render('profile')}
+function bondConfirm(w){const r=state.relationships[w];if(!r||r.bond!=='together')return;r.bond='single';shadowBondEnd(w);r.path='friend';r.romancePromptAt=nowGame();remember('Beziehung beendet','Ich habe die Beziehung mit '+w+' beendet.');relationshipMemory(w,'Beziehung beendet','Ich möchte meinen eigenen Weg gehen.');save();modal.close();render('profile')}
 function bondLabel(r){return r.bond==='together'?' · In einer Beziehung':r.kissed&&r.path==='romantic'?' · Erster Kuss':''}
 const DATE_THIRD={
  Nicole:{scene:'Nicole hat dir einen Platz reserviert. „Weißt du noch, wie neu dir am Anfang alles vorkam? Du gehörst längst zu Ravenwood.“',choices:[['„Ich bin froh, dass wir uns kennen.“','„Ich auch. Auf noch viele Kaffeepausen.“',6,5,0],['„Ich entdecke die Stadt noch immer.“','„Dann zeige ich dir beim nächsten Mal etwas Neues.“',4,4,0]]},
@@ -170,7 +172,7 @@ function livingDispatch(a,b,c){switch(a){
  case 'visitReply':visitReply(b,c);break;
  case 'rival':rivalDialog(b);break;
  case 'rivalReply':rivalReply(b,c);break;
- case 'rivalTalk':rivalTalk(b);break;
+ case 'rivalTalk':rivalTalk(b);break;case 'rivalTalkReply':rivalTalkReply(b,c);break;
  case 'jealousy':jealousyDialog(b);break;
  case 'jealousyReply':jealousyReply(b,c);break;
  case 'romanceOffer':romanceOffer(b);break;

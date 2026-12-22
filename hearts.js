@@ -1,7 +1,7 @@
 /* Hearts & Secrets: persistent optional milestones, local-only animation scenes. */
 const HEART_NPCS=['Nicole','Mikhail','Dimitri','Alexander'];
-const JOINT_LABEL={walk:'Gemeinsam spazieren',hug:'Umarmen',hands:'Händchen halten',kiss:'Küssen',gift:'Geschenk überreichen',coffee:'Gemeinsam entspannen'};
-const JOINT_MEMORY={walk:'Ein gemeinsamer Spaziergang',hug:'Eine Umarmung',hands:'Hand in Hand',kiss:'Ein gemeinsamer Kuss'};
+const JOINT_LABEL={walk:'Gemeinsam spazieren',hug:'Umarmen',hands:'Händchen halten',kiss:'Küssen',gift:'Geschenk überreichen',coffee:'Gemeinsam entspannen',dance:'Gemeinsam tanzen',sofa:'Auf dem Sofa kuscheln',cook:'Gemeinsam kochen',bench:'Auf einer Bank entspannen'};
+const JOINT_MEMORY={walk:'Ein gemeinsamer Spaziergang',hug:'Eine Umarmung',hands:'Hand in Hand',kiss:'Ein gemeinsamer Kuss',dance:'Ein gemeinsamer Tanz',sofa:'Ein gemütlicher Sofamoment',cook:'Gemeinsam gekocht',bench:'Eine ruhige Auszeit'};
 function blankHearts(){return {lastInvite:{},lastJoint:{},secrets:{},lastInitiativeDay:-1}}
 function restoreHearts(d,data){
  const h=blankHearts(),s=data.hearts||{};for(const w of HEART_NPCS){
@@ -47,21 +47,25 @@ const LATE_DATES={
  ['Alexander stellt seine Kamera neben die Tassen. „Welche Jahreszeit würdest du gerne für immer festhalten?“','„Den Herbst.“','„Das Licht hier ist dann besonders schön.“','„Ich mag jede Jahreszeit auf ihre Weise.“','„Dann gibt es viel zu entdecken.“'],
  ['„Ich probiere gerade ein neues Kuchenrezept. Was ist dein perfekter freier Tag?“','„Lesen und ein Spaziergang.“','„Klingt nach einem Tag, den ich auch gern hätte.“','„Einfach Zeit für mich.“','„Manchmal braucht man genau das.“']]
 };
-function heartDateContent(w,base){const r=state.relationships[w];if(r.dates<3)return base;const q=LATE_DATES[w][(r.dates-3)%2];const choices=[[q[1],q[2],3,3,0],[q[3],q[4],2,4,0]];if(w!=='Nicole'&&flirtReady(w)&&r.path!=='friend')choices.push(['„Ich freue mich, noch mehr Zeit mit dir zu verbringen.“',w==='Mikhail'?'„Das tue ich auch.“':'„Mir geht es genauso.“',3,2,2]);return {...base,scene:q[0],choices,late:true}}
+function heartDateContent(w,base){const r=state.relationships[w];if(r.dates<3)return base;const q=partner(w)?PARTNER_DATES[w][(r.dates-3)%PARTNER_DATES[w].length]:LATE_DATES[w][(r.dates-3)%2];const choices=[[q[1],q[2],3,3,0],[q[3],q[4],2,4,0]];if(w!=='Nicole'&&flirtReady(w)&&r.path!=='friend')choices.push(['„Ich freue mich, noch mehr Zeit mit dir zu verbringen.“',w==='Mikhail'?'„Das tue ich auch.“':'„Mir geht es genauso.“',3,2,2]);return {...base,scene:q[0],choices,late:true}}
 let jointContext=null;
-function jointPresent(w){return npcLocation(w)===state.location||jointContext?.session===state&&jointContext.who===w&&jointContext.day===state.day&&jointContext.loc===state.location&&nowGame()>=jointContext.at&&nowGame()-jointContext.at<=60}
+function jointPresent(w){return npcLocation(w)===state.location||state.location==='home'&&shadows().afterGuest?.who===w&&shadows().afterGuest.until>=nowGame()&&partner(w)||jointContext?.session===state&&jointContext.who===w&&jointContext.day===state.day&&jointContext.loc===state.location&&nowGame()>=jointContext.at&&nowGame()-jointContext.at<=60}
 function jointAllowed(w,k){const r=state.relationships[w];if(!r?.met||!jointPresent(w)||hearts().lastJoint[w+':'+k]===state.day)return false;
  if(k==='walk')return ['lake','plaza'].includes(state.location)&&r.dates>=1;
  if(k==='hug')return r.trust>=10&&r.talk.days.length>=3;
  if(k==='hands')return w!=='Nicole'&&r.path==='romantic'&&r.dates>=2&&r.talk.dateDays.length>=2&&r.trust>=12&&flirtReady(w);
  if(k==='kiss')return w!=='Nicole'&&r.path==='romantic'&&r.kissed;
+ if(k==='bench')return state.location==='lake'&&(partner(w)||r.path==='romantic'&&r.kissed)&&r.trust>=8;
+ if(k==='dance')return state.location==='home'&&(partner(w)||w==='Nicole'&&r.trust>=12);
+ if(k==='sofa')return state.location==='home'&&partner(w);
+ if(k==='cook')return state.location==='home'&&r.trust>=10&&state.money>=8;
  return false
 }
 function jointButtons(w){const ks=Object.keys(JOINT_MEMORY).filter(k=>jointAllowed(w,k));return ks.length?btn('Gemeinsame Momente','jointMenu:'+w):''}
 function jointMenu(w){if(!jointPresent(w))return;const ks=Object.keys(JOINT_MEMORY).filter(k=>jointAllowed(w,k));socialModal('Zeit mit '+w,ks.map(k=>btn(JOINT_LABEL[k],'jointAsk:'+w+':'+k)).join('')+(!ks.length?'<p class="note">Für heute gibt es keine weiteren gemeinsamen Aktivitäten.</p>':'')+btn('Weiter','finish','ghost'))}
 const JOINT_CONSENT={Nicole:'„Sehr gern!“',Mikhail:'Er nickt. „Wenn du das möchtest.“',Dimitri:'Er lächelt. „Gern. Ganz ohne Eile.“',Alexander:'„Das würde mich freuen.“'};
 function jointAsk(w,k){if(!jointAllowed(w,k))return;socialModal(JOINT_LABEL[k],'<p class="encounter-quote">'+esc(JOINT_CONSENT[w])+'</p><p class="note">Möchtest du diesen Moment mit '+esc(w)+' teilen?</p>'+btn('Ja, gerne','jointDo:'+w+':'+k,'primary')+btn('Lieber nicht','jointMenu:'+w))}
-function jointDo(w,k){if(!jointAllowed(w,k))return;hearts().lastJoint[w+':'+k]=state.day;const t=JOINT_MEMORY[k];advance(k==='walk'?15:3);change('mood',5);change('social',5);relationshipMemory(w,t,'Wir haben uns bewusst Zeit füreinander genommen.');remember(t,'Ein Moment mit '+w+'.');save();showJointMoment(w,k,t,JOINT_CONSENT[w])}
+function jointDo(w,k){if(!jointAllowed(w,k))return;if(k==='cook'&&!spend(8))return;hearts().lastJoint[w+':'+k]=state.day;const t=JOINT_MEMORY[k];advance(k==='cook'?30:['walk','dance','bench','sofa'].includes(k)?15:3);if(k==='cook'){change('hunger',40);skill('Kochen')}change('mood',5);change('social',5);relationshipMemory(w,t,'Wir haben uns bewusst Zeit füreinander genommen.');remember(t,'Ein Moment mit '+w+'.');save();showJointMoment(w,k,t,JOINT_CONSENT[w])}
 function heartDispatch(a,b,c){switch(a){case 'secretStart':secretStart(b);break;case 'secretNext':secretNext(b);break;case 'secretFinish':secretFinish(b,c);break;case 'jointMenu':jointMenu(b);break;case 'jointAsk':jointAsk(b,c);break;case 'jointDo':jointDo(b,c);break;default:return false}return true}
 let heartArt=null,jointAnimation=0;
 function heartImage(){if(!heartArt&&typeof Image!=='undefined'){heartArt=new Image();heartArt.src='./ravenwood-hearts.png'}return heartArt}
@@ -79,7 +83,7 @@ function jointDraw(c,w,k,loc,p){
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c17264a');g.addColorStop(.8,'#251a2377');g.addColorStop(1,'#19151bee');c.fillStyle=g;c.fillRect(0,0,W,H);
  const phase=moving?Math.min(1,p*3):1,shift=walk&&moving?Math.sin(p*Math.PI)*50-25:0,bob=moving?Math.sin(p*8*Math.PI)*1.3:0;
  c.fillStyle='#160f1670';c.beginPath();c.ellipse(240+shift,246,66,8,0,0,2*Math.PI);c.fill();
- const hasPose=['gift','hug','hands','kiss'].includes(k)&&eleganceLoaded(heartImage());
+ const hasPose=sharedKind(k)?eleganceLoaded(sharedImage()):['gift','hug','hands','kiss'].includes(k)&&eleganceLoaded(heartImage());
  const opacity=hasPose?Math.max(0,1-phase):1;
  if(opacity>0){c.save();c.globalAlpha=opacity;const spacing=walk?47:46-14*phase;
   const out=OUTFITS[currentOutfitId()]||OUTFITS.basic;
@@ -87,13 +91,13 @@ function jointDraw(c,w,k,loc,p){
   if(sprite)artFit(c,sprite,240+shift-spacing-39,24+bob,78,221);else elegancePerson(c,240+shift-spacing,243+bob,'Player',3.65);
   elegancePerson(c,240+shift+spacing,243-bob,w,3.65);c.restore()
  }
- if(hasPose)jointPose(c,w,k,phase,bob*.5);
+ if(hasPose){if(sharedKind(k))sharedPose(c,w,k,phase,bob*.5,p);else jointPose(c,w,k,phase,bob*.5)}
 }
 function showJointMoment(w,k,title,line){
  const loc=state.location,serial=++jointAnimation;
- socialModal(title,'<canvas id="jointCanvas" class="joint-canvas" width="480" height="270" role="img" aria-label="'+esc(JOINT_LABEL[k]+' mit '+w)+'"></canvas><p class="encounter-quote">'+esc(line)+'</p>'+btn('Weiter','finish','primary'));
- const canvas=document.getElementById('jointCanvas');if(!canvas||!canvas.getContext)return;const ctx=canvas.getContext('2d');heartImage();
- if(!artMotionAllowed()){jointDraw(ctx,w,k,loc,1);if(heartArt&&!eleganceLoaded(heartArt))heartArt.addEventListener('load',()=>{if(serial===jointAnimation&&modal.open)jointDraw(ctx,w,k,loc,1)},{once:true});return}
+ socialModal(title,'<canvas id="jointCanvas" class="joint-canvas" width="480" height="270" role="img" aria-label="'+esc(JOINT_LABEL[k]+' mit '+w)+'"></canvas><p class="encounter-quote">'+esc(line)+'</p>'+(sleepoverWho()===w?sleepoverButton():'')+btn('Weiter','finish','primary'));
+ const canvas=document.getElementById('jointCanvas');if(!canvas||!canvas.getContext)return;const ctx=canvas.getContext('2d');heartImage();sharedImage();
+ if(!artMotionAllowed()){jointDraw(ctx,w,k,loc,1);const loadArt=sharedKind(k)?sharedArt:heartArt;if(loadArt&&!eleganceLoaded(loadArt))loadArt.addEventListener('load',()=>{if(serial===jointAnimation&&modal.open)jointDraw(ctx,w,k,loc,1)},{once:true});return}
  let start=null;function frame(ts){if(serial!==jointAnimation||!modal.open||document.getElementById('jointCanvas')!==canvas)return;if(start===null)start=ts;const p=Math.min(1,(ts-start)/2400);jointDraw(ctx,w,k,loc,p);if(p<1)requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
 }
