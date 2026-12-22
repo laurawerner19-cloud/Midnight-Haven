@@ -235,3 +235,10 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 @media(max-width:350px){.product-thumb{width:63px;height:44px}.catalog-item{gap:6px}.catalog-item button{padding:6px}}
 
 .pet-preview{width:160px;height:112px;align-self:center;border:1px solid #6d515f;border-radius:10px}
+
+/* Compact art panel: fit the artwork itself, not unused vertical flex space. */
+.screen-scene .scene-compact{flex:none}
+.screen-scene .scene-visual{flex:none;width:100%;aspect-ratio:440/390;max-height:54dvh}
+.screen-scene .scene-visual canvas{width:min(100%,calc(100cqh * 440 / 390));max-height:100%;height:auto}
+.screen-scene .scene-visual{background:#211c24}
+@media(max-height:700px){.screen-scene .scene-visual{max-height:46dvh}}

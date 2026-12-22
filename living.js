@@ -56,9 +56,9 @@ function npcLocation(w){
 }
 /* Fixed, non-overlapping positions per location, reused for drawing and hit tests. */
 const NPC_SLOTS={
- plaza:{Nicole:[107,195,148,232],Mikhail:[302,221,292,270],Dimitri:[113,287,159,321]},
- cafe:{Nicole:[177,155,215,193],Alexander:[208,65,222,128],Dimitri:[337,157,320,215]},
- lake:{Mikhail:[217,192,218,250],Alexander:[89,294,133,337]},
+ plaza:{Nicole:[135,266,176,302],Mikhail:[294,273,280,319],Dimitri:[198,273,244,311]},
+ cafe:{Nicole:[152,180,193,232],Alexander:[208,137,248,190],Dimitri:[302,171,282,227]},
+ lake:{Mikhail:[202,188,244,246],Alexander:[103,239,148,291]},
  shop:{Nicole:[200,263,245,316],Mikhail:[200,263,245,316],Dimitri:[200,263,245,316],Alexander:[200,263,245,316]}
 };
 const NPC_OBJECTS={};

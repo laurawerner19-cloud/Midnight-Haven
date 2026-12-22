@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Ravenwood in Dark Elegance · Version 0.7.0
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Visual Identity · Version 0.6.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -333,3 +336,39 @@ JS-Syntax, Logikregression inkl. Spielstandmigration, Routen, Kauf und Vorschau,
 Rendern der neuen PNG-Assets mit echtem Canvas. Ein Safari-/iPhone-Gerätetest
 steht noch aus. Die vier zusätzlichen PNGs werden durch den Service Worker
 vollständig offline gespeichert und beim Update auf Integrität geprüft.
+
+UPDATE 0.7.0 – RAVENWOOD IN DARK ELEGANCE
+-----------------------------------------
+- Sechs neue semi-realistische Kulissen: Midnight Chapters, Café am Brunnen,
+  Velvet & Thread, Blumenladen, Marktplatz und Ravenwood-See.
+- Neue Stadtkarte inklusive Beschriftungen; Interaktionspunkte und
+  Laufwege an die neuen Kulissen angepasst. Alle bisherigen Aktionen bleiben.
+- Spielfigur rund 22 % größer, Einwohner rund 18 % größer; einfache
+  animierte Schritte während des Laufens. Katzen und Hunde in ihren
+  bisherigen Fellvarianten erscheinen kleiner und naturalistischer.
+- Kompakterer Spielbereich, dezente Interaktionspunkte mit unveränderter
+  Trefferfläche. Sanfte Tages-/Nachtbeleuchtung und flackernde Lichtakzente.
+- Cottage-Einrichtung bleibt veränderbar. Kulissen der anderen Orte haben
+  fest eingezeichnete Einrichtung. Erste Laufanimation, keine vollständigen
+  Richtungsanimationen oder individuell animierten Kerzenflammen.
+- Keine neuen Story-Kapitel, Familienmechaniken oder Änderungen am
+  Speicherformat. Ein alter nicht mehr begehbarer Standort wird auf den
+  Eingang gesetzt. Alle Bilder sind offline im Paket enthalten.
+
+INSTALLATION / UPDATE
+1. Im bisherigen Spiel unter Optionen eine Datensicherung exportieren.
+2. ZIP entpacken und ALLE enthaltenen Dateien in das bisherige
+   GitHub-Pages-Verzeichnis hochladen/ersetzen. URL unverändert lassen.
+3. Sobald Pages veröffentlicht ist, in der bestehenden Homescreen-App
+   Optionen > App-Update > Update suchen > Version 0.7.0 installieren.
+   Die bisherige Verknüpfung nicht löschen. Das größere Grafikpaket kann
+   beim ersten Laden etwas mehr Zeit beanspruchen.
+4. Test: Karte öffnen, alle Orte betreten, Aktionen und Laufwege prüfen,
+   Haustier ansehen, Cottage-Möbel kostenlos in Vorschau ansehen; abends
+   die Beleuchtung beobachten.
+
+TECHNISCH GEPRÜFT
+JS-Syntax, Canvas-Rendern und Laufwege aller sieben Orte zu verschiedenen
+Tageszeiten, Kauf, Adoption, Speicherwiederherstellung, kostenlose
+Möbelvorschau, Laufanimation und Beleuchtung. Safari-/iPhone-Gerätetest
+steht noch aus. Der Service Worker prüft alle Dateien anhand von SHA-256.

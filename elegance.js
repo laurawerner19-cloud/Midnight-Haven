@@ -5,7 +5,7 @@ function eleganceLoaded(img){return !!(img&&img.complete&&img.naturalWidth)}
 function eleganceReady(){return eleganceLoaded(elegance.room)&&eleganceLoaded(elegance.furnish)}
 function initElegance(){
  if(typeof Image==='undefined')return;
- for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png'})){
+ for(const [key,file] of Object.entries({room:'elegance-room.png',furnish:'elegance-furnish.png',people:'elegance-people.png',looks:'elegance-looks.png',pets:'ravenwood-pets.png'})){
    const img=new Image();elegance[key]=img;
    img.onload=()=>{try{if(typeof state!=='undefined'&&state){drawScene();if(modal.open)paintCatalogPreviews(modal)}}catch(e){console.warn('Dark Elegance redraw:',e)}};
    img.onerror=()=>console.warn('Dark Elegance asset unavailable:',file);
@@ -52,7 +52,7 @@ function elegancePerson(c,x,y,who,scale=1){
  }else sprite=artSprite('people',who);
  if(!sprite)return false;
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
- artFit(c,sprite,-16,-55,32,58);
+ if(who==='Player'&&scale===1.22&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
    const id=currentAccessoryId(),a=ACCESSORIES[id];
    if(id==='scarf'){rect(c,-7,-37,14,4,a.color,2);rect(c,3,-34,4,10,a.color,1)}

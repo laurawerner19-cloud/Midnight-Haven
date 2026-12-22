@@ -105,3 +105,4 @@ title();
 startPwa();
 
 initElegance();
+initCityAtmosphere();
