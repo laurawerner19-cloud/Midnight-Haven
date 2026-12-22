@@ -386,3 +386,18 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .soc-talk-details{padding:8px 0}.soc-talk-details .grid{margin-top:8px}
 @keyframes soc-breathe{50%{transform:scale(.986)}}@media(prefers-reduced-motion:reduce){.soc-pair{animation:none}}
 
+
+/* Hearts & Consequences */
+.hc-moment,.hc-family,.day-art{width:100%;border:1px solid #735963;border-radius:12px;background-repeat:no-repeat;overflow:hidden;aspect-ratio:1.55;background-color:#31252a}
+.hc-moment{background-image:url('./ravenwood-hc-moments.png');background-size:300% 300%}
+.hc-family,.day-art{background-size:200% 200%}
+.hc-family{background-image:url('./ravenwood-hc-family.png')}
+.day-art{background-image:url('./ravenwood-day.png')}
+.row3-0{--hcy:0%}.row3-1{--hcy:50%}.row3-2{--hcy:100%}
+.col3-0{background-position:0% var(--hcy)}.col3-1{background-position:50% var(--hcy)}.col3-2{background-position:100% var(--hcy)}
+.tile2-0{background-position:0% 0%}.tile2-1{background-position:100% 0%}.tile2-2{background-position:0% 100%}.tile2-3{background-position:100% 100%}
+.elias-portrait{width:100%;aspect-ratio:1;background:url('./ravenwood-elias.png') right center/200% 100% no-repeat;border-radius:12px}
+.elias-portrait.small{width:80px;flex-shrink:0}.hc-preview{width:104px;height:104px;border-radius:12px;border:1px solid #735963}
+#hcQuick{display:grid;gap:8px}#hcQuick:empty{display:none}
+.hc-moment,.hc-family,.day-art{aspect-ratio:1;max-width:290px;align-self:center;margin-inline:auto}
+@media (prefers-reduced-motion:no-preference){.hc-moment,.hc-family{animation:hc-reveal .7s ease-out both}@keyframes hc-reveal{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1)}}}

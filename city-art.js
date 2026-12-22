@@ -2,6 +2,7 @@
    from the rendering. Local assets are cached by the versioned service worker. */
 const cityArt={};
 const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map','clinic','nursery','school','manor','lounge','market','residential','district'].map(k=>[k,'ravenwood-'+k+'.png']));
+Object.assign(CITY_ART_FILES,{salon:'ravenwood-salon.png',privateHomes:'ravenwood-private-homes.png',elias:'ravenwood-elias.png',hair16:'ravenwood-hair16.png'});
 CITY_ART_FILES.nursery="ravenwood-nursery-floor.png";
 CITY_ART_FILES.babySprite="ravenwood-baby-sprite.png";
 let walkingPhase=0,walkingActive=false,walkingBlend=0,walkingDX=0;
@@ -28,12 +29,12 @@ function cityImage(key){
  if(cityArt[key])return cityArt[key];
  if(typeof Image==='undefined'||!CITY_ART_FILES[key])return null;
  const img=new Image();cityArt[key]=img;
- img.onload=()=>{try{if(key==='map'||key==='district'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero&&key==='map')drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="babySprite"&&sceneName==="nursery"))drawScene();if((key==='nursery'||key==='babySprite')&&state&&modal.open)paintNurseryPreview()}catch(e){console.warn('Ravenwood redraw',e)}};
+ img.onload=()=>{try{if(key==='map'||key==='district'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero&&key==='map')drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="privateHomes"||key==="elias"||key==="hair16"||key==="babySprite"&&sceneName==="nursery"))drawScene();if((key==='nursery'||key==='babySprite')&&state&&modal.open)paintNurseryPreview()}catch(e){console.warn('Ravenwood redraw',e)}};
  img.onerror=()=>console.warn('Ravenwood illustration unavailable',key);
  img.src='./'+CITY_ART_FILES[key];return img
 }
 function cityReady(key){return eleganceLoaded(cityImage(key))}
-function cityFloor(c,key){if(!cityReady(key))return false;c.drawImage(cityArt[key],0,0,W,H);return true}
+function cityFloor(c,key){if(key==="residential"&&hcHomeFloor(c))return true;if(!cityReady(key))return false;c.drawImage(cityArt[key],0,0,W,H);return true}
 function cityWalkable(scene,x,y){
  const p=CITY_WALK[scene];
  if(!p)return true;
@@ -56,7 +57,7 @@ function drawSceneActors(c,objects){
  items.push({x:pos[0],y:pos[1],player:true});
  items.sort((a,b)=>a.y-b.y);
  for(const a of items){
-  if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);drawCarriedBaby(c,a.x,a.y,SCENE_PLAYER_SCALE*depthScale(a.y),playerFacing);continue}
+  if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);drawCarriedBaby(c,a.x,a.y,SCENE_PLAYER_SCALE*depthScale(a.y),playerFacing);drawHCFollow(c);drawHCStroller(c);continue}
   if(a.o.type==='child')drawChild(c,a.o);else if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,SCENE_NPC_SCALE*depthScale(a.y))
  }
 }

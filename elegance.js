@@ -81,6 +81,7 @@ function drawDirectional(c,sprite,facing){
 }
 function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  if(typeof state==='undefined')return false;
+ if(who==='Elias')return drawElias(c,x,y,scale);
  let sprite,directional=false,facing='down';
  if(who==='Player'){
   const hair=state?.profile?.hair||'Brünett',out=OUTFITS[currentOutfitId()]||OUTFITS.basic;
@@ -102,7 +103,7 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
  if(directional)drawDirectional(c,sprite,facing);else if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
-   const id=currentAccessoryId(),a=ACCESSORIES[id];
+   hcDrawLook(c,facing);const id=currentAccessoryId(),a=ACCESSORIES[id];
    if(id==='scarf'){rect(c,-7,-37,14,4,a.color,2);rect(c,3,-34,4,10,a.color,1)}
    else if(id==='gold'&&facing==='down'){line(c,-4,-36,0,-31,a.color,.9);line(c,0,-31,4,-36,a.color,.9);ellipse(c,0,-31,1.3,1.3,a.color)}
    else if(id==='bag'){const side=facing==='left'?-1:1;line(c,-6*side,-37,9*side,-14,'#997459',1);rect(c,side===1?5:-13,-18,8,7,a.color,1)}

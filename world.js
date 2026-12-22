@@ -5,6 +5,7 @@ const WORLD={
  manor:{title:'Volkov Manor',sub:'Der alte Familiensitz',desc:'Ein Salon voller Geschichte.',spawn:[220,334],floor:'#795a48',objects:[]},
  lounge:{title:'Velvet Lounge',sub:'Abendgesellschaft',desc:'Samt, Musik und diskrete Gespräche.',spawn:[220,334],floor:'#795a48',objects:[]},
  market:{title:'Ravenwood Market',sub:'Lebensmittel · 09–19 Uhr',desc:'Frische Zutaten für dein Zuhause.',spawn:[220,334],floor:'#795a48',objects:[]},
+ salon:{title:'Luna · Beauty Studio',sub:'Friseur & Schönheit · 09–19 Uhr',desc:'Ein elegantes kleines Studio.',spawn:[220,334],floor:'#795a48',objects:[]},
  residential:{title:'Wohnviertel',sub:'Privater Besuch',desc:'Ein gemütliches Zuhause.',spawn:[220,334],floor:'#795a48',objects:[]},
  school:{title:'Ravenwood-Schule',sub:'Unterricht · Mo–Fr 08–14 Uhr',desc:'Eine kleine Schule mit warmen, hellen Klassenzimmern.',spawn:[220,334],floor:'#795a48',objects:[]},
  clinic:{title:'Praxis am Lindenweg',sub:'Vorsorge · 09–17 Uhr',desc:'Eine ruhige Praxis für fiktive Vorsorgetermine.',spawn:[220,338],floor:'#795a48',objects:[]},

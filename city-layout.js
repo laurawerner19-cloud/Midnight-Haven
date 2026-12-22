@@ -110,3 +110,5 @@ defineCityScene('residential',{top:175,bottom:287,left:42,right:398,exit:[176,26
  cityObject('sofa',33,139,92,101),cityObject('table',309,132,81,75,'Besuch','socPrivate',[288,217]),cityObject('door',176,300,89,83,'Ausgang','map',[220,334])
 ],[[62,150,26]]);
 
+
+defineCityScene('salon',{top:174,bottom:289,left:65,right:375,exit:[176,265]},[cityObject('counter',285,88,100,75,'Beauty Studio','salonOpen',[265,200]),cityObject('door',176,300,89,80,'Ausgang','map',[220,334])],[],[220,334]);
