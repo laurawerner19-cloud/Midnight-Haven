@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Living Ravenwood · Version 0.4.0
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN 0.1 – Welcome to Ravenwood
 Erster eigener spielbarer Prototyp · Deutsch · Version 0.2.0
 
@@ -150,3 +153,38 @@ UPDATE 0.3.0 – Schatten der Vergangenheit
   sw.js, version.json) in denselben GitHub-Pages-Ordner hochladen. Veröffentlichung
   abwarten. In der installierten 0.2.3 App: Optionen > App-Update >
   Update suchen > Update 0.3.0 installieren. Nicht vom Home-Bildschirm löschen.
+
+UPDATE 0.4.0 – Living Ravenwood
+- Die vier bekannten Bewohner haben eigene Tagesabläufe. Morgens sind
+  Nicole, Mikhail und Dimitri meist auf dem Marktplatz und Alexander im
+  Café. Abends sind Mikhail und Alexander am See; andere Zeiten und
+  Rückzug sind möglich. Auf der Stadtkarte siehst du die aktuellen Orte
+  bereits kennengelernter Bewohner. Ein vereinbartes Treffen hat Vorrang.
+- Nach freiwilligem Nummerntausch können spontane Nachrichten bzw.
+  simulierte Telefonanrufe im Handy erscheinen (max. ein neuer spontaner
+  Kontakt pro Spieltag). Anrufe können verpasst oder abgelehnt werden.
+- Im geöffneten Buchladen kann ein bekannter Bewohner spontan vorbeischauen.
+  Begrüße ihn über die Figur oder den Besuch-Button; eine Absage ist okay.
+- Elena Morozova, Viktoria Reed und Clara West zeigen in geschriebenen
+  Begegnungen Interesse an Mikhail, Dimitri bzw. Alexander. Ihre
+  Bekanntschaft entwickelt sich über mehrere Spieltage. Wenn zwei
+  romantische Pfade verfolgt werden, können ehrliche Gespräche über
+  Eifersucht entstehen. Keine automatische Bestrafung oder Exklusivität.
+- Drei unterschiedliche Treffenszenen pro Kontakt (danach wiederholt sich
+  die dritte). Ein erster Kuss ist frühestens nach zwei romantischen
+  Treffen möglich, eine feste Beziehung frühestens nach drei, wenn die
+  Vertrauens- und Anziehungswerte ausreichen. Beide erfordern Zustimmung.
+  Nicole bleibt eine Freundschaft. Beziehungen lassen sich im Profil
+  beenden; mehrere Beziehungen sind möglich, Exklusivität ist nicht simuliert.
+- Journal > Gemeinsame Erinnerungen: nach Personen sortierte Begegnungen,
+  Treffen, Nachrichten, Besuche, Küsse und Beziehungsentscheidungen.
+- Alte Spielstände bleiben kompatibel. Kapitel 1 und 2 bleiben unverändert,
+  Kapitel 3 folgt später. Rivalinnen sind bisher textbasierte Ereignisse,
+  keine frei begehbaren Figuren. Keine echten Telefonate oder Audio.
+  Tagesabläufe sind fest hinterlegte Zeitfenster; noch keine umfassende
+  autonome NPC- oder Familien-Simulation, Haustiere, Kleidung, Alterung,
+  Hochzeit, Schwangerschaft, Kinder, Fotos oder weitere Immobilien.
+- Vor Update Sicherung exportieren. Alle Dateien in dasselbe
+  GitHub-Pages-Verzeichnis hochladen, insbesondere living.js, sw.js und
+  version.json. Veröffentlichung abwarten. In der bisherigen App unter
+  Optionen > App-Update > Update suchen > Update 0.4.0 installieren.
