@@ -64,7 +64,7 @@ const NPC_OBJECTS={};
 for(const [loc,slots] of Object.entries(NPC_SLOTS)){NPC_OBJECTS[loc]={};for(const [w,[x,y,ax,ay]] of Object.entries(slots))NPC_OBJECTS[loc][w]={type:'npc',who:w,x,y,w:27,h:40,label:w,action:w.toLowerCase(),at:[ax,ay]}}
 function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)))}
 function peopleAt(loc){return Object.keys(LIVING_NPCS).filter(w=>npcLocation(w)===loc)}
-function residentList(){return '<div class="panel stack"><h3>Bewohner · Aufenthaltsort</h3>'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
+function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
 function livingUnread(){return state?state.living.inbox.filter(m=>!m.read).length:0}
 function livingTick(notify=true){
  if(!state)return;const l=state.living;let changed=false,notice='';
@@ -133,8 +133,8 @@ function jealousyDialog(w){const other=jealousyOther(w);if(!other||npcLocation(w
 function jealousyReply(w,c){if(!jealousyOther(w)||npcLocation(w)!==state.location||!['open','boundary','friend'].includes(c))return;const r=state.relationships[w];r.jealousyDiscussed=true;r.trust=clamp(r.trust+2);let t='„Danke für deine Ehrlichkeit. Ich werde dir Zeit lassen.“';if(c==='boundary')t='„Das respektiere ich. Ich wollte nur ehrlich mit dir sein.“';if(c==='friend'){r.path='friend';r.bond='single';t='„Verstanden. Danke, dass du es mir sagst.“'}remember('Ein ehrliches Gespräch mit '+w,t);relationshipMemory(w,'Über Gefühle gesprochen',t);save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
 function romanceEligible(w){
  const r=state.relationships[w];if(!ROMANCE[w]||r.path!=='romantic'||r.romancePromptAt===nowGame())return null;
- if(!r.kissed&&r.dates>=2&&r.attraction>=10&&r.trust>=8)return 'kiss';
- if(r.kissed&&r.bond!=='together'&&r.dates>=3&&r.trust>=15&&r.attraction>=12)return 'bond';
+ if(!r.kissed&&r.dates>=3&&r.talk.dateDays.length>=3&&r.talk.days.length>=4&&talkAge(r)>=(w==='Mikhail'?7:5)&&meaningfulTopics(r)>=4&&r.attraction>=10&&r.trust>=16)return 'kiss';
+ if(r.kissed&&r.bond!=='together'&&r.dates>=5&&r.talk.dateDays.length>=4&&talkAge(r)>=(w==='Mikhail'?14:10)&&r.talk.days.length>=5&&r.talk.kissDay!==null&&state.day-r.talk.kissDay>=2&&r.trust>=25&&r.attraction>=12)return 'bond';
  return null;
 }
 function romanceOffer(w){
@@ -145,7 +145,7 @@ function romanceReply(w,answer){
  const r=state.relationships[w],kind=romanceEligible(w);if(!kind||!answer.startsWith(kind+'-'))return;const c=answer.slice(kind.length+1);if(!['yes','later','friend'].includes(c))return;
  r.romancePromptAt=nowGame();let t='„Natürlich. Wir lassen uns Zeit.“';
  if(c==='yes'){
-  if(kind==='kiss'){r.kissed=true;t=ROMANCE[w].yes;remember('Erster Kuss mit '+w,t);relationshipMemory(w,'Erster Kuss',t)}
+  if(kind==='kiss'){r.kissed=true;r.talk.kissDay=state.day;t=ROMANCE[w].yes;remember('Erster Kuss mit '+w,t);relationshipMemory(w,'Erster Kuss',t)}
   else{r.bond='together';t=ROMANCE[w].together;remember('Eine Beziehung mit '+w,t);relationshipMemory(w,'Zusammengekommen',t)}
  }else if(c==='friend'){r.path='friend';r.bond='single';t='„Ich respektiere deine Entscheidung.“'}
  save();socialModal(w,'<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))
@@ -159,7 +159,7 @@ const DATE_THIRD={
  Dimitri:{scene:'Dimitri wirkt heute ungewohnt ruhig. „Ich muss nicht immer einen Witz machen, wenn ich bei dir bin. Das gefällt mir.“',choices:[['„Ich möchte noch viel mehr über dich erfahren.“','„Dann lass uns nicht damit aufhören.“',7,5,6],['„Wir haben alle unsere ruhigen Tage.“','„Ja. Und heute ist ein guter.“',4,6,0],['„Ich möchte es freundschaftlich halten.“','„Das ist in Ordnung.“',4,4,0]]},
  Alexander:{scene:'Alexander bringt zwei Tassen an den Fenstertisch. „Ich habe mich auf diesen Moment gefreut. Unsere Treffen sind inzwischen etwas Besonderes für mich.“',choices:[['„Für mich auch.“','Er lächelt und hält deinen Blick.',7,5,6],['„Lass uns einfach den Tag genießen.“','„Genau das machen wir.“',4,6,0],['„Ich mag unsere Freundschaft.“','„Und ich respektiere das.“',4,4,0]]}
 };
-function dateContent(w){const r=state.relationships[w],n=r.dates||0;const d={...DATE_DATA[w],...(n===0?{}:n===1?DATE_SECOND[w]:DATE_THIRD[w])};if(r.bond==='together'&&w!=='Nicole')d.choices=[d.choices[0],d.choices[1]];return d}
+function previousDateContent(w){const r=state.relationships[w],n=r.dates||0;const d={...DATE_DATA[w],...(n===0?{}:n===1?DATE_SECOND[w]:DATE_THIRD[w])};if(r.bond==='together'&&w!=='Nicole')d.choices=[d.choices[0],d.choices[1]];return d}
 function relationshipJournal(){let html='<div class="stack"><div class="row between"><h2>Gemeinsame Erinnerungen</h2>'+btn('‹ Journal','page:journal','ghost')+'</div>';for(const w of Object.keys(LIVING_NPCS)){const r=state.relationships[w];if(!r.met)continue;const ms=state.living.memories.filter(m=>m.who===w);const legacy=state.journal.filter(j=>(j.title===DATE_DATA[w].title||j.title==='Erste Begegnung mit '+w||j.title==='Nummern getauscht mit '+w)&&!ms.some(m=>m.title===j.title&&m.at===j.day*1440+j.minutes));html+='<section class="panel stack"><div class="row"><div class="contact-avatar portrait-'+w+'"></div><div class="grow"><h3>'+PEOPLE[w].full+'</h3><small>'+esc((r.dates||0)+' Treffen'+bondLabel(r))+'</small></div></div>'+ms.map(m=>'<div class="entry"><small>'+esc(appointmentTime(m))+'</small><strong>'+esc(m.title)+'</strong><p>'+esc(m.body)+'</p></div>').join('')+legacy.map(j=>'<div class="entry"><small>'+esc(dateInfo(j.day).day)+' · '+clock(j.minutes)+'</small><strong>'+esc(j.title)+'</strong><p>'+esc(j.body)+'</p></div>').join('')+(!ms.length&&!legacy.length?'<p class="note">Noch keine gemeinsamen Erinnerungen.</p>':'')+'</section>'}return html+'</div>'}
 function livingDispatch(a,b,c){switch(a){
  case 'livingMessage':livingMessage(+b);break;

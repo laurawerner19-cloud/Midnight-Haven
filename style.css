@@ -184,3 +184,21 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 #livingQuick:empty{display:none}
 .screen-memories .entry strong{display:block}
 .screen-memories .entry p{margin:4px 0}
+
+/* Map cannot flex-shrink when the resident list is expanded. */
+.screen-map{height:auto;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:block}
+.screen-map>.stack{display:flex;flex-direction:column;min-height:0;gap:9px}
+.screen-map .map-compact{flex:none;height:clamp(210px,40dvh,355px);min-height:210px}
+.screen-map .map-compact .scene-visual{min-height:0;flex:1}
+.screen-map .map-compact canvas{max-width:100%;max-height:100%}
+.resident-details{padding:10px 12px}
+.resident-details summary{cursor:pointer;font-size:14px;color:#e5c4ad;font-weight:600;padding:5px 0}
+.resident-details #residentsLive>.panel{border:0;background:transparent;padding:5px 0 0}
+.resident-details .entry{padding:6px 0}
+.talk-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.talk-topics button{min-height:44px;font-size:12px;padding:8px 6px}
+.talk-player{padding:8px 10px;border-radius:10px;background:#503343}
+.talk-player small{color:#c8a9b5;font-size:11px}
+.talk-player p{margin:2px 0;font-size:13px}
+.talk-dialog .encounter-quote{margin:0;font-size:15px;line-height:1.45}
+.talk-dialog .encounter-head{grid-template-columns:94px minmax(0,1fr)}

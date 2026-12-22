@@ -1,18 +1,19 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "files": {
-    "index.html": "aa386b79168215d47bde9d62546147eb0c204056c363a6762f32435947cf4392",
-    "style.css": "9742cad471f24016ef791d9134e1c98e3ea06eef8bb14955e3d3a341b04d034e",
+    "index.html": "4b188e6f41550724f02f581484d76535429952884aaa260f51bc0c1eaa13d468",
+    "style.css": "b3da452d653c4d9070dc4a44bbd0bd75f310d19061fd49618a651e83a71e053b",
     "world.js": "194d0f7911dc397d0eca118359207c304b68b58c92348d99a0c9c542eb8042c2",
-    "content.js": "f53a4955c74bf22b1a6a0edbcfcb1d3dcbc0b02ef3083edf4a0a23482145606c",
-    "update.js": "03fe1098cce0edf5720559bc3a120d5870c730d4623963c05b617cb1b09ed523",
-    "game.js": "c81fc52bb8e1120ab0d9039199afebd884b3d6f0162d915aaa49b244d5b9c4ba",
+    "content.js": "bf6e2b2c8e0d5eec27e7dd8f31cef900ae99bc36d1aea50e915f0d2360c9cf71",
+    "update.js": "4b7f86dfa29f6fe14b742d6a8de466638a76807e831d6c3cb0fdb25ef3718ae6",
+    "game.js": "7a8e0280fbef249e81d85dd2970a3839f9e9b81933d7988d9a2848fe52930cb9",
     "portraits.png": "404cf46921d5693bff8fc40cc40f2ad96fb12eb1aeb14ea48017fc3837b172d6",
     "portraits-021.png": "c13b257f9f8ba3044b61745553f1bfd5a434a1a34cfd3c7855841834973a625e",
     "manifest.webmanifest": "70103617965ae727d69b5b4c8a5b277eb7a59bd0876a332b9e2563525ebbea19",
     "icon-192.png": "e715e6da8f6fd90d63110f8577b9a443cb6d715faf4e6c56bbd330aea26ed85e",
     "icon-512.png": "88bf0df5d89dbde353ccca2a535a82e9ba0c5203c943f2fa2582d64e3e3e743c",
-    "social.js": "faeedeb2e70cafede442fac8065c96d47c44f770be90d767a1014925617ef906",
-    "living.js": "1a73852c007c5d49db5db43aedcb561cc6dcc336ab4c122c2beb65b1ab0c24f6"
+    "social.js": "a75ae18cf517451bf92353c3466eb5d0759a33769d3bab4a04dfcd2e6c9a17ca",
+    "living.js": "f440543754c7c8f4d0613258adce929eff1e47d01da3980769fc4c9c8b6ec725",
+    "talk.js": "7b34a90fc5df5e78e37665f36f9a67b3e2a3491f232888f3649553380ea076a7"
   }
 }

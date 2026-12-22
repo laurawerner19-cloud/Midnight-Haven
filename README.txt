@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Between the Lines · Version 0.4.1
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Living Ravenwood · Version 0.4.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -188,3 +191,36 @@ UPDATE 0.4.0 – Living Ravenwood
   GitHub-Pages-Verzeichnis hochladen, insbesondere living.js, sw.js und
   version.json. Veröffentlichung abwarten. In der bisherigen App unter
   Optionen > App-Update > Update suchen > Update 0.4.0 installieren.
+
+UPDATE 0.4.1 – Between the Lines
+- Stadtkarte: eigenständige feste Mindesthöhe; die Bewohnerliste kann
+  aufgeklappt werden und lässt die Karte nicht mehr schrumpfen.
+- Begegnungen bestehen aus mehreren Gesprächsrunden mit verzweigten
+  Antworten. Nach dem Kennenlernen wählst du Themen: Smalltalk,
+  Interessen, Ravenwood, Persönliches, Vorgeschichte, Erinnerungen,
+  Flirten oder das Erbe. Neue Themen werden mit Zeit und Vertrauen
+  freigeschaltet. Du kannst früher aufhören oder weiterreden.
+- Gesprächserinnerungen speichern gewählte Themen, Antworten und ob
+  du deine Vorgeschichte offenbart hast. Bereits abgeschlossene Themen
+  erscheinen nicht unverändert bei jeder Begegnung. Smalltalk rotiert
+  zwischen zwei Varianten; Erinnerungen und Storyhinweise sind erneut
+  möglich. Persönlichkeitsmerkmale beeinflussen einige Antworten.
+- Pro Figur und Kalendertag erhältst du höchstens eine normale
+  Gesprächsbelohnung. Ein bewusst gewählter Flirt ist separat einmal
+  pro Tag möglich. Keine automatische romantische Beziehung.
+- Nummerntausch frühestens nach zwei verschiedenen Gesprächstagen,
+  bei Mikhail nach drei. Treffen erst nach mindestens einem Tag seit
+  Nummerntausch und genügend Kennenlernen; vorhandene Einladungen und
+  Termine bleiben verfügbar. Maximal ein neu vereinbartes Treffen je
+  Person und Spieltag; Treffen erhalten eine zusätzliche Gesprächsrunde.
+- Erster Kuss frühestens nach drei Treffen an unterschiedlichen Tagen,
+  mindestens vier Gesprächstagen und fünf Tagen Bekanntschaft
+  (Mikhail sieben). Beziehung frühestens nach fünf Treffen, zehn Tagen
+  Bekanntschaft (Mikhail vierzehn), fünf Gesprächstagen und zwei Tagen
+  seit dem Kuss. Es müssen passende Vertrauens-/Anziehungswerte
+  vorliegen. Bereits vorhandene Beziehungen und Küsse bleiben erhalten.
+- Dialoge sind handgeschrieben, keine KI-Generierung. SMS, Anrufe und
+  Ereignisse aus 0.4 bleiben weiterhin kurze geskriptete Ereignisse.
+- Vor Update Sicherung exportieren. Alle Dateien in denselben
+  GitHub-Pages-Ordner hochladen (einschließlich talk.js und version.json).
+  Veröffentlichung abwarten; Optionen > App-Update > Update suchen.

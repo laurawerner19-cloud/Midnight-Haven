@@ -22,7 +22,7 @@ const CHANCE_EVENTS=[
  {id:'cottage',loc:'home',title:'Ein stiller Abend',text:'Am Fenster rascheln die Bäume. Zwischen den Zweigen funkelt das Licht des Himmels.',options:[['Den Moment genießen','Du fühlst dich ein bisschen mehr zuhause.',12,null],['Weitergehen','Ein schöner Augenblick.',3,null]]}
 ];
 function nowGame(s=state){return s.day*1440+s.minutes}
-function blankRelation(){return {affection:0,trust:0,respect:0,met:false,metAt:null,contact:false,contactAt:null,exchangeStatus:'none',exchangeAskedAt:null,dates:0,attraction:0,path:'open',kissed:false,bond:'single',romancePromptAt:null}}
+function blankRelation(){return {affection:0,trust:0,respect:0,met:false,metAt:null,contact:false,contactAt:null,exchangeStatus:'none',exchangeAskedAt:null,dates:0,attraction:0,path:'open',kissed:false,bond:'single',romancePromptAt:null,talk:emptyTalk()}}
 function restoreExtras(d,data){
  const num=(x,min,max,fallback)=>Number.isFinite(x)?Math.max(min,Math.min(max,Math.floor(x))):fallback;
  for(const who of Object.keys(PEOPLE)){
@@ -39,7 +39,7 @@ function restoreExtras(d,data){
  if(d.flags.shelfFound&&!d.inventory.includes('Alter Schlüssel'))d.inventory.push('Alter Schlüssel');
  d.phone={messages:{}}; for(const m of MESSAGES){const old=data.phone?.messages?.[m.id];if(old&&d.relationships[m.who].contact)d.phone.messages[m.id]={at:num(old.at,0,nowGame(d),nowGame(d)),read:!!old.read,reply:Number.isInteger(old.reply)&&old.reply>=0&&old.reply<m.options.length?old.reply:null}}
  d.events={lastDay:num(data.events?.lastDay,0,d.day,-1),pending:CHANCE_EVENTS.some(e=>e.id===data.events?.pending)?data.events.pending:null};
- return restoreLiving(restoreSocial(d,data),data)
+ return restoreTalk(restoreLiving(restoreSocial(d,data),data),data)
 }
 function unreadCount(){return state?Object.values(state.phone.messages).filter(m=>!m.read).length+socialUnread()+livingUnread():0}
 function deliverMessages(notify=true){if(!state)return;let added=0;for(const m of MESSAGES){const r=state.relationships[m.who];if(r.contact&&r.contactAt!==null&&nowGame()>=r.contactAt+m.delay&&!state.phone.messages[m.id]){state.phone.messages[m.id]={at:nowGame(),read:false,reply:null};added++}}if(added&&notify){toast(added===1?'Neue Nachricht auf deinem Handy.':added+' neue Nachrichten.');if(page==='phone'&&!modal.open)render('phone')}return added}
@@ -95,13 +95,13 @@ function shouldOfferNumber(who,op){
  return r.exchangeStatus!=='later'||(r.exchangeAskedAt!==null&&nowGame()-r.exchangeAskedAt>=60)
 }
 function numberOffer(who,initiated=false){
- const r=state.relationships[who],c=NUMBER_ASK[who];if(!r?.met||r.contact||!c)return;
+ const r=state.relationships[who],c=NUMBER_ASK[who];if(!r?.met||r.contact||!c||!contactReady(who))return;
  if(!initiated&&r.exchangeStatus==='declined')return;
  modal.innerHTML='<div class="stack number-dialog"><div class="row between"><span class="eyebrow">Nummerntausch</span>'+btn('×','finish','ghost')+'</div><div class="row"><div class="contact-avatar portrait-'+who+'">'+PEOPLE[who].initial+'</div><h2>'+PEOPLE[who].full+'</h2></div><p class="number-quote">'+esc(initiated?c.invited:c.ask)+'</p><div class="actions">'+btn('Ja, gerne Nummern tauschen','numberChoice:'+who+':accepted','primary')+btn('Vielleicht ein anderes Mal','numberChoice:'+who+':later')+btn('Nein, danke','numberChoice:'+who+':declined')+'</div><p class="note">Du entscheidest. Ein Nein verändert eure Beziehungswerte nicht.</p></div>';
  if(!modal.open)modal.showModal();bind(modal)
 }
 function numberChoice(who,choice){
- const r=state.relationships[who],c=NUMBER_ASK[who];if(!r?.met||r.contact||!c||!['accepted','later','declined'].includes(choice))return;
+ const r=state.relationships[who],c=NUMBER_ASK[who];if(!r?.met||r.contact||!c||!contactReady(who)||!['accepted','later','declined'].includes(choice))return;
  r.exchangeStatus=choice;r.exchangeAskedAt=nowGame();
  if(choice==='accepted'){
    r.contact=true;r.contactAt=nowGame();
