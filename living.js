@@ -40,7 +40,7 @@ function restoreLiving(d,old){
  const ids=new Set();
  if(Array.isArray(src.inbox))for(const m of src.inbox.slice(-80)){
   if(!m||!Object.hasOwn(LIVING_NPCS,m.who)||!d.relationships[m.who].contact||!['message','call'].includes(m.kind)||!Number.isSafeInteger(m.id)||m.id<1||ids.has(m.id)||!Number.isSafeInteger(m.at)||m.at<0||m.at>nowGame(d))continue;
-  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read});
+  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read,text:typeof m.text==='string'?m.text.slice(0,500):null});
  }
  if(Array.isArray(src.memories))l.memories=src.memories.filter(m=>m&&Object.hasOwn(LIVING_NPCS,m.who)&&typeof m.title==='string'&&typeof m.body==='string'&&Number.isSafeInteger(m.at)&&m.at>=0&&m.at<=nowGame(d)).slice(0,200).map(m=>({who:m.who,title:m.title.slice(0,100),body:m.body.slice(0,500),at:m.at}));
  d.living=l;return d;
@@ -78,7 +78,7 @@ function livingTick(notify=true){
    const eligible=Object.keys(LIVING_NPCS).filter(w=>{const r=state.relationships[w];return r.contact&&r.contactAt!==null&&nowGame()-r.contactAt>=90&&(l.lastContact[w]??-2)<day});
    if(eligible.length){
     const w=eligible[day%eligible.length], kind=day%3===1?'call':'message';
-    l.inbox.push({id:++l.serial,who:w,kind,at:nowGame(),reply:null,read:false});l.inbox=l.inbox.slice(-80);l.lastContact[w]=day;changed=true;notice=kind==='call'?w+' ruft dich an.':'Neue spontane Nachricht von '+w+'.';
+    l.inbox.push({id:++l.serial,who:w,kind,at:nowGame(),reply:null,read:false,text:contextualPhone(w,kind)});l.inbox=l.inbox.slice(-80);l.lastContact[w]=day;changed=true;notice=kind==='call'?w+' ruft dich an.':'Neue spontane Nachricht von '+w+'.';
    }
   }
  }
@@ -111,7 +111,7 @@ function livingPhone(){
 }
 function livingMessage(id){
  const m=state.living.inbox.find(x=>x.id===id);if(!m||!state.relationships[m.who].contact)return;m.read=true;save();updateHUD();
- const d=LIVING_NPCS[m.who],text=m.kind==='call'?(m.reply==='missed'?'Verpasster Anruf von '+m.who+'.':d.call):d.message;
+ const d=LIVING_NPCS[m.who],text=m.kind==='call'&&m.reply==='missed'?'Verpasster Anruf von '+m.who+'.':m.text||(m.kind==='call'?d.call:d.message);
  socialModal(m.who+(m.kind==='call'?' · Anruf':' · Nachricht'),'<p>'+esc(text)+'</p>'+(!m.reply?btn(m.kind==='call'?'„Ja, ich habe kurz Zeit.“':'„Schön, von dir zu hören!“','livingReply:'+id+':warm','primary')+btn('„Vielleicht später.“','livingReply:'+id+':later')+btn('Heute nicht','livingReply:'+id+':decline'):('<p class="note">'+(m.reply==='missed'?'Du kannst später ein Treffen vereinbaren.':m.reply==='warm'?'Ihr hattet einen schönen kurzen Austausch.':'Du wolltest gerade nicht sprechen.')+'</p>'))+btn('Zum Handy','phoneClose','ghost'));
 }
 function livingReply(id,choice){
@@ -123,7 +123,7 @@ function livingReply(id,choice){
 function visitDialog(w){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop')return;socialModal('Besuch von '+w,'<p>'+esc(LIVING_NPCS[w].visit)+'</p>'+btn('Bleib doch ein bisschen','visitReply:'+w+':warm','primary')+btn('Heute ist viel zu tun','visitReply:'+w+':decline'))}
 function visitReply(w,choice){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop'||!['warm','decline'].includes(choice))return;state.living.visit=null;if(choice==='warm'){const r=state.relationships[w];r.affection=clamp(r.affection+3);r.trust=clamp(r.trust+2);advance(15);change('social',10);relationshipMemory(w,'Besuch im Buchladen','Wir haben eine kleine gemeinsame Pause gemacht.');remember('Ein spontaner Besuch',w+' hat mich im Buchladen besucht.');if(r.trust>=12&&r.talk.days.length>=3&&!state.home.received[w])receiveGift(w)}save();socialModal('Bis bald, '+w,'<p>'+(choice==='warm'?'„Danke für die kleine Pause. Bis bald!“':'„Natürlich, ich möchte dich nicht aufhalten.“')+'</p>'+btn('Weiter','finish','primary'))}
 function rivalDialog(w){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||npcLocation(w)!==state.location||x.seen>=x.stage)return;
- socialModal(v.name,'<div class="eyebrow">Begegnung in Ravenwood</div><p>'+esc(x.stage===1?v.intro:x.stage===2?v.update:v.name+' würde '+w+' inzwischen gern auch zu zweit treffen. Wie er damit umgeht, bleibt seine Entscheidung.')+'</p><p class="note">'+esc(v.talk)+'</p>'+btn('Freundlich vorstellen','rivalReply:'+w+':friendly')+btn('Später mit '+w+' darüber reden','rivalReply:'+w+':talk')+btn('Mich nicht einmischen','rivalReply:'+w+':leave'));
+ socialModal(v.name,'<div class="eyebrow">Begegnung in Ravenwood</div><p>'+esc(x.stage===1?contextRivalIntro(w):x.stage===2?v.update:v.name+' würde '+w+' inzwischen gern auch zu zweit treffen. Wie er damit umgeht, bleibt seine Entscheidung.')+'</p><p class="note">'+esc(v.talk)+'</p>'+btn('Freundlich vorstellen','rivalReply:'+w+':friendly')+btn('Später mit '+w+' darüber reden','rivalReply:'+w+':talk')+btn('Mich nicht einmischen','rivalReply:'+w+':leave'));
 }
 function rivalReply(w,choice){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||x.seen>=x.stage||npcLocation(w)!==state.location||!['friendly','talk','leave'].includes(choice))return;x.seen=x.stage;const t=choice==='friendly'?'Ich habe '+v.name+' freundlich begrüßt.':choice==='talk'?'Ich möchte bei Gelegenheit offen über meine Gefühle mit '+w+' sprechen.':'Ich lasse den beiden ihren eigenen Raum.';if(choice==='talk')x.talkPending=true;remember('Begegnung mit '+v.name,t);save();socialModal('Deine Entscheidung','<p>'+esc(t)+'</p>'+btn('Weiter','finish','primary'))}
 function rivalryTalk(w){const x=state.living.rivals[w];if(!x?.talkPending)return '';return '<p class="note">Du wolltest über '+RIVALS[w].name+' sprechen.</p>'+btn('Offen darüber sprechen','rivalTalk:'+w)}

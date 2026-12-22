@@ -1,4 +1,4 @@
-MIDNIGHT HAVEN – A Place Called Home · Version 0.5.0
+MIDNIGHT HAVEN – Details of Ravenwood · Version 0.5.1
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
 MIDNIGHT HAVEN – Between the Lines · Version 0.4.1
@@ -271,3 +271,31 @@ UPDATE 0.5.0 – A Place Called Home
   (insbesondere home.js, world.js, sw.js und version.json) im gleichen
   GitHub-Pages-Verzeichnis ersetzen. Veröffentlichung abwarten, dann
   Optionen > App-Update > Update suchen > Version 0.5.0 installieren.
+
+
+UPDATE 0.5.1 – Details of Ravenwood
+----------------------------------
+- Einrichtung: Produktillustrationen statt bloßer Farbfelder. Vier unterscheidbare
+  Sofamodelle, Muster für Bettwäsche/Teppiche und sichtbare Tischdekoration.
+- Ansehen öffnet vor der Zahlung eine Vorschau im eigenen Cottage.
+  Erst Kaufen/Einrichten ändert Geld und Möbel. Bestehende Möbel bleiben erhalten.
+- Modeboutique und Schrank: Produktansicht und Anprobe an der Spielfigur;
+  Accessoires und Geschenke erhalten eigene 2D-Illustrationen. Fellvorschau
+  bei der Adoption.
+- Begrüßungen und Abschiede: berücksichtigen Figur, Beziehungsstand,
+  Schauplatz, teilweise Tageszeit und Wetter. Smalltalk mit passenden Antworten.
+  Neue spontane Nachrichten werden beim Eingang gespeichert.
+- Bestehende Spielstände, Figuren, Preise und Offline-Funktion bleiben kompatibel.
+- Keine vollständige grafische Neugestaltung; keine neuen Kapitel oder Familienmechaniken.
+  Ältere Nachrichten bleiben historisch unverändert.
+
+INSTALLATION / UPDATE
+1. Im bisherigen Spiel unter Optionen alle Spielstände exportieren (empfohlen).
+2. ZIP entpacken und ALLE enthaltenen Dateien in das bisherige GitHub-Pages-
+   Verzeichnis hochladen bzw. ersetzen. Pfad/URL unverändert lassen.
+3. Sobald Pages veröffentlicht ist, in der bestehenden App unter Optionen
+   > App-Update > Update suchen > Version 0.5.1 installieren.
+   Die Homescreen-Verknüpfung nicht löschen.
+4. Zum Testen: Zuhause den Katalog öffnen, Sofa auswählen, Ansehen antippen,
+   Vorschau verlassen, ohne zu kaufen. Im Café und am See Alexander ansprechen.
+Automatisierte Logiktests bestanden; iPhone/Safari-Gerätetest steht aus.

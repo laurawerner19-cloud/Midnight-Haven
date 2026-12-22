@@ -1,20 +1,22 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "files": {
-    "index.html": "c01ef9bdd1815305996e76359509bb7efea01053783262e0d7ca8af498e263d0",
-    "style.css": "1f45534fc649a7ccb9167c8091d28e589bc9cec12e4d8fcdde98382578d622ce",
-    "world.js": "dde11bcb9af0ba3b5a6bada4abc7ab772f7a73f65af606291a0671ecbe5aa4b6",
+    "index.html": "45bfe130ff6bfb85e0e071a711c88b0a7765b52a0c35a5255808760f9fc2ec1a",
+    "style.css": "c7619cc94b67af54b22482171ddcbae1723994a7caf1a137a18fbe78310bbcbd",
+    "world.js": "79f32f3c48de6f0122daedc2da6462a74ca00a873b1c119c12ca3c26ead763ec",
     "content.js": "a653241fdfa0787611cb0513c57797c8b54d1ef5ce01ec6098855ed7fc5c96ee",
-    "update.js": "03f6a6ede66d5ea55af77f51689424799b4490b7a3bbe62c0cc22e9f31d30940",
-    "game.js": "c0e4640b6606fc0af14582cec1fa7805df6818841e3b62baee49404eee2ed30b",
+    "update.js": "b16cc6ee197ea7cd164fc345cbdb24758f8f8a1e64fc89bbc8d28083be832931",
+    "game.js": "4aba467fd5ea502e1e45f499a503d03eacab8be6bab04e1ec45e30c0978a9037",
     "portraits.png": "404cf46921d5693bff8fc40cc40f2ad96fb12eb1aeb14ea48017fc3837b172d6",
     "portraits-021.png": "c13b257f9f8ba3044b61745553f1bfd5a434a1a34cfd3c7855841834973a625e",
     "manifest.webmanifest": "70103617965ae727d69b5b4c8a5b277eb7a59bd0876a332b9e2563525ebbea19",
     "icon-192.png": "e715e6da8f6fd90d63110f8577b9a443cb6d715faf4e6c56bbd330aea26ed85e",
     "icon-512.png": "88bf0df5d89dbde353ccca2a535a82e9ba0c5203c943f2fa2582d64e3e3e743c",
     "social.js": "55c2be8b43d7f5577528df51f057d53d33c310305d5b2aa86a14b8a07644d47d",
-    "living.js": "7a4779cae3fe9d90d593945fac35d5bcc2422ed37d450a0cdb532ea94ac2149f",
-    "talk.js": "6f8c95e2c12daf94844a3de61d75354985c719e18c8af9ea3ed92d63eee2cb4e",
-    "home.js": "f640383da4035f1463b95b20594efdb623f03b6fb71845342071a279e5a830c2"
+    "living.js": "14049facbb8f4a0e9a4df3a2b91fa170ad9ebb55f9384615fcb017c22fa14ef9",
+    "talk.js": "d1ff30ace6b529ba39d43e0cd4a67a0cdb1937b356c00b631df9e05af2539572",
+    "home.js": "669e60f6b8e7ab4a70ae0eea062106c4ff3bdd2e2af1abe9e3784b35764cbde5",
+    "catalog.js": "f87254f057cd2f9c5a18ff93a7072cb978c4e053a5dbbf77bb5451b437bfbf97",
+    "context.js": "eceaebc33d1838591c9acddc0c867805950ae5306a600eef342f202cd6074da1"
   }
 }
