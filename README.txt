@@ -1,5 +1,5 @@
 MIDNIGHT HAVEN 0.1 – Welcome to Ravenwood
-Erster eigener spielbarer Prototyp · Deutsch · Version 0.1.0
+Erster eigener spielbarer Prototyp · Deutsch · Version 0.1.1
 
 INSTALLATION AUF DEM IPHONE (PWA)
 1. ZIP entpacken. Alle Dateien im Ordner Midnight-Haven-0.1 zusammenlassen.
@@ -53,3 +53,10 @@ Keine Abhängigkeiten, kein Backend; Canvas, HTML, CSS, JS, Service Worker.
 Spielstandschema 1, Speicher-Key midnight-haven:saves:v1.
 Für lokale Tests: im Ordner python3 -m http.server 8000, dann
 http://localhost:8000 im Browser aufrufen.
+
+UPDATE 0.1.1
+- Kompakter Start, Spielansicht und Stadtkarte; Interaktionsliste als Kurzmenü.
+- Buchladenstatus und Öffnen/Schließen direkt am Ort; Details auf Abruf.
+- Vorgeschichten werden bei Auswahl erklärt und im Profil angezeigt.
+- Spielstandschema und Speicher-Key bleiben gleich; vor Update Sicherung
+  exportieren und die Dateien im gleichen GitHub-Repository ersetzen.
