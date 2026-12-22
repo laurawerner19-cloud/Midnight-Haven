@@ -368,3 +368,13 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 @keyframes life-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.035)}}
 @media(prefers-reduced-motion:reduce){.life-baby{animation:none}}
 .life-calendar,.life-timeline{display:grid;gap:5px}.life-celebration{display:grid;justify-items:center;gap:6px;padding:20px;border-radius:16px;background:radial-gradient(ellipse,#654353,#2d2530);color:#e7c7a6}.life-celebration span{font-size:30px}.life-celebration strong{font:56px Georgia,serif}
+/* Living Generations */
+.tree-root{background:#46323c;border:1px solid #9a6f78;border-radius:12px;padding:13px;text-align:center}.tree-root small{display:block;color:#beaab0;margin-top:3px}
+.tree-branch{margin-left:10px;border-left:1px solid #9a6f78;padding:9px 0 9px 12px}.tree-grand{margin:8px 0 0 14px;padding:8px;border-left:1px solid #9a6f78;background:#29232d;border-radius:10px}.tree-branch .child-portrait,.tree-branch .baby-portrait{width:55px;height:55px}
+.care-vignette{width:min(230px,65vw);aspect-ratio:1/1;flex:none;background-image:url('./ravenwood-care.png');background-size:300% 200%;background-repeat:no-repeat;transform-origin:50% 93%;animation:care-rock 2s ease-in-out infinite}
+.care-cell-0{background-position:0 0}.care-cell-1{background-position:50% 0}.care-cell-2{background-position:100% 0}.care-cell-3{background-position:0 100%}.care-cell-4{background-position:50% 100%}.care-cell-5{background-position:100% 100%}
+.care-kind-feed{animation:care-breathe 2.6s ease-in-out infinite}.care-kind-change{animation:care-change 2.3s ease-in-out infinite}.care-kind-play,.care-kind-steps,.care-kind-read,.care-kind-words{animation:care-breathe 2.2s ease-in-out infinite}
+@keyframes care-rock{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-2px)}}@keyframes care-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025) translateY(-2px)}}@keyframes care-change{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.975) translateY(1px)}}
+@media(prefers-reduced-motion:reduce){.care-vignette{animation:none}}
+.nursery-room-view .nursery-live{aspect-ratio:440/390;object-fit:contain}
+.map-list-details summary{cursor:pointer;color:#e3c2a8;font-weight:600}.map-list-details .maplist{margin-top:10px}

@@ -97,7 +97,8 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
   else if(!sprite)sprite=makeTintedSprite('looks',type+':'+hair,out.color)||makeTintedSprite('people','player:'+hair,out.color);
  }else sprite=artSprite('people',who);
  if(!sprite)return false;
- if(who==='Player'&&state?.family?.pregnancy&&pregDays()>=7){if(!directional){const out=OUTFITS[currentOutfitId()]||OUTFITS.basic,base=directionalSprite('front',out.type,0,state.profile.hair,out.color);if(base){sprite=base;directional=true;facing='down'}}if(directional)sprite=pregnantSprite(sprite,facing)}
+ sprite=agedSprite(sprite,who);
+ if(who==='Player'&&state?.family?.pregnancy&&pregDays()>=7){if(!directional){const out=OUTFITS[currentOutfitId()]||OUTFITS.basic,base=directionalSprite('front',out.type,0,state.profile.hair,out.color);if(base){sprite=agedSprite(base,who);directional=true;facing='down'}}if(directional)sprite=pregnantSprite(sprite,facing)}
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
  if(directional)drawDirectional(c,sprite,facing);else if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){

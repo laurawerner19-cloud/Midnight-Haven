@@ -65,9 +65,9 @@ const NPC_SLOTS={
 };
 const NPC_OBJECTS={};
 for(const [loc,slots] of Object.entries(NPC_SLOTS)){NPC_OBJECTS[loc]={};for(const [w,[x,y,ax,ay]] of Object.entries(slots))NPC_OBJECTS[loc][w]={type:'npc',who:w,x,y,w:27,h:40,label:w,action:w.toLowerCase(),at:[ax,ay]}}
-function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)),loc==='home'?homeObjects():[])}
+function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)),loc==='home'?homeObjects():[],familySceneChildren(loc))}
 function peopleAt(loc){return Object.keys(LIVING_NPCS).filter(w=>npcLocation(w)===loc)}
-function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
+function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+family().children.map(b=>'<div class="row between entry"><strong>'+esc(b.name)+'</strong><small>'+esc(WORLD[childLocation(b)]?.title||'Eigenes Zuhause')+'</small></div>').join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
 function livingUnread(){return state?state.living.inbox.filter(m=>!m.read&&state.relationships[m.who]?.contact).length:0}
 function livingTick(notify=true){
  if(!state)return;const l=state.living;let changed=false,notice='';

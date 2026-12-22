@@ -1,7 +1,8 @@
 /* Original Dark Elegance backgrounds. Navigation coordinates remain independent
    from the rendering. Local assets are cached by the versioned service worker. */
 const cityArt={};
-const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map','clinic','nursery'].map(k=>[k,'ravenwood-'+k+'.png']));
+const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map','clinic','nursery','school'].map(k=>[k,'ravenwood-'+k+'.png']));
+CITY_ART_FILES.nursery="ravenwood-nursery-floor.png";
 CITY_ART_FILES.babySprite="ravenwood-baby-sprite.png";
 let walkingPhase=0,walkingActive=false,walkingBlend=0,walkingDX=0;
 const SCENE_PLAYER_SCALE=1.95,SCENE_NPC_SCALE=1.85;
@@ -27,7 +28,7 @@ function cityImage(key){
  if(cityArt[key])return cityArt[key];
  if(typeof Image==='undefined'||!CITY_ART_FILES[key])return null;
  const img=new Image();cityArt[key]=img;
- img.onload=()=>{try{if(key==='map'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero)drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="babySprite"&&sceneName==="nursery"))drawScene()}catch(e){console.warn('Ravenwood redraw',e)}};
+ img.onload=()=>{try{if(key==='map'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero)drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="babySprite"&&sceneName==="nursery"))drawScene();if((key==='nursery'||key==='babySprite')&&state&&modal.open)paintNurseryPreview()}catch(e){console.warn('Ravenwood redraw',e)}};
  img.onerror=()=>console.warn('Ravenwood illustration unavailable',key);
  img.src='./'+CITY_ART_FILES[key];return img
 }
@@ -44,19 +45,19 @@ function drawMapLabels(c,hero){
  for(const [id,x,y,label] of MAP_LAYOUT){
   const active=state?.location===id,ly=Math.min(y+25,366);
   ellipse(c,x,y,5,5,active?'#e7c39a':'#d6b18b');
-  if(id==='clinic'){rect(c,x-13,y-13,26,26,'#473c42',6);line(c,x-7,y,x+7,y,'#e7c39a',3);line(c,x,y-7,x,y+7,'#e7c39a',3)}
+
   c.font='600 12px system-ui';const width=c.measureText(label).width+14;
   rect(c,x-width/2,ly,width,21,active?'#825360f5':'#26202aeb',6);
   c.fillStyle='#f0dbc2';c.textAlign='center';c.fillText(label,x,ly+14)
  }
 }
 function drawSceneActors(c,objects){
- const items=objects.filter(o=>o.type==='npc'||o.type==='pet').map(o=>({o,x:o.x+o.w/2,y:o.y+o.h}));
+ const items=objects.filter(o=>o.type==='npc'||o.type==='pet'||o.type==='child').map(o=>({o,x:o.x+o.w/2,y:o.y+o.h}));
  items.push({x:pos[0],y:pos[1],player:true});
  items.sort((a,b)=>a.y-b.y);
  for(const a of items){
   if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);continue}
-  if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,SCENE_NPC_SCALE*depthScale(a.y))
+  if(a.o.type==='child')drawChild(c,a.o);else if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,SCENE_NPC_SCALE*depthScale(a.y))
  }
 }
 function drawInteractionMarker(c,o){
@@ -100,7 +101,7 @@ function paintedPet(c,o,p){
  ellipse(c,x,y+1,w*.35,3.2,'#19151755');
  return artFit(c,s,x-w/2,y-h,w,h)
 }
-function sceneActorHit(o,x,y){
+function sceneActorHit(o,x,y){if(o.type==='child')return x>=o.x-9&&x<=o.x+o.w+9&&y>=o.y-5&&y<=o.y+o.h+5;
  if(o.type==='npc'){
   const foot=o.y+o.h,scale=SCENE_NPC_SCALE*depthScale(foot);
   return Math.abs(x-o.x-o.w/2)<13*scale&&y>=foot-57*scale&&y<=foot+4;
@@ -134,7 +135,7 @@ function initCityAtmosphere(){
 }
 function drawNurseryBaby(c){
  const img=cityImage('babySprite');if(!eleganceLoaded(img)||!state)return;
- const babies=family().children.filter(b=>childStage(b).id==='baby');
+ const babies=family().children.filter(b=>childStage(b).id==='baby').concat(generations().grandchildren.filter(x=>childStage(x).id==='baby'&&x.lastVisit===state.day&&adultVisiting(babyById(x.parent))));
  for(let i=0;i<Math.min(3,babies.length);i++){
   const phase=artMotionAllowed()?Math.sin(Date.now()/650+i):0;
   c.save();c.translate(103+i*12,185-i*6);c.scale(1,1+phase*.025);c.drawImage(img,-29,-19,58,39);c.restore();

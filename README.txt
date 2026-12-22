@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – Living Generations · Version 0.14.0
+Die aktuellen Update-Hinweise stehen am Ende.
+
 MIDNIGHT HAVEN – As Time Goes By · Version 0.13.0
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -754,3 +757,59 @@ Neu:
   Vorsorge, Geburt, Pflege, Altersstufen, Meilensteine, Geburtstag,
   Zeitsprung, Ausflug, Navigation und bisherige Hochzeit/Story/Animationen.
   Tatsächlicher iPhone-PWA-Test bleibt bei dir.
+
+UPDATE 0.14.0 – LIVING GENERATIONS
+=================================
+Voraussetzung: Die vollständige Version 0.13.0 ist bereits auf GitHub Pages veröffentlicht.
+1. In der installierten App unter Optionen zuerst Spielstände exportieren.
+2. ZIP entpacken. Alle enthaltenen Dateien in denselben Ordner des bestehenden
+   GitHub-Repositories hochladen und dort die bisherigen Versionen ersetzen.
+   Die ZIP selbst NICHT hochladen. Unveränderte Dateien bleiben bestehen.
+3. Sobald Pages fertig veröffentlicht ist, per Optionen > Update suchen
+   Version 0.14.0 installieren. Keine neue Homescreen-Verknüpfung nötig.
+   Falls die Prüfung zuerst fehlschlägt, warte auf die vollständige Veröffentlichung.
+4. Altsaves werden additiv erweitert. Bisherige Kinder, Altersdaten und Beziehungen
+   bleiben erhalten. Die drei Spielplätze und die lokale Sicherung sind unverändert.
+
+NEU
+- Neun besuchbare Orte auf der handgemalten Stadtkarte, mit echten Gebäuden
+  für die Praxis und Schule, miteinander verbundenen Wegen und direkten Tap-Zielen.
+  Die alternative Ortsliste ist einklappbar.
+- Begehbare Schule: Montag bis Freitag 8–14 Uhr Unterricht, 14–14:30 Uhr Abholung.
+  Lehrerpult (Elterngespräch), Schulbibliothek und Abholbereich. Kein
+  Unterrichts-Minispiel oder vollständig simulierter Lehrkräfte-NPC.
+- Kinderfiguren ab Kleinkindalter in den passenden Räumen. Kleinkinder
+  spielen tagsüber im Haus und sind morgens/abends im Kinderzimmer.
+  Schulkinder und Jugendliche wechseln automatisch zwischen Zuhause und Schule.
+  Richtungsgrafiken (Vorder-, Seiten-, Rückansicht) und einfache Laufbewegungen
+  mit kleinen Schritten in freien Laufbereichen. Tippe auf die Figur oder den Punkt.
+  Erwachsene Kinder bleiben bei Familienaktivitäten und Besuchen sichtbar.
+- Nach Familienaktivitäten bleiben verfügbare Kinder eine Spielstunde im
+  gewählten Schauplatz sichtbar. Anwesende Elternteile folgen bisherigen NPC-Plänen.
+- Babys: Tragen & Wiegen, Füttern, Wickeln, Schlafen und Kuscheln haben
+  jeweils eigene kurze animierte Szenen im Interaktionsfenster. Kleinkinder
+  erhalten ergänzende Vorlese-/Spiel- und Laufbegleitmomente.
+  Dabei wird ein allgemeines gezeichnetes Familienmotiv verwendet, nicht
+  dynamisch das exakte Outfit und die Haarfarbe deiner Spielfigur.
+  Kein dauerhaft per Tap-to-Move tragbares Baby und keine vollständige
+  gemeinsame Skelettanimation; vorhandene Erwachsenen-Paaranimationen bleiben.
+- Sichtbare Kinderzimmer-Einrichtung: Walnuss- oder helle Wiege, bordeauxfarbener
+  oder salbeigrüner Sessel, Wickelkommode und optional Wäschekorb. Die Vorschau
+  aktualisiert sich ebenso wie der begehbare Raum. Grundausstattung ist gratis.
+- Erwachsene Spielfigur und Bewohner zeigen im Canvas ab 40 Jahren zunehmend
+  graues Haar. Porträts im Dialog bleiben die bisherigen Originale.
+- Familie > Familienstammbaum: erwachsene Kinder können freiwillig ausziehen.
+  Sie leben selbstständig, können zwischen 8 und 21 Uhr für zwei Spielstunden
+  zu Besuch kommen, und ab 20 Jahren (mindestens 30 Tage nach Auszug) über
+  Familienplanung sprechen. Nach diesem Gespräch gibt es nach 42 Spieltagen
+  ein Enkelkind; maximal eins pro erwachsenem Kind. Enkel wachsen im normalen
+  Lebensrhythmus, erhalten Meilensteine, Geburtstage und Besuche.
+  Noch keine eigene begehbare Wohnung des erwachsenen Kindes, keine spielbare
+  Partnerfigur für das Kind, kein Charakterwechsel, kein Tod und keine
+  selbstständige weitere Generation über die Enkelgeneration hinaus.
+
+TESTS
+Automatisierte Altspielstand-Migration, Partner-/Hochzeits-/Familienpfade,
+Schulweg und Abholung, Altersstufen, Auszug, Besuch, Enkelkind, Geburtstag,
+Navigation zu Interaktionen, neue Karte und gerenderte Schul-/Haus-/Kinderzimmer-
+Szenen geprüft. iPhone-Safari und reale Touch-Bedienung müssen von dir getestet werden.

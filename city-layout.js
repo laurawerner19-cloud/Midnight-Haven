@@ -88,3 +88,10 @@ defineCityScene('nursery',{top:190,bottom:329,left:43,right:399},[
  cityObject('sofa',11,226,101,111,'Sessel','nurseryDecor',[133,308]),
  cityObject('door',179,329,82,43,'Ins Cottage','nurseryExit',[220,324])
 ],[],[220,318]);
+defineCityScene('school',{top:140,bottom:286,left:32,right:408,exit:[176,265]},[
+ cityObject('counter',177,62,86,72,'Lehrerpult','schoolTeacher',[220,158]),
+ cityObject('shelf',20,112,54,102,'Schulbibliothek','schoolBooks',[94,207]),
+ cityObject('table',328,125,83,87,'Klassentische','schoolTeacher',[300,224]),
+ cityObject('door',176,333,89,42,'Ausgang','map',[220,334]),
+ cityObject('notice',332,248,45,35,'Abholbereich','schoolPickup',[293,273])
+],[],[220,334]);
