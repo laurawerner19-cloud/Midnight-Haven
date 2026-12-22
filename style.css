@@ -93,8 +93,28 @@ dialog .actions button{padding:10px 11px;font-size:14px}
 .event-quick{flex:none}.event-quick button{width:100%;padding:8px;min-height:37px;font-size:12px}
 .screen-scene .scene-heading h2{font-size:20px}
 /* Image sheet: four original generated portraits, offline as a single asset. */
-.portrait-Sophie{--portrait-pos:0% 0%}.portrait-Nikolai{--portrait-pos:100% 0%}.portrait-Dimitri{--portrait-pos:0% 100%}.portrait-Alexander{--portrait-pos:100% 100%}
+.portrait-Nicole{--portrait-pos:0% 0%}.portrait-Mikhail{--portrait-pos:100% 0%}.portrait-Dimitri{--portrait-pos:0% 100%}.portrait-Alexander{--portrait-pos:100% 100%}
 dialog .dialog-portrait{display:flex;align-items:flex-start;height:clamp(125px,24dvh,223px);background:#29222a}
 .portrait-art{width:100%;aspect-ratio:3/2;flex:none;background-image:url('./portraits.png');background-size:200% 200%;background-position:var(--portrait-pos);background-repeat:no-repeat}
 .contact-avatar{position:relative}
 .contact-avatar::after{content:'';position:absolute;top:0;left:-12.5px;width:75px;height:50px;background-image:url('./portraits.png');background-size:200% 200%;background-position:var(--portrait-pos);background-repeat:no-repeat}
+
+/* 0.2.1: original unified rose-gold outline icons, no emoji or icon fonts. */
+.ui-icon{display:inline-block;width:21px;height:21px;flex:none;color:inherit;vertical-align:middle}
+.nav button{color:#bd9482;gap:3px;min-height:48px;line-height:1.15}
+.nav button.active{color:#f0cbb6;background:#503343}
+.nav .nav-icon{height:25px;display:grid;place-items:center}
+.nav .nav-icon .ui-icon{height:23px;width:23px}
+.need b{display:flex;align-items:center;justify-content:center;gap:3px;color:#dac2b2;font-weight:600;white-space:nowrap;line-height:1.15}
+.need b .ui-icon{width:12px;height:12px;color:#bd9482}
+.weather-tag,#pause{display:inline-flex;align-items:center;gap:4px;color:#bd9482}
+.weather-tag .ui-icon,#pause .ui-icon{width:15px;height:15px}
+.need b span{min-width:0}
+@media(max-width:350px){.need b{font-size:8px;gap:2px}.need b .ui-icon{width:10px;height:10px}.nav .nav-icon .ui-icon{width:20px;height:20px}}
+/* Keep Dimitri and Alexander's original art unchanged. The new two-panel
+   image is displayed independently, using landscape crops for dialogue. */
+.portrait-Nicole{--portrait-new-pos:50% 0%}
+.portrait-Mikhail{--portrait-new-pos:50% 100%}
+.portrait-art.portrait-Nicole,.portrait-art.portrait-Mikhail{background-image:url('./portraits-021.png');background-size:100% 200%;background-position:var(--portrait-new-pos);aspect-ratio:4/3}
+.contact-avatar.portrait-Nicole::after,.contact-avatar.portrait-Mikhail::after{background-image:url('./portraits-021.png');background-size:100% 200%;background-position:var(--portrait-new-pos);width:66.67px;height:50px;left:-8.34px}
+dialog .dialog-portrait:has(.portrait-art.portrait-Nicole),dialog .dialog-portrait:has(.portrait-art.portrait-Mikhail){height:auto;max-height:min(32dvh,260px);align-items:center}

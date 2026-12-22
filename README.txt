@@ -84,3 +84,14 @@ UPDATE 0.2 – Bound by Shadows
 - Bestimmte Eigenschaften (Empathisch, Willensstark, Schlagfertig,
   Romantisch) schalten zusätzliche Dialogantworten bei einzelnen Bewohnern
   frei. Die vollständige Hintergrundgeschichte pro Charakter folgt später.
+
+UPDATE 0.2.1
+- Nikolai Volkov heißt jetzt Mikhail Volkov. Neues raues, tätowiertes Porträt.
+- Sophie Bennett heißt jetzt Nicole Bennett und ist blond.
+- Neue Namen in Dialogen, Karte, Beziehungen, Journal und Handy.
+  Alte Spielstände übernehmen die Beziehungswerte und Nachrichten automatisch.
+  Eigene Tagebuchnotizen bleiben unverändert.
+- Filigrane einheitliche Roségold-Icons für Navigation, Bedürfnisse,
+  Wetter und Pause. Spiellogik und Bewegung bleiben unverändert.
+- Alle Dateien in dasselbe GitHub-Repository laden; neu: portraits-021.png.
+  Die alte portraits.png bleibt für Dimitri und Alexander weiterhin nötig.
