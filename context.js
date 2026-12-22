@@ -6,6 +6,10 @@ const CONTEXT_BASE={
  Alexander:{known:['Oh, hallo! Schön, dich zu sehen.','Hallo. Wie läuft dein Tag?'],trusted:['Hey, {name}! Ich freue mich, dich zu sehen.','Da bist du ja. Wie schön!'],romantic:['Das ist eine wirklich schöne Überraschung, {name}.','Schön, dass wir uns wiedersehen. Ich habe mich darauf gefreut.'],partner:['Da bist du ja, mein Schatz. Schön, dass du hier bist.','Hey, Liebling. Ich habe mich auf den Moment mit dir gefreut.'],reserved:['Hallo. Lass dir Zeit, ich möchte dich nicht drängen.','Schön, dich zu sehen, auch wenn du heute wenig Zeit hast.']}
 };
 const LOCATION_LINES={
+ manor:{Nicole:['Das alte Haus ist beeindruckend.'],Mikhail:['Hier gibt es vieles, das an die Vergangenheit erinnert.'],Dimitri:['In diesem Haus wird es jedenfalls nie langweilig.'],Alexander:['Der Salon hat eine besondere Atmosphäre.']},
+ lounge:{Nicole:['Ich genieße den Abend.'],Mikhail:['Hier kann man sich in Ruhe unterhalten.'],Dimitri:['Die Lounge hat heute eine gute Stimmung.'],Alexander:['Das Licht in der Lounge gefällt mir.']},
+ market:{Nicole:['Ich kaufe gerade etwas fürs Abendessen.'],Mikhail:['Ich erledige ein paar Einkäufe.'],Dimitri:['Ich suche nach etwas Leckerem.'],Alexander:['Ich schaue mir die frischen Zutaten an.']},
+ residential:{Nicole:['Mach es dir gemütlich.'],Mikhail:['Nimm dir Zeit, du bist mein Gast.'],Dimitri:['Schön, dass du mich besuchst.'],Alexander:['Fühl dich hier wie zuhause.']},
  lake:{
  Nicole:['Ich wollte ein bisschen frische Luft schnappen.','Ich mag die Aussicht auf das Wasser.'],
  Mikhail:['Hier lässt es sich wenigstens eine Weile nachdenken.','Am Ufer findet man manchmal die Ruhe, die anderswo fehlt.'],

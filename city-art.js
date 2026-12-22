@@ -1,7 +1,7 @@
 /* Original Dark Elegance backgrounds. Navigation coordinates remain independent
    from the rendering. Local assets are cached by the versioned service worker. */
 const cityArt={};
-const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map','clinic','nursery','school'].map(k=>[k,'ravenwood-'+k+'.png']));
+const CITY_ART_FILES=Object.fromEntries(['shop','cafe','clothes','flowers','plaza','lake','map','clinic','nursery','school','manor','lounge','market','residential','district'].map(k=>[k,'ravenwood-'+k+'.png']));
 CITY_ART_FILES.nursery="ravenwood-nursery-floor.png";
 CITY_ART_FILES.babySprite="ravenwood-baby-sprite.png";
 let walkingPhase=0,walkingActive=false,walkingBlend=0,walkingDX=0;
@@ -28,7 +28,7 @@ function cityImage(key){
  if(cityArt[key])return cityArt[key];
  if(typeof Image==='undefined'||!CITY_ART_FILES[key])return null;
  const img=new Image();cityArt[key]=img;
- img.onload=()=>{try{if(key==='map'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero)drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="babySprite"&&sceneName==="nursery"))drawScene();if((key==='nursery'||key==='babySprite')&&state&&modal.open)paintNurseryPreview()}catch(e){console.warn('Ravenwood redraw',e)}};
+ img.onload=()=>{try{if(key==='map'||key==='district'){const map=document.querySelector('#map'),hero=document.querySelector('#hero');if(map)drawMap(map.getContext('2d'));if(hero&&key==='map')drawMap(hero.getContext('2d'),true)}else if(cv&&(sceneName===key||key==="babySprite"&&sceneName==="nursery"))drawScene();if((key==='nursery'||key==='babySprite')&&state&&modal.open)paintNurseryPreview()}catch(e){console.warn('Ravenwood redraw',e)}};
  img.onerror=()=>console.warn('Ravenwood illustration unavailable',key);
  img.src='./'+CITY_ART_FILES[key];return img
 }
@@ -42,7 +42,7 @@ function cityWalkable(scene,x,y){
 }
 function drawMapLabels(c,hero){
  if(hero){rect(c,0,0,W,H,'#15141c22');return}
- for(const [id,x,y,label] of MAP_LAYOUT){
+ for(const [id,x,y,label] of activeMapLayout()){
   const active=state?.location===id,ly=Math.min(y+25,366);
   ellipse(c,x,y,5,5,active?'#e7c39a':'#d6b18b');
 
@@ -56,7 +56,7 @@ function drawSceneActors(c,objects){
  items.push({x:pos[0],y:pos[1],player:true});
  items.sort((a,b)=>a.y-b.y);
  for(const a of items){
-  if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);continue}
+  if(a.player){person(c,a.x,a.y,'Player',SCENE_PLAYER_SCALE*depthScale(a.y),true);drawCarriedBaby(c,a.x,a.y,SCENE_PLAYER_SCALE*depthScale(a.y),playerFacing);continue}
   if(a.o.type==='child')drawChild(c,a.o);else if(a.o.type==='pet')drawPet(c,a.o);else person(c,a.x,a.y,a.o.who,SCENE_NPC_SCALE*depthScale(a.y))
  }
 }
@@ -135,7 +135,7 @@ function initCityAtmosphere(){
 }
 function drawNurseryBaby(c){
  const img=cityImage('babySprite');if(!eleganceLoaded(img)||!state)return;
- const babies=family().children.filter(b=>childStage(b).id==='baby').concat(generations().grandchildren.filter(x=>childStage(x).id==='baby'&&x.lastVisit===state.day&&adultVisiting(babyById(x.parent))));
+ const babies=family().children.filter(b=>childStage(b).id==='baby'&&society().carry?.id!==b.id).concat(generations().grandchildren.filter(x=>childStage(x).id==='baby'&&x.lastVisit===state.day&&adultVisiting(babyById(x.parent))));
  for(let i=0;i<Math.min(3,babies.length);i++){
   const phase=artMotionAllowed()?Math.sin(Date.now()/650+i):0;
   c.save();c.translate(103+i*12,185-i*6);c.scale(1,1+phase*.025);c.drawImage(img,-29,-19,58,39);c.restore();

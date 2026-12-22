@@ -1,7 +1,7 @@
 /* Hearts & Secrets: persistent optional milestones, local-only animation scenes. */
 const HEART_NPCS=['Nicole','Mikhail','Dimitri','Alexander'];
 const JOINT_LABEL={walk:'Gemeinsam spazieren',hug:'Umarmen',hands:'Händchen halten',kiss:'Küssen',gift:'Geschenk überreichen',coffee:'Gemeinsam entspannen',dance:'Gemeinsam tanzen',sofa:'Auf dem Sofa kuscheln',cook:'Gemeinsam kochen',bench:'Auf einer Bank entspannen'};
-const JOINT_MEMORY={walk:'Ein gemeinsamer Spaziergang',hug:'Eine Umarmung',hands:'Hand in Hand',kiss:'Ein gemeinsamer Kuss',dance:'Ein gemeinsamer Tanz',sofa:'Ein gemütlicher Sofamoment',cook:'Gemeinsam gekocht',bench:'Eine ruhige Auszeit'};
+const JOINT_MEMORY={walk:'Ein gemeinsamer Spaziergang',hug:'Eine Umarmung',hands:'Hand in Hand',kiss:'Ein gemeinsamer Kuss',dance:'Ein gemeinsamer Tanz',sofa:'Ein gemütlicher Sofamoment',cook:'Gemeinsam gekocht',bench:'Eine ruhige Auszeit',meal:'Gemeinsam gegessen',sleepTogether:'Gemeinsam geschlafen'};
 function blankHearts(){return {lastInvite:{},lastJoint:{},secrets:{},lastInitiativeDay:-1}}
 function restoreHearts(d,data){
  const h=blankHearts(),s=data.hearts||{};for(const w of HEART_NPCS){
@@ -56,7 +56,7 @@ function jointAllowed(w,k){const r=state.relationships[w];if(!r?.met||!jointPres
  if(k==='hands')return w!=='Nicole'&&r.path==='romantic'&&r.dates>=2&&r.talk.dateDays.length>=2&&r.trust>=12&&flirtReady(w);
  if(k==='kiss')return w!=='Nicole'&&r.path==='romantic'&&r.kissed;
  if(k==='bench')return state.location==='lake'&&(partner(w)||r.path==='romantic'&&r.kissed)&&r.trust>=8;
- if(k==='dance')return state.location==='home'&&(partner(w)||w==='Nicole'&&r.trust>=12);
+ if(k==='dance')return ['home','lounge','manor'].includes(state.location)&&(partner(w)||w==='Nicole'&&r.trust>=12);
  if(k==='sofa')return state.location==='home'&&partner(w);
  if(k==='cook')return state.location==='home'&&r.trust>=10&&state.money>=8;
  return false

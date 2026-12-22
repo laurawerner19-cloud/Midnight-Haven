@@ -95,3 +95,18 @@ defineCityScene('school',{top:140,bottom:286,left:32,right:408,exit:[176,265]},[
  cityObject('door',176,333,89,42,'Ausgang','map',[220,334]),
  cityObject('notice',332,248,45,35,'Abholbereich','schoolPickup',[293,273])
 ],[],[220,334]);
+
+
+defineCityScene('manor',{top:177,bottom:306,left:42,right:401,exit:[176,265]},[
+ cityObject('sofa',25,136,97,80,'Salon','socManor',[139,215]),cityObject('table',328,125,70,62),cityObject('door',176,310,89,75,'Ausgang','map',[220,334])
+],[[215,123,30]]);
+defineCityScene('lounge',{top:161,bottom:262,left:70,right:365,exit:[176,265]},[
+ cityObject('counter',29,80,132,71,'Bar','socLounge',[150,176]),cityObject('sofa',18,155,59,101),cityObject('sofa',362,155,58,101),cityObject('door',176,300,89,84,'Ausgang','map',[220,334])
+],[[215,89,30]]);
+defineCityScene('market',{top:155,bottom:227,left:105,right:347,exit:[176,265]},[
+ cityObject('shelf',42,91,72,142),cityObject('counter',276,96,116,68,'Einkauf','socMarket',[255,181]),cityObject('door',176,261,89,110,'Ausgang','map',[220,334])
+],[],[220,334]);
+defineCityScene('residential',{top:175,bottom:287,left:42,right:398,exit:[176,265]},[
+ cityObject('sofa',33,139,92,101),cityObject('table',309,132,81,75,'Besuch','socPrivate',[288,217]),cityObject('door',176,300,89,83,'Ausgang','map',[220,334])
+],[[62,150,26]]);
+

@@ -23,7 +23,7 @@ function compactPhoneContent(){
    const ms=MESSAGES.filter(m=>m.who===w&&state.phone.messages[m.id]),unread=ms.filter(m=>!state.phone.messages[m.id].read),last=unread.at(-1)||ms.at(-1),rec=last&&state.phone.messages[last.id];
    return '<button class="contact-card secondary" data-act="thread:'+w+'"><div class="contact-avatar portrait-'+w+'">'+PEOPLE[w].initial+'</div><div class="grow contact-copy"><strong>'+PEOPLE[w].full+'</strong><small>'+esc(last?(rec.reply===null?last.text:last.options[rec.reply][1]):'Noch keine Nachrichten')+'</small></div>'+(unread.length?'<span class="unread-dot">'+unread.length+'</span>':'<span class="muted">›</span>')+'</button>'
   }).join(''):'<div class="panel"><p class="note">Noch keine Kontakte. Tausche bei einer Begegnung freiwillig Telefonnummern aus.</p></div>';
- }else if(sections.phone==='dates')body=weddingCard()+socialPhone();
+ }else if(sections.phone==='dates')body=eventCard()+weddingCard()+socialPhone();
  else{
   const list=state.living.inbox.filter(m=>state.relationships[m.who]?.contact).slice().reverse().sort((a,b)=>Number(a.read)-Number(b.read));
   const size=5;contactOffset=Math.max(0,Math.min(contactOffset,Math.floor(Math.max(0,list.length-1)/size)*size));
@@ -47,7 +47,7 @@ function compactProfile(){
 }
 function compactJournal(){
  let body='';
- if(sections.journal==='story')body=chapterCard()+chapter2Card()+chapter3Card()+investigationCards();
+ if(sections.journal==='story')body=chapterCard()+chapter2Card()+chapter3Card()+investigationCards()+socStoryCards();
  else if(sections.journal==='diary'){
  const size=6,list=state.journal;journalOffset=Math.max(0,Math.min(journalOffset,Math.floor(Math.max(0,list.length-1)/size)*size));
  body=btn('＋ Eigener Eintrag','write','primary')+(list.length?list.slice(journalOffset,journalOffset+size).map(j=>'<details class="panel journal-item"><summary><span><small>'+esc(dateInfo(j.day).day)+' · '+clock(j.minutes)+'</small><strong>'+esc(j.title)+'</strong></span></summary><p>'+esc(j.body)+'</p></details>').join('')+pager('diary',journalOffset,size,list.length):'<div class="panel note">Noch keine Einträge.</div>');
@@ -66,8 +66,8 @@ function compactJournal(){
 }
 function compactSettings(){
  let body='';
- if(sections.settings==='update')body='<div class="panel stack"><div class="row between"><h3>App-Update</h3><span class="badge">v'+APP_VERSION+'</span></div><div id="updateControls">'+updateButtons()+'</div><details><summary>Über diese Version</summary><p class="note">Compact Life · getrennte Handy-Bereiche, übersichtliche Tabs und erste Interaktionsanimationen.</p></details></div>';
- else if(sections.settings==='game')body='<div class="panel stack"><h3>Spielzeit</h3><div class="field"><label for="speed">Spielminuten pro realer Minute</label><select id="speed">'+[10,20,30].map(v=>'<option value="'+v+'" '+(v===speed?'selected':'')+'>'+v+' · '+({10:'Entspannt',20:'Normal',30:'Schnell'}[v])+'</option>').join('')+'</select></div><p class="note">Die Zeit pausiert in Optionen, Dialogen und bei geschlossener App.</p></div>';
+ if(sections.settings==='update')body='<div class="panel stack"><div class="row between"><h3>App-Update</h3><span class="badge">v'+APP_VERSION+'</span></div><div id="updateControls">'+updateButtons()+'</div><details><summary>Über diese Version</summary><p class="note">Secrets & Society · Stadtviertel, Familienalltag und drei neue Kapitel.</p></details></div>';
+ else if(sections.settings==='game')body='<div class="panel stack"><h3>Spielzeit</h3><div class="field"><label for="speed">Spielminuten pro realer Minute</label><select id="speed">'+[10,20,30].map(v=>'<option value="'+v+'" '+(v===speed?'selected':'')+'>'+v+' · '+({10:'Entspannt',20:'Normal',30:'Schnell'}[v])+'</option>').join('')+'</select></div><p class="note">Die Zeit pausiert in Optionen, Dialogen und bei geschlossener App.</p></div>'+'<div class="panel stack"><h3>Atmosphäre</h3>'+btn(society().ambience?'Wettereffekte ausschalten':'Wettereffekte einschalten','socAmbience')+btn(society().sound?'Musik ausschalten':'Musik einschalten','socSound')+'</div>';
  else body='<div class="panel stack"><h3>Spielstand '+(slot+1)+'</h3><p class="note">'+(storageOK?'Lokale automatische Speicherung verfügbar.':'Speicherproblem! Bitte Sicherung exportieren.')+'</p>'+btn('Jetzt speichern','save','primary')+btn('Alle Spielstände exportieren','export')+btn('Sicherung importieren','import')+btn('Zurück zum Startmenü','title')+'</div>';
  return sectionHead('settings','Optionen',body)
 }

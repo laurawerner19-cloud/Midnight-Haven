@@ -378,3 +378,11 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 @media(prefers-reduced-motion:reduce){.care-vignette{animation:none}}
 .nursery-room-view .nursery-live{aspect-ratio:440/390;object-fit:contain}
 .map-list-details summary{cursor:pointer;color:#e3c2a8;font-weight:600}.map-list-details .maplist{margin-top:10px}
+
+
+.soc-pair{width:min(100%,42dvh);aspect-ratio:1/1;background-image:url('./ravenwood-couples.png');background-size:200% 300%;background-repeat:no-repeat;border-radius:14px;animation:soc-breathe 3s ease-in-out infinite;align-self:center}
+.pair-row-0{background-position-y:0%}.pair-row-1{background-position-y:50%}.pair-row-2{background-position-y:100%}.pair-col-0{background-position-x:0%}.pair-col-1{background-position-x:100%}
+.soc-event-art{aspect-ratio:1/1;width:min(100%,230px);background-image:url('./ravenwood-festival.png');background-size:200% 200%;border-radius:12px;align-self:center}.fest-mask{background-position:100% 0}.fest-winter{background-position:0 100%}.fest-summer{background-position:100% 100%}
+.soc-talk-details{padding:8px 0}.soc-talk-details .grid{margin-top:8px}
+@keyframes soc-breathe{50%{transform:scale(.986)}}@media(prefers-reduced-motion:reduce){.soc-pair{animation:none}}
+

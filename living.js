@@ -40,7 +40,7 @@ function restoreLiving(d,old){
  const ids=new Set();
  if(Array.isArray(src.inbox))for(const m of src.inbox.slice(-80)){
   if(!m||!Object.hasOwn(LIVING_NPCS,m.who)||!d.relationships[m.who].contact||!['message','call'].includes(m.kind)||!Number.isSafeInteger(m.id)||m.id<1||ids.has(m.id)||!Number.isSafeInteger(m.at)||m.at<0||m.at>nowGame(d))continue;
-  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read,text:typeof m.text==='string'?m.text.slice(0,500):null,source:['partner','rumor'].includes(m.source)?m.source:null});
+  ids.add(m.id);l.serial=Math.max(l.serial,m.id);l.inbox.push({id:m.id,who:m.who,kind:m.kind,at:m.at,reply:['warm','later','decline','missed'].includes(m.reply)?m.reply:null,read:!!m.read,text:typeof m.text==='string'?m.text.slice(0,500):null,source:['partner','rumor','society'].includes(m.source)?m.source:null});
  }
  if(Array.isArray(src.memories))l.memories=src.memories.filter(m=>m&&Object.hasOwn(LIVING_NPCS,m.who)&&typeof m.title==='string'&&typeof m.body==='string'&&Number.isSafeInteger(m.at)&&m.at>=0&&m.at<=nowGame(d)).slice(0,200).map(m=>({who:m.who,title:m.title.slice(0,100),body:m.body.slice(0,500),at:m.at}));
  d.living=l;return d;
@@ -53,13 +53,18 @@ function npcLocation(w){
  const date=state.social.appointments.find(a=>a.who===w&&a.status==='planned'&&nowGame()>=a.at-30&&nowGame()<=a.at+45);
  if(date)return DATE_DATA[w].loc;
  const v=state.living.visit;if(v?.who===w&&v.until>=nowGame())return 'shop';
+ const festival=societyEventLoc(w);if(festival)return festival;
  if(residencePresent(w))return 'home';
- return LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away';
+ return societySchedule(w,LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away');
 }
 /* Fixed, non-overlapping positions per location, reused for drawing and hit tests. */
 const NPC_SLOTS={
- plaza:{Nicole:[135,266,176,302],Mikhail:[294,273,280,319],Dimitri:[198,273,244,311]},
- cafe:{Nicole:[152,180,193,232],Alexander:[208,137,248,190],Dimitri:[302,171,282,227]},
+ manor:{Nicole:[158,170,149,230],Mikhail:[196,170,230,230],Dimitri:[267,173,300,232],Alexander:[225,245,268,295]},
+ lounge:{Nicole:[110,175,145,235],Mikhail:[190,160,181,218],Dimitri:[270,175,300,237],Alexander:[224,205,269,251]},
+ market:{Nicole:[124,160,169,216],Mikhail:[181,150,217,208],Dimitri:[285,163,269,223],Alexander:[223,160,261,218]},
+ residential:{Nicole:[150,170,185,230],Mikhail:[150,170,185,230],Dimitri:[150,170,185,230],Alexander:[150,170,185,230]},
+ plaza:{Alexander:[76,165,103,214],Nicole:[135,266,176,302],Mikhail:[294,273,280,319],Dimitri:[198,273,244,311]},
+ cafe:{Mikhail:[124,205,158,259],Nicole:[152,180,193,232],Alexander:[208,137,248,190],Dimitri:[302,171,282,227]},
  lake:{Mikhail:[202,188,244,246],Alexander:[103,239,148,291]},
  shop:{Nicole:[200,263,245,316],Mikhail:[200,263,245,316],Dimitri:[200,263,245,316],Alexander:[200,263,245,316]}
 };
@@ -115,13 +120,13 @@ function livingPhone(){
 function livingMessage(id){
  const m=state.living.inbox.find(x=>x.id===id);if(!m||!state.relationships[m.who].contact)return;m.read=true;save();updateHUD();
  const d=LIVING_NPCS[m.who],text=m.kind==='call'&&m.reply==='missed'?'Verpasster Anruf von '+m.who+'.':m.text||(m.kind==='call'?d.call:d.message);
- socialModal(m.who+(m.kind==='call'?' · Anruf':' · Nachricht'),'<p>'+esc(text)+'</p>'+(!m.reply?btn(m.kind==='call'?'„Ja, ich habe kurz Zeit.“':'„Schön, von dir zu hören!“','livingReply:'+id+':warm','primary')+btn('„Vielleicht später.“','livingReply:'+id+':later')+btn('Heute nicht','livingReply:'+id+':decline'):('<p class="note">'+(m.reply==='missed'?'Du kannst später ein Treffen vereinbaren.':m.reply==='warm'?'Ihr hattet einen schönen kurzen Austausch.':'Du wolltest gerade nicht sprechen.')+'</p>'))+btn('Zum Handy','phoneClose','ghost'));
+ socialModal(m.who+(m.kind==='call'?' · Anruf':' · Nachricht'),'<p>'+esc(text)+'</p>'+(m.source==='society'?btn('Stadtleben öffnen','societyMenu','primary'):'')+(!m.reply?btn(m.kind==='call'?'„Ja, ich habe kurz Zeit.“':'„Schön, von dir zu hören!“','livingReply:'+id+':warm','primary')+btn('„Vielleicht später.“','livingReply:'+id+':later')+btn('Heute nicht','livingReply:'+id+':decline'):('<p class="note">'+(m.reply==='missed'?'Du kannst später ein Treffen vereinbaren.':m.reply==='warm'?'Ihr hattet einen schönen kurzen Austausch.':'Du wolltest gerade nicht sprechen.')+'</p>'))+btn('Zum Handy','phoneClose','ghost'));
 }
 function livingReply(id,choice){
  const m=state.living.inbox.find(x=>x.id===id);if(!m||m.reply||!['warm','later','decline'].includes(choice)||!state.relationships[m.who].contact)return;
  if(m.kind==='call'&&nowGame()>m.at+45){m.reply='missed';save();return livingMessage(id)}
  m.reply=choice;m.read=true;if(choice==='warm'&&!m.source){const r=state.relationships[m.who];r.affection=clamp(r.affection+2);r.trust=clamp(r.trust+1);change('social',6);advance(5);relationshipMemory(m.who,m.kind==='call'?'Ein kurzer Anruf':'Eine liebe Nachricht','Wir haben uns kurz ausgetauscht.')}
- save();socialModal(m.who,'<p>'+ (choice==='warm'?(m.source==='rumor'?'„Frag am besten selbst nach, bevor du dir Sorgen machst.“':m.source==='partner'?({Mikhail:'„Das freut mich, Moya.“',Dimitri:'„Jetzt ist mein Tag ein bisschen besser.“',Alexander:'„Das macht mich glücklich, Sonnenschein.“'}[m.who]||'„Schön von dir zu hören.“'):'„Schön, dass wir kurz sprechen konnten.“'):'„Alles gut. Vielleicht ein anderes Mal.“')+'</p>'+btn('Zum Handy','phoneClose','primary'));
+ save();socialModal(m.who,'<p>'+ (choice==='warm'?(m.source==='society'?'„Danke, dass du Bescheid weißt.“':m.source==='rumor'?'„Frag am besten selbst nach, bevor du dir Sorgen machst.“':m.source==='partner'?({Mikhail:'„Das freut mich, Moya.“',Dimitri:'„Jetzt ist mein Tag ein bisschen besser.“',Alexander:'„Das macht mich glücklich, Sonnenschein.“'}[m.who]||'„Schön von dir zu hören.“'):'„Schön, dass wir kurz sprechen konnten.“'):'„Alles gut. Vielleicht ein anderes Mal.“')+'</p>'+btn('Zum Handy','phoneClose','primary'));
 }
 function visitDialog(w){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop')return;socialModal('Besuch von '+w,'<p>'+esc(LIVING_NPCS[w].visit)+'</p>'+btn('Bleib doch ein bisschen','visitReply:'+w+':warm','primary')+btn('Heute ist viel zu tun','visitReply:'+w+':decline'))}
 function visitReply(w,choice){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop'||!['warm','decline'].includes(choice))return;state.living.visit=null;if(choice==='warm'){const r=state.relationships[w];r.affection=clamp(r.affection+3);r.trust=clamp(r.trust+2);advance(15);change('social',10);relationshipMemory(w,'Besuch im Buchladen','Wir haben eine kleine gemeinsame Pause gemacht.');remember('Ein spontaner Besuch',w+' hat mich im Buchladen besucht.');if(r.trust>=12&&r.talk.days.length>=3&&!state.home.received[w])receiveGift(w)}save();socialModal('Bis bald, '+w,'<p>'+(choice==='warm'?'„Danke für die kleine Pause. Bis bald!“':'„Natürlich, ich möchte dich nicht aufhalten.“')+'</p>'+btn('Weiter','finish','primary'))}

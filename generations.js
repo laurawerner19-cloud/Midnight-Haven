@@ -18,7 +18,7 @@ function childAvailable(b){return !independent(b)||adultVisiting(b)}
 function schoolDay(){const d=new Date(Date.UTC(2026,8,1+state.day)).getUTCDay();return d>=1&&d<=5}
 function schoolInfo(b){return generations().school[b.id]?.day===state.day?generations().school[b.id]:null}
 function schoolPresent(b){return ['school','teen'].includes(childStage(b).id)&&schoolDay()&&state.minutes>=480&&state.minutes<870&&!schoolInfo(b)?.picked}
-function childLocation(b){const o=generations().outing;if(o&&o.until>=nowGame()&&o.ids.includes(b.id))return FAMILY_OUTINGS[o.kind].loc;if(!childAvailable(b))return 'away';if(schoolPresent(b))return 'school';return childStage(b).id==='baby'||childStage(b).id==='toddler'&&(state.minutes<600||state.minutes>=1020)?'nursery':'home'}
+function childLocation(b){if(privateAt('child-'+b.id))return 'residential';const o=generations().outing;if(o&&o.until>=nowGame()&&o.ids.includes(b.id))return FAMILY_OUTINGS[o.kind].loc;if(!childAvailable(b))return 'away';if(schoolPresent(b))return 'school';return childStage(b).id==='baby'||childStage(b).id==='toddler'&&(state.minutes<600||state.minutes>=1020)?'nursery':'home'}
 function generationsTick(){
  const g=generations();if(g.lastDay===state.day)return;g.lastDay=state.day;
  for(const b of family().children){

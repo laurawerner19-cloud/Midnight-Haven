@@ -1,3 +1,63 @@
+MIDNIGHT HAVEN – Secrets & Society · Version 0.15.0
+
+UPDATE VON 0.14.0
+1. Vor dem Update in Optionen > Datensicherung alle Spielstände exportieren.
+2. ZIP auf dem iPhone entpacken. Alle enthaltenen Dateien (nicht die ZIP)
+   direkt in das bisherige Hauptverzeichnis deines GitHub-Repositories laden;
+   vorhandene Dateien ersetzen. README.txt ist optional. Unveränderte
+   Dateien und Ordner nicht löschen! Dieses Paket ist ein Delta-Update
+   und benötigt die vollständige Version 0.14.0.
+3. Auf den Abschluss der GitHub-Pages-Veröffentlichung warten.
+4. Bestehende Homescreen-App öffnen: Optionen > Update > Update suchen,
+   dann Update 0.15.0 installieren. Eine neue Verknüpfung ist nicht nötig.
+5. Version im Update-Bereich prüfen; Spielstand wie gewohnt öffnen.
+   Bei unvollständiger Veröffentlichung wartet der Service Worker auf
+   alle passenden Dateien. Erneut suchen, sobald Pages aktualisiert ist.
+
+NEU
+- Stadt > Stadtviertel: Volkov Manor, Velvet Lounge, Ravenwood Market und
+  Wohnviertel. Die alte Karte bleibt unter Ravenwood verfügbar.
+- Private Besuche: bekannte Bewohner mit ausreichend Vertrauen oder
+  ausgezogene erwachsene Kinder können dich auf Anfrage einladen.
+- Einkauf von Zutaten (9–19 Uhr), vier Rezepte und Vorratshaltung.
+  Die einfache Mahlzeit bleibt freiwillig als bisherige 5-Euro-Option.
+- Stadt > Stadtleben & Veranstaltungen: Bewohner-Beziehungen, Nachrichten,
+  wechselnde Treffen, Freundschaften und Meinungsverschiedenheiten.
+  Nicole lernt Elias kennen; ihr eigenes Liebesleben entwickelt sich über
+  Spieltage. Bewohner können geplante Verabredungen gelegentlich verschieben.
+- Saisonale Feste: Herbstfest, Maskenball, Wintermarkt, Blütenfest, Sommerfest;
+  Einladungen im Stadtleben und Handy > Verabredungen. Zeit und Ort beachten.
+- Gesprächsmöglichkeiten zu Alltag, Erinnerungen, Zukunft und Familie.
+  Persönliche Themen setzen Vertrauen voraus; Wiederholungen sind begrenzt.
+- Baby im Cottage/Kinderzimmer auf den Arm nehmen, mit ihm laufen und
+  wieder ablegen. Gemeinsames Essen und Übernachten bei anwesendem Partner.
+- Wetter- und Beleuchtungseffekte, sanfte Musik optional unter Optionen >
+  Spiel. Musik muss nach Neustart wieder aktiv eingeschaltet werden.
+- Journal > Geschichte: Kapitel IV Behind Closed Doors, V A Dangerous Truth,
+  VI Blood & Loyalty nach Abschluss des vorherigen Kapitels. Insgesamt
+  15 Ermittlungen, Ortswechsel, 2 Spieltage zwischen Spuren, 1 Spieltag
+  vor jeder Kapitelentscheidung (mindestens 27 Spieltage insgesamt).
+  Die Entscheidungen verändern Ansehen, Loyalität und Wahrheitsaufklärung,
+  späteren Gesprächsstoff und Kapitel-Einstiege. Freies Spiel danach.
+
+GRENZEN UND TESTS
+- Eigenständige Bewohneraktivitäten sind regelbasiert, nicht frei simuliert.
+  Elias ist vorerst eine erzählte Figur, kein begehbarer NPC.
+- Private Wohnungen teilen eine Illustration. Keine individuellen Grundrisse.
+- Festillustrationen und Wetter-/Farbüberlagerungen ergänzen die bestehenden
+  Karten; keine vollständig neu gezeichnete Landschaft je Jahreszeit.
+  Keine separaten exklusiven Fest-Outfits.
+- Essen/Schlafen: animierte Paarillustrationen pro Romanzenfigur; kein
+  vollwertiges Skelett-Animationssystem. Baby als sichtbare Figur im Arm.
+- Musik ist eine optionale, leise synthetische Tonfolge; keine aufgenommenen
+  Umgebungsgeräusche. Dialoge sind handgeschrieben, nicht KI-generiert.
+- Automatisierte JavaScript- und Canvas-Tests für alte Pfade sowie neue
+  Rezepte, Besuch, Dialog, Fest, Terminanpassung, Tragen, Ehealltag,
+  Spielstandmigration und alle 15 Ermittlungen erfolgreich. Reale
+  iPhone-Safari-Touch-, Audio- und Offline-Installation noch zu testen.
+
+Weitere frühere Versionshinweise folgen.
+
 MIDNIGHT HAVEN – Living Generations · Version 0.14.0
 Die aktuellen Update-Hinweise stehen am Ende.
 

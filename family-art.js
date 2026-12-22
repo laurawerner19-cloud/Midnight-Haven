@@ -38,7 +38,7 @@ function familyActorSpots(loc){
  familyPaths.set(key,spots);return spots
 }
 function familySceneChildren(loc){
- if(!state||!['home','nursery','school','lake','plaza'].includes(loc))return [];
+ if(!state||!['home','nursery','school','lake','plaza','residential'].includes(loc))return [];
  const all=family().children.filter(b=>childStage(b).id!=='baby'&&childLocation(b)===loc);
  const g=generations().grandchildren.filter(x=>childStage(x).id!=='baby'&&x.lastVisit===state.day&&adultVisiting(babyById(x.parent))&&((childStage(x).id==='toddler'?'nursery':'home')===loc));
  const slots=familyActorSpots(loc);
