@@ -1,3 +1,6 @@
+MIDNIGHT HAVEN – A Place Called Home · Version 0.5.0
+Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
+
 MIDNIGHT HAVEN – Between the Lines · Version 0.4.1
 Aktuelle Installations- und Update-Hinweise am Ende dieser Datei.
 
@@ -224,3 +227,47 @@ UPDATE 0.4.1 – Between the Lines
 - Vor Update Sicherung exportieren. Alle Dateien in denselben
   GitHub-Pages-Ordner hochladen (einschließlich talk.js und version.json).
   Veröffentlichung abwarten; Optionen > App-Update > Update suchen.
+
+UPDATE 0.5.0 – A Place Called Home
+- Zwei neue begehbare Orte auf der Stadtkarte: Modeboutique Velvet &
+  Thread und Blumengeschäft Wildflower & Co. Öffnungszeiten 09–19 Uhr.
+  Stadtkarte anklicken oder Ortsbutton wählen. Die korrigierte Mindesthöhe
+  und aufklappbare Bewohnerliste bleiben erhalten.
+- Kleiderschrank im Cottage und in der Umkleide. Zehn Outfits für Alltag,
+  Arbeit und Date (drei Grundoutfits kostenlos) und vier kaufbare
+  Accessoires plus ohne Accessoire. Gekaufte Kleidung und Accessoires
+  werden sofort angezogen; einmal gekauft können sie jederzeit im
+  Schrank erneut ausgewählt werden. Kombinationen werden gespeichert;
+  die Spielfigur zeigt Farbe, Kleidungsform und Accessoire.
+- Ort > Zuhause > Einrichtung: Sofa, Bettwäsche, Teppich und
+  Tischdekoration aus dem Katalog auswählen, kaufen und umstellen.
+  Gekaufte Varianten bleiben im Besitz. Die festen Möbelpositionen
+  bleiben vorerst gleich; es gibt noch keinen freien Grundrisseditor.
+- Tierhilfe-Aushang am Marktplatz (oder Zuhause > Haustiere > Tierhilfe).
+  Je eine Katze und ein Hund adoptierbar; Name und Fellfarbe auswählen.
+  Im Cottage sind die Haustiere sichtbar und anklickbar. Futter,
+  Zuneigung und Aktivität verändern sich mit der Spielzeit. Füttern
+  kostet 3 Euro, Kuscheln, Spielen und Gassi gehen erhöhen Bedürfnisse.
+  Gassigehen ist eine Zeitaktion, noch kein eigener Spaziergang mit
+  Tieranimation; kein Tierverlust bei niedrigen Werten.
+- Blumen, Tee, Bücher, Postkarten und kleine Geschenke kaufen.
+  Nach Kennenlernen in Gesprächen freiwillig schenken; die Vorlieben
+  werden über besprochene Interessen sichtbar (auch im Profil).
+  Maximal ein Geschenk pro Figur und Spieltag. Bei vertrauten Besuchen
+  kann man je Figur einmal eine persönliche Aufmerksamkeit erhalten.
+  Im Profil stehen auch die fiktiven Geburtstage der bekannten
+  Bewohner; am passenden Tag kann gratuliert werden. Eigener Geburtstag
+  und Alterung sind noch nicht umgesetzt.
+- Zuhause > Besuch einladen: Wenn eine vertraute Bekanntschaft / feste
+  Partnerschaft und Telefonnummer bestehen, einen gemeinsamen Abend
+  vereinbaren. Termine sind auch im Handy sichtbar. Kochen, reden,
+  lesen und persönliche Antworten. Erinnerungen landen im Journal.
+  Keine automatische feste Beziehung oder Zusammenziehen.
+- Kapitel 1 und 2, vorherige Dialoge, Karte und lokale Speicher bleiben
+  erhalten. Familienleben, Schwangerschaft, Kinder, zusätzliche
+  Immobilien, freies Möbelplatzieren und komplexere Haustieranimation
+  folgen später. Alle Spielfunktionen weiterhin lokal/offline.
+- Vor Update Datensicherung erstellen. ZIP entpacken und ALLE Dateien
+  (insbesondere home.js, world.js, sw.js und version.json) im gleichen
+  GitHub-Pages-Verzeichnis ersetzen. Veröffentlichung abwarten, dann
+  Optionen > App-Update > Update suchen > Version 0.5.0 installieren.

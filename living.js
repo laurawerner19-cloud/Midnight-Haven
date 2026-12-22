@@ -48,6 +48,7 @@ function restoreLiving(d,old){
 function relationshipMemory(w,title,body){state.living.memories.unshift({who:w,title,body,at:nowGame()});state.living.memories=state.living.memories.slice(0,200)}
 function npcLocation(w){
  if(!state||!Object.hasOwn(LIVING_NPCS,w))return 'away';
+ if(guestAt(w))return 'home';
  const date=state.social.appointments.find(a=>a.who===w&&a.status==='planned'&&nowGame()>=a.at-30&&nowGame()<=a.at+45);
  if(date)return DATE_DATA[w].loc;
  const v=state.living.visit;if(v?.who===w&&v.until>=nowGame())return 'shop';
@@ -62,7 +63,7 @@ const NPC_SLOTS={
 };
 const NPC_OBJECTS={};
 for(const [loc,slots] of Object.entries(NPC_SLOTS)){NPC_OBJECTS[loc]={};for(const [w,[x,y,ax,ay]] of Object.entries(slots))NPC_OBJECTS[loc][w]={type:'npc',who:w,x,y,w:27,h:40,label:w,action:w.toLowerCase(),at:[ax,ay]}}
-function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)))}
+function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)),loc==='home'?homeObjects():[])}
 function peopleAt(loc){return Object.keys(LIVING_NPCS).filter(w=>npcLocation(w)===loc)}
 function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
 function livingUnread(){return state?state.living.inbox.filter(m=>!m.read).length:0}
@@ -120,7 +121,7 @@ function livingReply(id,choice){
  save();socialModal(m.who,'<p>'+ (choice==='warm'?'„Schön, dass wir kurz sprechen konnten.“':'„Alles gut. Vielleicht ein anderes Mal.“')+'</p>'+btn('Zum Handy','phoneClose','primary'));
 }
 function visitDialog(w){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop')return;socialModal('Besuch von '+w,'<p>'+esc(LIVING_NPCS[w].visit)+'</p>'+btn('Bleib doch ein bisschen','visitReply:'+w+':warm','primary')+btn('Heute ist viel zu tun','visitReply:'+w+':decline'))}
-function visitReply(w,choice){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop'||!['warm','decline'].includes(choice))return;state.living.visit=null;if(choice==='warm'){const r=state.relationships[w];r.affection=clamp(r.affection+3);r.trust=clamp(r.trust+2);advance(15);change('social',10);relationshipMemory(w,'Besuch im Buchladen','Wir haben eine kleine gemeinsame Pause gemacht.');remember('Ein spontaner Besuch',w+' hat mich im Buchladen besucht.')}save();socialModal('Bis bald, '+w,'<p>'+(choice==='warm'?'„Danke für die kleine Pause. Bis bald!“':'„Natürlich, ich möchte dich nicht aufhalten.“')+'</p>'+btn('Weiter','finish','primary'))}
+function visitReply(w,choice){const v=state.living.visit;if(!v||v.who!==w||v.until<nowGame()||state.location!=='shop'||!['warm','decline'].includes(choice))return;state.living.visit=null;if(choice==='warm'){const r=state.relationships[w];r.affection=clamp(r.affection+3);r.trust=clamp(r.trust+2);advance(15);change('social',10);relationshipMemory(w,'Besuch im Buchladen','Wir haben eine kleine gemeinsame Pause gemacht.');remember('Ein spontaner Besuch',w+' hat mich im Buchladen besucht.');if(r.trust>=12&&r.talk.days.length>=3&&!state.home.received[w])receiveGift(w)}save();socialModal('Bis bald, '+w,'<p>'+(choice==='warm'?'„Danke für die kleine Pause. Bis bald!“':'„Natürlich, ich möchte dich nicht aufhalten.“')+'</p>'+btn('Weiter','finish','primary'))}
 function rivalDialog(w){const x=state.living.rivals[w],v=RIVALS[w];if(!x||!v||npcLocation(w)!==state.location||x.seen>=x.stage)return;
  socialModal(v.name,'<div class="eyebrow">Begegnung in Ravenwood</div><p>'+esc(x.stage===1?v.intro:x.stage===2?v.update:v.name+' würde '+w+' inzwischen gern auch zu zweit treffen. Wie er damit umgeht, bleibt seine Entscheidung.')+'</p><p class="note">'+esc(v.talk)+'</p>'+btn('Freundlich vorstellen','rivalReply:'+w+':friendly')+btn('Später mit '+w+' darüber reden','rivalReply:'+w+':talk')+btn('Mich nicht einmischen','rivalReply:'+w+':leave'));
 }
