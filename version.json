@@ -1,0 +1,16 @@
+{
+  "version": "0.2.3",
+  "files": {
+    "index.html": "804fa2a78c914dc06f59c5541b4a73dfcb48c15d355694971d3ec46399d92e1c",
+    "style.css": "6d2e23776f51136657e7f4327c2fbb8bb94b2deeb75400dfce70a6e4e485c092",
+    "world.js": "c4946913149e28410dd075734df540f3af4980b743bcbd26424c5983aebc6d38",
+    "content.js": "5e10c59b3fd5d36a2846c16e9b9e188f2a2300dc78248592dbcf5a6b36fb811c",
+    "update.js": "441d37f055156fe3fba95028068ff209422212153eb643b69c8d633d88386a56",
+    "game.js": "0d759d6b5613c8717a589fcb4a282f04828d3a25ab9faad3fb1b17abc762dca5",
+    "portraits.png": "404cf46921d5693bff8fc40cc40f2ad96fb12eb1aeb14ea48017fc3837b172d6",
+    "portraits-021.png": "c13b257f9f8ba3044b61745553f1bfd5a434a1a34cfd3c7855841834973a625e",
+    "manifest.webmanifest": "70103617965ae727d69b5b4c8a5b277eb7a59bd0876a332b9e2563525ebbea19",
+    "icon-192.png": "e715e6da8f6fd90d63110f8577b9a443cb6d715faf4e6c56bbd330aea26ed85e",
+    "icon-512.png": "88bf0df5d89dbde353ccca2a535a82e9ba0c5203c943f2fa2582d64e3e3e743c"
+  }
+}

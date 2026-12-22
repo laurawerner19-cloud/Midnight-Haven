@@ -158,3 +158,10 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 .chat-composer .chat-options{gap:5px}
 .chat-composer .chat-options button{min-height:44px;padding:7px 9px;font-size:13px;line-height:1.25}
 @media(max-height:550px){dialog:has(.phone-dialog){height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.phone-dialog{gap:5px}.chat-composer .chat-options button{min-height:38px;font-size:12px}.chat-header{padding-bottom:4px}}
+
+/* 0.2.3: manual in-app update check */
+.update-controls{display:grid;gap:7px}
+.update-controls button{width:100%}
+.update-controls .note{font-size:12px;line-height:1.45}
+.screen-title .update-controls button{padding:9px 12px;min-height:44px}
+.screen-title .update-controls .note{font-size:11px}

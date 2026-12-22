@@ -109,3 +109,20 @@ UPDATE 0.2.2
   Ablehnung verändert keine Beziehungswerte. Erste Nachricht erst nach Spielzeit.
 - Vorhandene Kontakte/Nachrichten aus 0.2.1 bleiben erhalten; neue Bewohner
   müssen separat zustimmen. Alle anderen Spielfunktionen bleiben erhalten.
+
+UPDATE 0.2.3 – App-Update
+- Optionen > App-Update > Update suchen. Auch im Startmenü verfügbar.
+- Wenn eine neuere Version auf GitHub Pages bereitsteht, auf „Update
+  installieren“ tippen. Vorher wird gespeichert; die App lädt sich im
+  bestehenden Home-Screen-Fenster neu und öffnet den gewählten Spielstand.
+- Falls die Prüfung fehlschlägt, Internetverbindung prüfen und warten, bis
+  GitHub Pages veröffentlicht hat. Die bisherige Version bleibt spielbar.
+- Cache und Spielstände sind getrennt. Es werden nur veraltete Ressourcen
+  dieser App entfernt, keine lokalen Spielstände.
+- Einmalig muss 0.2.3 selbst noch geladen werden: Home-Screen-App vollständig
+  schließen und online erneut öffnen. Wenn der bisherige Stand bestehen bleibt,
+  bitte erst Sicherung exportieren. Danach gegebenenfalls wie bisher installieren.
+- Wichtig für zukünftige Updates: immer alle Dateien inklusive update.js,
+  sw.js, index.html und version.json ersetzen, Version erhöhen und version.json
+  mit SHA-256-Prüfsummen für alle dort gelisteten Dateien neu erzeugen.
+  Der Service Worker aktiviert nur einen vollständig geprüften Dateisatz.
