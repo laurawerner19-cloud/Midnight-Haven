@@ -47,7 +47,7 @@ function compactProfile(){
 }
 function compactJournal(){
  let body='';
- if(sections.journal==='story')body=chapterCard()+chapter2Card()+chapter3Card()+investigationCards()+socStoryCards();
+ if(sections.journal==='story')body=chapterCard()+chapter2Card()+chapter3Card()+investigationCards()+socStoryCards()+b18ArcJournal();
  else if(sections.journal==='diary'){
  const size=6,list=state.journal;journalOffset=Math.max(0,Math.min(journalOffset,Math.floor(Math.max(0,list.length-1)/size)*size));
  body=btn('＋ Eigener Eintrag','write','primary')+(list.length?list.slice(journalOffset,journalOffset+size).map(j=>'<details class="panel journal-item"><summary><span><small>'+esc(dateInfo(j.day).day)+' · '+clock(j.minutes)+'</small><strong>'+esc(j.title)+'</strong></span></summary><p>'+esc(j.body)+'</p></details>').join('')+pager('diary',journalOffset,size,list.length):'<div class="panel note">Noch keine Einträge.</div>');
@@ -66,8 +66,8 @@ function compactJournal(){
 }
 function compactSettings(){
  let body='';
- if(sections.settings==='update')body='<div class="panel stack"><div class="row between"><h3>App-Update</h3><span class="badge">v'+APP_VERSION+'</span></div><div id="updateControls">'+updateButtons()+'</div><details><summary>Über diese Version</summary><p class="note">A Living World · Accessoires, Kalender, lebendige Bewohner und Erinnerungen.</p></details></div>';
- else if(sections.settings==='game')body='<div class="panel stack"><h3>Spielzeit</h3><div class="field"><label for="speed">Spielminuten pro realer Minute</label><select id="speed">'+[10,20,30].map(v=>'<option value="'+v+'" '+(v===speed?'selected':'')+'>'+v+' · '+({10:'Entspannt',20:'Normal',30:'Schnell'}[v])+'</option>').join('')+'</select></div><p class="note">Die Zeit pausiert in Optionen, Dialogen und bei geschlossener App.</p></div>'+'<div class="panel stack"><h3>Atmosphäre</h3>'+btn(society().ambience?'Wettereffekte ausschalten':'Wettereffekte einschalten','socAmbience')+btn(society().sound?'Musik ausschalten':'Musik einschalten','socSound')+'</div>';
+ if(sections.settings==='update')body='<div class="panel stack"><div class="row between"><h3>App-Update</h3><span class="badge">v'+APP_VERSION+'</span></div><div id="updateControls">'+updateButtons()+'</div><details><summary>Über diese Version</summary><p class="note">Beyond Ravenwood · Neue Orte, Reisen, Geschichten und Alltag.</p></details></div>';
+ else if(sections.settings==='game')body='<div class="panel stack"><h3>Spielzeit</h3><div class="field"><label for="speed">Spielminuten pro realer Minute</label><select id="speed">'+[10,20,30].map(v=>'<option value="'+v+'" '+(v===speed?'selected':'')+'>'+v+' · '+({10:'Entspannt',20:'Normal',30:'Schnell'}[v])+'</option>').join('')+'</select></div><p class="note">Die Zeit pausiert in Optionen, Dialogen und bei geschlossener App.</p></div>'+'<div class="panel stack"><h3>Atmosphäre</h3>'+btn(society().ambience?'Wettereffekte ausschalten':'Wettereffekte einschalten','socAmbience')+btn('Musik & Umgebungsgeräusche','b18SoundMenu')+'</div>';
  else body='<div class="panel stack"><h3>'+(lwTest?'Testspielstand (nur diese Sitzung)':'Spielstand '+(slot+1))+'</h3><p class="note">'+(storageOK?'Lokale automatische Speicherung verfügbar.':'Speicherproblem! Bitte Sicherung exportieren.')+'</p>'+(!lwTest?btn('Jetzt speichern','save','primary')+btn('Alle Spielstände exportieren','export')+btn('Sicherung importieren','import'):'<p class="note">Deine normalen Spielstände bleiben unverändert.</p>')+btn('Zurück zum Startmenü','title')+'</div>';
  return sectionHead('settings','Optionen',body)
 }

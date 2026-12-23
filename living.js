@@ -55,7 +55,7 @@ function npcLocation(w){
  const v=state.living.visit;if(v?.who===w&&v.until>=nowGame())return 'shop';
  const festival=societyEventLoc(w);if(festival)return festival;
  if(residencePresent(w))return 'home';
- return lwSchedule(w,societySchedule(w,LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away'));
+ return b18Schedule(w,lwSchedule(w,societySchedule(w,LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away')));
 }
 /* Fixed, non-overlapping positions per location, reused for drawing and hit tests. */
 const NPC_SLOTS={

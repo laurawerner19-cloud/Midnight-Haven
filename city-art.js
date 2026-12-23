@@ -34,7 +34,7 @@ function cityImage(key){
  img.src='./'+CITY_ART_FILES[key];return img
 }
 function cityReady(key){return eleganceLoaded(cityImage(key))}
-function cityFloor(c,key){if(key==="residential"&&hcHomeFloor(c))return true;if(!cityReady(key))return false;c.drawImage(cityArt[key],0,0,W,H);return true}
+function cityFloor(c,key){if(Object.hasOwn(B18_PLACES,key))return b18Floor(c,key);if(key==="residential"&&hcHomeFloor(c))return true;if(!cityReady(key))return false;c.drawImage(cityArt[key],0,0,W,H);return true}
 function cityWalkable(scene,x,y){
  const p=CITY_WALK[scene];
  if(!p)return true;

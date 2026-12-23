@@ -427,3 +427,4 @@ main.screen-scene{height:auto;min-height:calc(100dvh - env(safe-area-inset-top))
 .lw-tile-6{background-position:0% 100%}
 .lw-tile-7{background-position:50% 100%}
 .lw-tile-8{background-position:100% 100%}
+.b18-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.b18-grid button{padding:0 0 10px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}.b18-grid button strong,.b18-grid button small{padding:0 9px}.b18-location{display:block;width:100%;aspect-ratio:1.13;background-image:url('./ravenwood-beyond18.png');background-size:200% 200%;background-repeat:no-repeat}.b18-art-0{background-position:0 0}.b18-art-1{background-position:100% 0}.b18-art-2{background-position:0 100%}.b18-art-3{background-position:100% 100%}.b18-look{background:radial-gradient(ellipse,#4b3944,#28212b);border:1px solid #735563;border-radius:12px;display:grid;place-items:center}.b18-look canvas{width:136px;height:168px;max-width:100%}

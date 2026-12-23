@@ -56,8 +56,8 @@ function familySceneChildren(loc){
 }
 function drawChild(c,o){
  const b=o.b,stage=childStage(b).id,idx={toddler:0,school:1,teen:2,adult:2}[stage],row=b.sex==='girl'?0:1,dir=o.facing,side=dir==='left'||dir==='right';
- const sprite=((side||dir==='up')?familySprite('kidDirections',idx*2+(dir==='up'?1:0),row,6,2):null)||(stage==='adult'?artSprite('people',b.sex==='girl'?'player:Brünett':'Alexander'):null)||familySprite('kids',idx,row,3,2);
- const x=o.x+o.w/2,y=o.y+o.h;
+ let sprite=((side||dir==='up')?familySprite('kidDirections',idx*2+(dir==='up'?1:0),row,6,2):null)||(stage==='adult'?artSprite('people',b.sex==='girl'?'player:Brünett':'Alexander'):null)||familySprite('kids',idx,row,3,2);
+ sprite=b18ChildSprite(sprite,b);const x=o.x+o.w/2,y=o.y+o.h;
  c.save();c.translate(x,y);ellipse(c,0,2,Math.max(7,o.h*.12),3,'#20131b55');
  if(sprite){const [sx,sy,sw,sh]=sprite.box,h=o.h*depthScale(y),w=sw*h/sh,phase=o.walking?Math.sin(Date.now()/105):0;if(dir==='left')c.scale(-1,1);
   // Upper body stays steady; a small opposing leg swing is drawn in two slices.
