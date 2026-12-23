@@ -1,6 +1,6 @@
 /* Midnight Haven updater: version check bypasses service-worker/HTTP caches.
    The save database is independent from the resource cache. */
-const APP_VERSION='0.16.0';
+const APP_VERSION='0.17.0';
 const RESUME_KEY='midnight-haven:update-resume';
 let updateInfo={status:'Noch nicht geprüft.',latest:null,busy:false,ready:false};
 let registrationPromise=null;

@@ -401,3 +401,29 @@ dialog:has(.phone-dialog){height:min(77dvh,650px);max-height:calc(94dvh - env(sa
 #hcQuick{display:grid;gap:8px}#hcQuick:empty{display:none}
 .hc-moment,.hc-family,.day-art{aspect-ratio:1;max-width:290px;align-self:center;margin-inline:auto}
 @media (prefers-reduced-motion:no-preference){.hc-moment,.hc-family{animation:hc-reveal .7s ease-out both}@keyframes hc-reveal{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1)}}}
+
+/* A Living World: scroll body, not a constrained flexbox. Canvas keeps its tap-to-move. */
+html,body{height:auto;min-height:100%;overflow-x:clip;overflow-y:visible}
+body{touch-action:pan-y}
+main.screen-scene{height:auto;min-height:calc(100dvh - env(safe-area-inset-top));padding-bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:visible}
+.screen-scene>div,.screen-scene>section{flex-shrink:0;min-width:0}
+.screen-scene .scene-compact{flex:none}
+.screen-scene .scene-visual{flex:none;container-type:normal;aspect-ratio:440/390;max-height:52dvh}
+.screen-scene .scene-visual canvas{width:100%;height:auto;max-height:100%;object-fit:contain;touch-action:pan-y}
+.screen-scene .panel .grow>strong,.screen-scene .panel .grow>small,.entry .grow>small,.lw-test small{display:block}
+.screen-scene .panel .grow>small{margin-top:3px;line-height:1.35}
+#lwQuick:empty{display:none}
+.screen-phone .section-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lw-test{border:1px solid #b68b65;background:#4b3328;color:#f7d8b7;border-radius:10px;font-size:12px;padding:4px 8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.lw-season{aspect-ratio:2.1;background:url('./ravenwood-seasons17.png') no-repeat;background-size:200% 200%;border-radius:13px;border:1px solid #735963}
+.season-0{background-position:0 0}.season-1{background-position:100% 0}.season-2{background-position:0 100%}.season-3{background-position:100% 100%}
+.lw-moment{aspect-ratio:1;max-width:275px;width:100%;margin-inline:auto;border-radius:12px;border:1px solid #735963;background:url('./ravenwood-moments17.png') no-repeat;background-size:300% 300%}
+.lw-tile-0{background-position:0% 0%}
+.lw-tile-1{background-position:50% 0%}
+.lw-tile-2{background-position:100% 0%}
+.lw-tile-3{background-position:0% 50%}
+.lw-tile-4{background-position:50% 50%}
+.lw-tile-5{background-position:100% 50%}
+.lw-tile-6{background-position:0% 100%}
+.lw-tile-7{background-position:50% 100%}
+.lw-tile-8{background-position:100% 100%}

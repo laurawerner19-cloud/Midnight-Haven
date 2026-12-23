@@ -50,6 +50,7 @@ function familySceneChildren(loc){
   const fixed=selected?.action===action?selected.at:null,x=fixed?fixed[0]:a[0]+(z[0]-a[0])*t,y=fixed?fixed[1]:a[1]+(z[1]-a[1])*t,dx=(z[0]-a[0])*(phase<.5?1:-1),dy=(z[1]-a[1])*(phase<.5?1:-1);
   const facing=!walking?'down':Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'down':'up');
   const h={toddler:53,school:78,teen:102,adult:113}[childStage(b).id];
+  const follow=lw().childFollow;if(!grand&&follow?.id===b.id&&follow.loc===loc&&follow.until>=nowGame()&&page==='scene'&&sceneName===loc){const fx=Math.max(32,Math.min(W-32,pos[0]+(playerFacing==='left'?-24:24))),fy=Math.max(110,Math.min(H-35,pos[1]+6));return [{type:'child',b,grand,x:fx-18,y:fy-h,w:36,h,label:b.name,action,at:[fx,fy],facing:playerFacing,walking:walkingActive}]}
   return [{type:'child',b,grand,x:x-18,y:y-h,w:36,h,label:b.name,action,at:[x,y],facing,walking}]
  })
 }

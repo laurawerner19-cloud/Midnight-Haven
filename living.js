@@ -45,7 +45,7 @@ function restoreLiving(d,old){
  if(Array.isArray(src.memories))l.memories=src.memories.filter(m=>m&&Object.hasOwn(LIVING_NPCS,m.who)&&typeof m.title==='string'&&typeof m.body==='string'&&Number.isSafeInteger(m.at)&&m.at>=0&&m.at<=nowGame(d)).slice(0,200).map(m=>({who:m.who,title:m.title.slice(0,100),body:m.body.slice(0,500),at:m.at}));
  d.living=l;return d;
 }
-function relationshipMemory(w,title,body){state.living.memories.unshift({who:w,title,body,at:nowGame()});state.living.memories=state.living.memories.slice(0,200)}
+function relationshipMemory(w,title,body){if(state?.living17&&/Erste Begegnung|Treffen|Hochzeit|Geschenk|Geburt|Liebes|Verlobung|Erinnerung/.test(title))lwRemember(w,title,body);state.living.memories.unshift({who:w,title,body,at:nowGame()});state.living.memories=state.living.memories.slice(0,200)}
 function npcLocation(w){
  if(!state||!Object.hasOwn(LIVING_NPCS,w))return 'away';
  const weddingLoc=weddingAt(w);if(weddingLoc)return weddingLoc;
@@ -55,7 +55,7 @@ function npcLocation(w){
  const v=state.living.visit;if(v?.who===w&&v.until>=nowGame())return 'shop';
  const festival=societyEventLoc(w);if(festival)return festival;
  if(residencePresent(w))return 'home';
- return societySchedule(w,LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away');
+ return lwSchedule(w,societySchedule(w,LIVING_NPCS[w].schedule.filter(([t])=>t<=state.minutes).at(-1)?.[1]||'away'));
 }
 /* Fixed, non-overlapping positions per location, reused for drawing and hit tests. */
 const NPC_SLOTS={
@@ -65,12 +65,12 @@ const NPC_SLOTS={
  residential:{Nicole:[150,170,185,230],Mikhail:[150,170,185,230],Dimitri:[150,170,185,230],Alexander:[150,170,185,230]},
  plaza:{Alexander:[76,165,103,214],Nicole:[135,266,176,302],Mikhail:[294,273,280,319],Dimitri:[198,273,244,311]},
  cafe:{Mikhail:[124,205,158,259],Nicole:[152,180,193,232],Alexander:[208,137,248,190],Dimitri:[302,171,282,227]},
- lake:{Mikhail:[202,188,244,246],Alexander:[103,239,148,291]},
+ lake:{Mikhail:[202,188,244,246],Alexander:[103,239,148,291],Nicole:[252,242,294,298],Dimitri:[296,200,330,255]},
  shop:{Nicole:[200,263,245,316],Mikhail:[200,263,245,316],Dimitri:[200,263,245,316],Alexander:[200,263,245,316]}
 };
 const NPC_OBJECTS={};
 for(const [loc,slots] of Object.entries(NPC_SLOTS)){NPC_OBJECTS[loc]={};for(const [w,[x,y,ax,ay]] of Object.entries(slots))NPC_OBJECTS[loc][w]={type:'npc',who:w,x,y,w:27,h:40,label:w,action:w.toLowerCase(),at:[ax,ay]}}
-function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)),loc==='home'?homeObjects():[],familySceneChildren(loc),eliasObjects(loc)).filter(o=>o.who!==hcFollowActor())}
+function sceneObjects(loc){const base=WORLD[loc].objects.filter(o=>o.type!=='npc');if(!state)return WORLD[loc].objects;return base.concat(Object.values(NPC_OBJECTS[loc]||{}).filter(o=>npcLocation(o.who)===loc&&(loc!=='shop'||state.living.visit?.who===o.who)).map(o=>lwNPC(o,loc)),loc==='home'?homeObjects():[],familySceneChildren(loc),eliasObjects(loc)).filter(o=>o.who!==hcFollowActor())}
 function peopleAt(loc){return Object.keys(LIVING_NPCS).filter(w=>npcLocation(w)===loc)}
 function residentList(){return '<div class="panel stack">'+Object.keys(LIVING_NPCS).map(w=>{const r=state.relationships[w],loc=npcLocation(w);return r.met?'<div class="row between entry"><strong>'+w+'</strong><small>'+esc(WORLD[loc]?.title||'Unterwegs / privat')+'</small></div>':''}).join('')+eliasResident()+family().children.map(b=>'<div class="row between entry"><strong>'+esc(b.name)+'</strong><small>'+esc(WORLD[childLocation(b)]?.title||'Eigenes Zuhause')+'</small></div>').join('')+'<p class="note">Morgens findest du Nicole, Mikhail und Dimitri meist am Marktplatz, Alexander im Café. Bereits kennengelernte Bewohner werden hier angezeigt.</p></div>'}
 function livingUnread(){return state?state.living.inbox.filter(m=>!m.read&&state.relationships[m.who]?.contact).length:0}

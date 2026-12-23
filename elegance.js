@@ -27,7 +27,7 @@ function eleganceObject(c,o){
  if(o.type==='table'){const r=ELEGANCE_LAYOUT.decor;artFit(c,artSprite('furnish','decor:'+currentFurnish('decor')),...r);return true}
  return true; // Kitchen, shower, wardrobe, exit and fixed plants are on the background layer.
 }
-function eleganceProduct(c,type,key){
+function eleganceProduct(c,type,key){if(type==='accessory'&&['ribbon','scarf','gold','bag'].includes(key)){const img=cityImage('worn17');if(eleganceLoaded(img)){const coords={ribbon:[0,0],scarf:[1,0],gold:[0,1],bag:[1,1]}[key];return artFit(c,lwAccessoryCrop(key,img,coords,img.naturalWidth/2,img.naturalHeight/2),10,6,180,126)}}
  const s=artSprite('products',type+':'+key)||artSprite('furnish',type+':'+key);
  return s?artFit(c,s,10,6,180,126):false;
 }
@@ -103,11 +103,7 @@ function elegancePerson(c,x,y,who,scale=1,scenePlayer=false){
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,2,12,4,'#1a131366');
  if(directional)drawDirectional(c,sprite,facing);else if(who==='Player'&&scenePlayer&&walkingActive){drawWalkingArt(c,sprite,(OUTFITS[currentOutfitId()]||OUTFITS.basic).type)}else artFit(c,sprite,-16,-55,32,58);
  if(who==='Player'&&state?.home){
-   hcDrawLook(c,facing);const id=currentAccessoryId(),a=ACCESSORIES[id];
-   if(id==='scarf'){rect(c,-7,-37,14,4,a.color,2);rect(c,3,-34,4,10,a.color,1)}
-   else if(id==='gold'&&facing==='down'){line(c,-4,-36,0,-31,a.color,.9);line(c,0,-31,4,-36,a.color,.9);ellipse(c,0,-31,1.3,1.3,a.color)}
-   else if(id==='bag'){const side=facing==='left'?-1:1;line(c,-6*side,-37,9*side,-14,'#997459',1);rect(c,side===1?5:-13,-18,8,7,a.color,1)}
-   else if(id==='ribbon')line(c,-5,-49,5,-49,a.color,2)
+   hcDrawLook(c,facing);lwAccessoryDraw(c,facing);
  }
  c.restore();return true
 }
